@@ -7,8 +7,10 @@ import AaveLiquidationPrice from "~~/content/blog/tr/aave-likidasyon-fiyati.mdx"
 import AaveLiquidationAlertTools from "~~/content/blog/tr/aave-likidasyon-uyari-araclari.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/tr/aave-likidasyonu-nasil-isler.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/tr/aave-likidasyonundan-kacinma.mdx";
+import AaveLooping from "~~/content/blog/tr/aave-looping.mdx";
 import AaveMarketWindDown from "~~/content/blog/tr/aave-piyasa-kapanisi.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/tr/aave-saglik-faktoru-neden-dustu.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/tr/aave-saglik-faktoru-takibi.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/tr/aave-saglik-faktoru-uyarisi-kurulumu.mdx";
 import AaveHealthFactor from "~~/content/blog/tr/aave-saglik-faktoru.mdx";
 import WrappedBitcoinAaveCollateral from "~~/content/blog/tr/aave-teminati-olarak-wrapped-bitcoin.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "defi-saver-alternatifleri": DefiSaverAlternatives,
   "telegram-likidasyon-uyarisi": LiquidationAlertTelegram,
   "morpho-likidasyon-uyarilari": MorphoLiquidationAlerts,
+  "aave-looping": AaveLooping,
+  "aave-saglik-faktoru-takibi": AaveHealthFactorMonitor,
 };

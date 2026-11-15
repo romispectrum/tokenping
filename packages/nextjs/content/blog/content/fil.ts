@@ -2,6 +2,8 @@
 import AaveAlertsDoNotDisturb from "~~/content/blog/fil/aave-alert-kahit-naka-do-not-disturb.mdx";
 import AaveEMode from "~~/content/blog/fil/aave-e-mode-ipinaliwanag.mdx";
 import AaveHealthFactor from "~~/content/blog/fil/aave-health-factor-ipinaliwanag.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/fil/aave-health-factor-monitor.mdx";
+import AaveLooping from "~~/content/blog/fil/aave-looping-ipinaliwanag.mdx";
 import AaveV4VsV3 from "~~/content/blog/fil/aave-v4-vs-v3-pagkakaiba.mdx";
 import AaveVsMorpho from "~~/content/blog/fil/aave-vs-morpho-paghahambing.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/fil/bakit-bumaba-ang-aave-health-factor.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "mga-alternatibo-sa-defi-saver": DefiSaverAlternatives,
   "liquidation-alert-sa-telegram": LiquidationAlertTelegram,
   "morpho-liquidation-alert": MorphoLiquidationAlerts,
+  "aave-looping-ipinaliwanag": AaveLooping,
+  "aave-health-factor-monitor": AaveHealthFactorMonitor,
 };

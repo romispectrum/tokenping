@@ -12,6 +12,7 @@ import AvoidAaveLiquidation from "~~/content/blog/cs/jak-se-vyhnout-likvidaci-aa
 import IsDefiLendingSafe from "~~/content/blog/cs/je-defi-lending-bezpecny.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/cs/likvidace-na-aave-nebo-morpho-co-ted.mdx";
 import AaveLiquidationPrice from "~~/content/blog/cs/likvidacni-cena-aave.mdx";
+import AaveLooping from "~~/content/blog/cs/looping-na-aave.mdx";
 import MorphoHealthFactor from "~~/content/blog/cs/morpho-health-factor-vysvetleni.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/cs/morpho-midnight-pujcky-s-pevnou-sazbou.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/cs/nastaveni-upozorneni-health-factor-aave.mdx";
@@ -22,6 +23,7 @@ import WhyAaveHealthFactorDropped from "~~/content/blog/cs/proc-klesl-health-fac
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/cs/proc-nejde-vybrat-nebo-pujcit-na-aave.mdx";
 import CryptoBackedLoans from "~~/content/blog/cs/pujcky-zajistene-kryptomenami.mdx";
 import ShortFiatWithAave from "~~/content/blog/cs/short-fiatu-pujckou-na-aave.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/cs/sledovani-health-factoru-aave.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/cs/soukroma-upozorneni-na-likvidaci-aave.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/cs/tokenizovane-akcie-jako-kolateral.mdx";
 import AaveMarketWindDown from "~~/content/blog/cs/ukonceni-trhu-aave.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternativy-defi-saver": DefiSaverAlternatives,
   "upozorneni-na-likvidaci-telegram": LiquidationAlertTelegram,
   "upozorneni-na-likvidaci-morpho": MorphoLiquidationAlerts,
+  "looping-na-aave": AaveLooping,
+  "sledovani-health-factoru-aave": AaveHealthFactorMonitor,
 };

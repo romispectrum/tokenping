@@ -1,0 +1,163 @@
+export const meta = {
+  slug: "aave-looping",
+  title: "Aave looping: strateji, kaldıraç ve likidasyon riski",
+  description:
+    "Aave looping nasıl çalışır: her adımdaki kaldıraç ve sağlık faktörü, bir loop'un bugün ne kazandırdığı, neyin likidasyona yol açtığı ve nasıl kapatılacağı.",
+  h1: "Aave looping: kaldıraçlı bir loop nasıl çalışır ve ne zaman likide edilir?",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Aave'de looping nasıl çalışır ve bir loop ne zaman likide edilir?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Aave looping, bir varlığı yatırmak, karşılığında yakından ilişkili bir varlığı borç almak, bunu ilk varlığa çevirip
+  yeniden yatırmak ve pozisyon başlangıçtaki büyüklüğün birkaç katına çıkana kadar bunu sürdürmek demektir. Bir loop,
+  teminatın getirisi ile borç faizi arasındaki farkı kaldıraçla çarparak kazanır; fark negatife dönünce aynı şekilde
+  kaybeder. Aave'nin "ETH correlated" E-Mode kategorisinde bir loop 14,3 kat kaldıraca ulaşabilir; orada sağlık faktörü
+  1,02'dir ve %2,1'lik bir hareket likidasyonla biter. 15 Kasım 2026'da on kat kaldıraçlı bir wstETH loop'u kendi ETH'si
+  üzerinden yılda yaklaşık %4,4 kazandırdı; borç almadan wstETH tutmanın getirisi ise %2,3 idi.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Son kontrol: 15 Kasım 2026.** Oranlar ve parametreler o tarihte zincirden okundu, her araç da kendi belgeleriyle
+kontrol edildi. Bu rehberi yayımlayan Tokenping, Aave ve Morpho için Signal, Telegram veya e-postayla mesaj gönderen
+bir sağlık faktörü uyarı hizmetidir; loop kurmaz ve kapatmaz.
+
+{/* Kaynaklar ve her satırın dayandığı bilgiler: content/blog/snapshots/aave-looping.md (İngilizce makale; bu onun Türkçe çevirisidir) */}
+
+## Aave'de looping nedir?
+
+Loop, bir daire içinde kurulan tek bir pozisyondur. wstETH yatırırsınız, karşılığında WETH borç alırsınız, WETH'i daha fazla wstETH'e çevirip onu da yatırırsınız. Elle yapıldığında bu birçok tur sürer. Araçlar bunu bir flash loan ile tek işlemde yapar: borcun tamamını baştan çeker, teminatı satın alır, yatırır, ardından flash loan'ı geri ödemek için Aave'den borç alır.
+
+Sonuç hep aynı şekildedir: teminat olarak büyük miktarda bir varlık, borç olarak biraz daha küçük miktarda ilişkili bir varlık ve ikisinin arasında ince bir dilim olarak kendi paranız. Üç tür yaygındır:
+
+- **Staking loop'ları.** Teminat olarak wstETH veya weETH, borç olarak WETH. Loop, tüm pozisyon üzerinden staking getirisini toplar ve borç için WETH borç faizini öder.
+- **Stablecoin loop'ları.** Teminat olarak sUSDe, borç olarak USDC veya USDT. Loop, Ethena'nın sUSDe getirisini toplar ve stablecoin borç faizini öder.
+- **Pendle PT loop'ları.** Teminat olarak bir anapara token'ı, borç olarak bir stablecoin. 15 Kasım 2026'da Aave V3 Ethereum Core'da hiçbiri açılamıyordu: oradaki 16 PT rezervinin tamamının vadesi dolmuştu, en yenisi 22 Ekim 2026'da.
+
+Loop'lar [E-Mode](/tr/blog/aave-e-mode) içinde yaşar, çünkü E-Mode, borçla birlikte hareket eden teminata karşı çok daha fazla borç almanıza izin verir. E-Mode dışında wstETH'in kredi/değer oranı (loan-to-value) limiti %79'dur; "ETH correlated" kategorisinde ise %93.
+
+## Bir loop'un kaldıracı ve sağlık faktörü ne kadardır?
+
+Kaldıraç, teminatın büyüklüğünün kendi paranıza bölünmesidir. İki formül gerisini verir; burada LTV borç alabileceğiniz üst sınır, LT ise likidasyon eşiğidir (liquidation threshold):
+
+- En yüksek kaldıraç = 1 ÷ (1 − LTV).
+- Sağlık faktörü = LT × kaldıraç ÷ (kaldıraç − 1).
+
+Bu tablo, Ethereum Core'daki Aave "ETH correlated" kategorisi için looping hesaplayıcısıdır (LTV %93, LT %95, 15 Kasım 2026'da okundu). Getiri sütunu o günün oranlarını kullanır: Lido'nun %2,265'lik stETH APR'si ve %2,031'lik WETH borç faizi, ücretler hariç.
+
+| Kaldıraç     | Borcun teminata oranı | Sağlık faktörü | Likidasyona yol açan, teminatın borca göre düşüşü | Kendi ETH'niz üzerinden getiri |
+| ------------ | --------------------- | -------------- | ------------------------------------------------- | ------------------------------ |
+| 1 (loop yok) | %0                    | Yok            | Yok                                               | %2,27                          |
+| 2            | %50                   | 1,90           | %47,4                                             | %2,50                          |
+| 3            | %66,7                 | 1,43           | %29,8                                             | %2,73                          |
+| 5            | %80                   | 1,19           | %15,8                                             | %3,20                          |
+| 8            | %87,5                 | 1,09           | %7,9                                              | %3,90                          |
+| 10           | %90                   | 1,06           | %5,3                                              | %4,37                          |
+| 14,3 (limit) | %93                   | 1,02           | %2,1                                              | %5,37                          |
+
+Son iki sütunu birlikte okuyun. Loop'suz durumdan on kat kaldıraca geçmek getiriyi iki katından azla artırır ve %5,3'lük bir hareketin kapattığı bir pozisyon bırakır. [Aave sağlık faktörü rehberi](/tr/blog/aave-saglik-faktoru) sayının kendisini açıklar, [güvenli sağlık faktörünün ne olduğu](/tr/blog/guvenli-aave-saglik-faktoru) yazısında da sıradan krediler için aynı pay tablosu vardır.
+
+Diğer kategoriler başka limitler verir. Arbitrum'da "wstETH/WETH" kategorisi %96 eşikle %94 LTV'ye izin verir; Base'de %95 eşikle %93. Ethereum Core'daki "sUSDe Stablecoins" kategorisi %92 eşikle %90'a izin verir, yani en fazla on kat kaldıraç; limitte sağlık faktörü 1,02'dir.
+
+## Bir loop bugün ne kazandırır?
+
+Kendi paranız üzerinden getiri = kaldıraç × teminat getirisi − (kaldıraç − 1) × borç faizi.
+
+Staking loop'unda iki oran 15 Kasım 2026'da birbirine yakındı: %2,265 kazanılıyor, %2,031 ödeniyordu. Bu yüzden her ek kaldıraç turu yalnızca 0,23 puanlık farkı ekler. Aave, yatırılan wstETH'e neredeyse hiçbir şey ödemez (%0,0001); dolayısıyla loop'un topladığı tek şey staking getirisidir.
+
+Stablecoin loop'u, borç alınan varlığın ne kadar önemli olduğunu gösterir. Ethena %5,25'lik bir sUSDe getirisi bildirdi. Aynı gün Ethereum Core'da USDT borç almak %4,27, USDC ise %5,49 tuttu.
+
+| Beş kat kaldıraçlı sUSDe loop'u | Borç faizi | Kendi paranız üzerinden getiri |
+| ------------------------------- | ---------- | ------------------------------ |
+| Loop yok                        | Yok        | %5,25                          |
+| USDT borç alınırsa              | %4,27      | %9,2                           |
+| USDC borç alınırsa              | %5,49      | %4,3                           |
+
+USDC borç alındığında loop, hiç borç almadan sUSDe tutmaktan daha az kazandırdı. Kural basittir: borç faizi teminatın getirisinin üzerindeyse, her kaldıraç turu size zarar yazar. İki oran da değişkendir ve [Aave'nin borç faizleri sıçrayabilir](/tr/blog/aave-faiz-oranlari), hem de saatler içinde.
+
+## Bir loop'u para kaybettiren veya likide ettiren nedir?
+
+Üç ayrı şey vardır ve yalnızca ikincisi hızlı hareket eder.
+
+**Borç faizi getirinin üzerine çıkar.** Temmuz 2025'te Aave'den yapılan büyük bir ETH çekimi, WETH borç faizini olağan %2 ile %3 seviyesinden, 21 Temmuz 2025'teki örneklenen en yüksek noktada %18,03'e çıkardı. Bu oranda on kat kaldıraçlı bir staking loop'u kendi ETH'sinin günde yaklaşık %0,4'ünü kaybeder. Faiz sıçraması bir loop'u likide etmeden çok önce eritir: %18'de yalnızca faizin 1,06'lık bir sağlık faktörünü 1'e indirmesi aylar alırdı.
+
+**Teminatın fiyatı, Aave'nin okuduğu haliyle, borca göre düşer.** Aave, wstETH'i piyasadan fiyatlamaz. Lido'nun kendi döviz kurunu ETH/USD beslemesiyle çarpar ve kurun ne kadar hızlı büyüyebileceğine bir üst sınır koyar. Bu yüzden stETH'teki bir piyasa iskontosu sağlık faktörünüzü oynatmaz. Oracle ayarlarındaki bir hata ise oynatabilir. 10 Mart 2026'da yanlış yapılandırılmış bir üst sınır, Aave'nin Ethereum Core ve Prime'da wstETH kurunu yaklaşık %2,85 düşük okumasına yol açtı. Sağlık faktörü 1,0288'in altındaki pozisyonlar likide edildi: 34 hesapta yaklaşık 10.938 wstETH, kötü borç olmadan; olay sonrası raporda DAO hazinesinin kullanıcıların zararını karşılayacağı belirtildi. Borç limitindeki bir loop 1,02'de duruyordu, yani bu bandın içindeydi.
+
+Stablecoin loop'larının kendi sürümü vardır. Aave, USDe'yi USDT/USD beslemesinden, sUSDe'yi ise kasa kuru çarpı o besleme olarak fiyatlar. USDe 10 Ekim 2025'te Binance'te 0,65 $'a kadar düştüğünde, Aave'nin onun için fiyatı örneklediğimiz bloklarda 1,0003 $ ile 1,0057 $ arasında kaldı. USDC borç alan bir loop yine de USDT'nin USDC karşısında değerini korumasına bağlıdır. [Bir stablecoin depeg'inin Aave kredinize ne yaptığı](/tr/blog/stablecoin-depeg-aave) bunu ele alır.
+
+**Yönetişim kuralları değiştirir.** 29 Ekim 2026'daki Binance sıcak cüzdan saldırısından sonra Aave 175 V3 rezervini dondurdu. Bir rezerv dondurulmuşken yeni bir şey yatırılamaz; bu yüzden sağlık faktörünü yükseltmenin tek yolu geri ödemektir. 10 Kasım 2026'da bir öneri, Ethereum Core'da rsETH, osETH, LBTC, tBTC ve rETH'in dondurulmasını istedi. 15 Kasım 2026'da henüz uygulanmamıştı. [Aave'de çekim veya borçlanmanın neden başarısız olduğu](/tr/blog/aave-cekim-veya-borclanma-neden-basarisiz) yazısı, bir dondurmanın nelerin engellendiğini sıralar.
+
+Sağlık faktörü gerçekten 1'in altına indiğinde, bir likidatör borcun yarısına kadarını geri ödeyebilir; sağlık faktörü 0,95'te veya altındaysa ya da iki taraftan biri 2.000 $'dan az değerdeyse hepsini. "ETH correlated" kategorisinde likidatörün bonusu %1'dir. On kat kaldıraçlı bir loop'ta, borcun yarısının %1'i yatırdığınız paranın yaklaşık %4,5'idir. [Aave likidasyonu nasıl işler](/tr/blog/aave-likidasyonu-nasil-isler) yazısında kuralların tamamı vardır.
+
+## Bir loop nasıl kapatılır?
+
+İki çıkış yolu vardır ve maliyetleri farklıdır.
+
+**Satmak.** Aave uygulamasındaki "Repay with collateral" (teminatla geri öde) veya bir aracın Repay ya da Close işlevi, teminatı piyasa fiyatından borç varlığına çevirir. Bu hızlıdır ve piyasa iskontosunun sonunda size ulaştığı yer burasıdır. Temmuz 2025'te stETH, ETH'nin %0,3 ile %0,6 altına kaydı; on kat kaldıraçlı bir loop'ta bu, kendi paranızın %3'ü ile %6'sı demektir. Haziran 2022'de Curve stETH havuzunda örneklediğimiz en düşük fiyat, stETH başına 0,931 ETH idi. On kat kaldıraçlı bir loop'u bu fiyattan kapatmak, özsermayesinin yaklaşık üçte ikisini tüketirdi.
+
+**İtfa etmek.** Bir Lido çekimi, tam döviz kurunu öder. 15 Kasım 2026'da Lido, 1.000 stETH'e kadar için yaklaşık 27,6 saat, 50.000 için yaklaşık 4,2 gün tahmin ediyordu. Ama önce wstETH'in pozisyondan çıkması gerekir; bir loop bunu borç ödemeden yapamaz, bu yüzden itfa küçük adımlarla ya da başka fonlarla çalışır. Temmuz 2025'te validatör çıkış bekleyişi sekiz günü aştı.
+
+Bu yüzden bir loop'a girmek kolaydır, ama çıkmak, tam da çıkmak istediğiniz günlerde pahalı olabilir.
+
+## Hangi araçlar tek işlemde loop kurar?
+
+| Araç                 | Ne yapar                                                              | Cüzdan                                               | Belirtilen ücret                                   |
+| -------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------------------- |
+| Aave uygulaması (V3) | Loop yok. Teminatla geri ödeme, teminat takası ve borç takası         | Kendi cüzdanınız                                     | Belirtilmemiş                                      |
+| Aave V4              | API'de bir kaldıraç emri; 15 Kasım 2026'da Aave Pro'da açık değildi   | Kendi cüzdanınız                                     | Takaslar: %0,15 veya %0,25, flash loan'da ek %0,05 |
+| DeFi Saver           | Aave V3, Aave V4 ve Morpho'da Leveraged Create, Boost, Repay ve Close | Create ve Close için bir Safe akıllı cüzdanı gerekir | Takasın %0,01'i, %0,10'u veya %0,25'i, çifte göre  |
+| Contango             | Aave, Morpho ve diğer piyasalarda tek tıkla loop'lar                  | Hesabı Contango yönetir; pozisyon bir NFT'dir        | Boyut değişiminin %0,05'i veya %0,25'i             |
+| Fluid Multiply       | Fluid'in kendi kasalarında loop'lar; Aave veya Morpho'da değil        | Belirtilmemiş                                        | Belirtilmemiş                                      |
+| Morpho uygulaması    | Kaldıraç özelliği bulunamadı                                          | Kendi cüzdanınız                                     | Yok                                                |
+| Summer.fi            | Devre dışı                                                            | Yok                                                  | Yok                                                |
+
+Pratik bir nokta: bir araç pozisyonu akıllı bir cüzdanda tutuyorsa, sağlık faktörü imzaladığınız cüzdana değil, o cüzdanın adresine aittir. Bir takipçinin veya uyarının krediyi tutan adresi izlemesi gerekir. [DeFi Saver alternatifleri](/tr/blog/defi-saver-alternatifleri), sizin yerinize geri ödeyebilen araçları da karşılaştırır.
+
+## Morpho'da looping farklı mı?
+
+Üç yönden.
+
+- **Tek bir sayı.** Bir Morpho piyasasının tek bir limiti vardır: LLTV; hem borç alabileceğiniz en yüksek tutar hem de likidasyonun başladığı çizgidir. Pozisyonu tam bu çizgide açmanızı hiçbir şey engellemez.
+- **Daha yüksek limitler.** Ethereum'daki en büyük wstETH/WETH piyasasının LLTV'si %96,5'tir (15 Kasım 2026'da %2,20'den 51,1 milyon $ borç alınmış), bir diğerininki %94,5'tir (13,4 milyon $). Bu, 28,6 ve 18,2 kat kaldıraca izin verir.
+- **Yarım adım yok.** Bir likidatör borcun tamamını tek işlemde geri ödeyebilir. Bonus LLTV'den çıkar: %96,5'te yaklaşık %1,06, %94,5'te %1,68.
+
+Bu piyasalar da wstETH'i piyasadan değil, döviz kurundan fiyatlar. Her Morpho piyasasının, piyasa oluşturulurken seçilen kendi oracle'ı vardır; loop kurmadan önce onu kontrol edin. [Morpho sağlık faktörü rehberi](/tr/blog/morpho-saglik-faktoru) ve [Morpho likidasyonu nasıl işler](/tr/blog/morpho-likidasyonu-nasil-isler) gerisini açıklar.
+
+## Bir uyarı bir loop'u koruyabilir mi?
+
+Nerede çalıştırdığınıza bağlıdır.
+
+Borç limitindeki bir loop yaklaşık 1,02'lik bir sağlık faktöründe durur. Orada hiçbir uyarı işe yaramaz: tek bir oracle güncellemesi, herhangi bir mesaj ulaşmadan 1'i geçebilir. Marjı olan bir loop farklıdır. "ETH correlated" kategorisinde beş kat kaldıraçta sağlık faktörü 1,19'dur ve onu aşındıran şeyler, yani faiz ve yavaş değişen oran farkı, günler veya haftalar alır.
+
+Tokenping sağlık faktörünüzü zincirden 5 dakikada bir okur ve eşiğinizin altındayken Signal, Telegram veya e-postayla her 15 dakikada bir mesaj gönderir.
+
+- **Aave'de** eşik 1,1 ile 10 arasındadır. Bu, sağlık faktörünün hâlâ 1,1'in üzerinde olduğu, yaklaşık yedi kata kadar kaldıraçlı bir staking loop'una uyar.
+- **Morpho'da** eşik 1,02'ye kadar iner, çünkü yüksek LLTV'li pozisyonlar daha aşağıda durur.
+
+1. [Aave panelini](/tr/aave) veya [Morpho panelini](/tr/morpho) açın ve loop'u tutan cüzdanı bağlayın. Pozisyonlarınıza bakmak için ödeme gerekmez.
+2. Uyarı erişimi için ödeme yapın (<AlertPrice />, Arbitrum One'da USDC ile) ve bir mesaj imzalayarak giriş yapın.
+3. Eşiği, harekete geçeceğiniz seviyenin biraz üstüne ayarlayın ve **Test gönder**'e basın.
+
+[Sağlık faktörü uyarısı nasıl kurulur](/tr/blog/aave-saglik-faktoru-uyarisi-kurulumu) her adımı anlatır. Uyarı haber verir; geri ödemez. Pozisyonu uyarı olmadan görmek isterseniz [Aave sağlık faktörü takipçileri](/tr/blog/aave-saglik-faktoru-takibi) yazısı takip araçlarını karşılaştırır.
+
+## Kaynaklar
+
+- Ethereum'da [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) ve [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2), 26419304. blokta okundu; [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) ve [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD) Pool'ları ile birlikte: E-Mode kategorileri, borç faizleri, fiyatlar ve PT vadeleri (erişim tarihi: 15 Kasım 2026)
+- [Lido API: stETH APR](https://eth-api.lido.fi/v1/protocol/steth/apr/last) ve [çekim süresi tahmini](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (erişim tarihi: 15 Kasım 2026)
+- [Ethena API: protokol ve staking getirisi](https://ethena.fi/api/yields/protocol-and-staking-yield) (erişim tarihi: 15 Kasım 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): üst sınırlı döviz kuru, stablecoin ve PT fiyat adaptörlerinin nasıl çalıştığı (erişim tarihi: 15 Kasım 2026)
+- [Aave yönetişimi: sUSDe ve USDe fiyat beslemesi güncellemesi](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) ve [Ethena USDe risk oracle'ı](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe'nin USDT olarak fiyatlanması ve 10 Ekim 2025'teki Binance fiyatı (erişim tarihi: 15 Kasım 2026)
+- [Aave yönetişimi: olay sonrası rapor, wstETH'te döviz kuru uyumsuzluğu](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (erişim tarihi: 15 Kasım 2026)
+- [Aave yönetişimi: 29 Ekim 2026 saldırısından sonra rezerv dondurma](https://governance.aave.com/t/25954), [Aave V3 Core'un yeniden konumlandırılması](https://governance.aave.com/t/26191) ve [Ethena E-Mode birleştirmesi](https://governance.aave.com/t/26304) (erişim tarihi: 15 Kasım 2026)
+- [Galaxy Research: ETH unstaking kuyruğu neden şişti](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) ve [The Block: validatör çıkış kuyruğu](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): Temmuz 2025 borç faizleri ve stETH iskontosu (erişim tarihi: 15 Kasım 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: kapatma faktörü ve E-Mode bonusu (erişim tarihi: 15 Kasım 2026)
+- [Aave belgeleri: takas özellikleri](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [Aave V4 takas ücretleri](https://aave.com/docs/aave-v4/tools/swaps) ve [Aave MCP araçları](https://aave.com/docs/mcp/tools): teminatla geri ödeme ve V4 kaldıraç emri (erişim tarihi: 15 Kasım 2026)
+- [DeFi Saver yardım: Boost ve Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create ve Close](https://help.defisaver.com/features/leveraged-create-and-close) ve [ücretler](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (erişim tarihi: 15 Kasım 2026)
+- [Contango belgeleri: ücretler](https://docs.contango.xyz/basics/key-features/fees) ve [SSS](https://docs.contango.xyz/resources/faq) (erişim tarihi: 15 Kasım 2026)
+- [Fluid rehberleri: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) ve [Summer.fi](https://summer.fi) (erişim tarihi: 15 Kasım 2026)
+- [Morpho API](https://api.morpho.org/graphql): listelenen wstETH/WETH piyasaları; [Morpho belgeleri: likidasyon](https://docs.morpho.org/learn/concepts/liquidation) ve [Morpho yardım: uygulama özellikleri](https://help.morpho.org/en/collections/14730095-morpho-app-features) (erişim tarihi: 15 Kasım 2026)
+
+_Eğitim amaçlı içeriktir, finansal tavsiye değildir. Uyarılar riski azaltır ama likidasyonu önlemez._

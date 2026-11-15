@@ -3,6 +3,7 @@ import AaveAlertsDoNotDisturb from "~~/content/blog/da/aave-alarmer-i-forstyr-ik
 import AaveEMode from "~~/content/blog/da/aave-e-mode-forklaret.mdx";
 import AaveHealthFactor from "~~/content/blog/da/aave-health-factor-forklaret.mdx";
 import AaveLiquidationPrice from "~~/content/blog/da/aave-likvidationspris.mdx";
+import AaveLooping from "~~/content/blog/da/aave-looping-forklaret.mdx";
 import AaveInterestRates from "~~/content/blog/da/aave-renter.mdx";
 import AaveV4VsV3 from "~~/content/blog/da/aave-v4-vs-v3-forskelle.mdx";
 import AaveVsMorpho from "~~/content/blog/da/aave-vs-morpho-sammenligning.mdx";
@@ -20,6 +21,7 @@ import MorphoLiquidationAlerts from "~~/content/blog/da/morpho-likvidationsalarm
 import MorphoMidnightFixedRateLoans from "~~/content/blog/da/morpho-midnight-laan-med-fast-rente.mdx";
 import AaveMarketWindDown from "~~/content/blog/da/naar-aave-afvikler-et-marked.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/da/opsaet-aave-health-factor-alarm.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/da/overvaag-aave-health-factor.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/da/private-aave-likvidationsalarmer.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/da/saadan-fungerer-likvidation-paa-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/da/saadan-fungerer-likvidation-paa-morpho.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternativer-til-defi-saver": DefiSaverAlternatives,
   "likvidationsalarm-telegram": LiquidationAlertTelegram,
   "morpho-likvidationsalarmer": MorphoLiquidationAlerts,
+  "aave-looping-forklaret": AaveLooping,
+  "overvaag-aave-health-factor": AaveHealthFactorMonitor,
 };

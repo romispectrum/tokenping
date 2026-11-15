@@ -1,0 +1,163 @@
+export const meta = {
+  slug: "aave-looping-uitgelegd",
+  title: "Aave looping: strategie, hefboom en liquidatierisico",
+  description:
+    "Hoe Aave looping werkt: de hefboom en health factor per stap, wat een loop nu oplevert, wat tot liquidatie leidt en hoe je er een afbouwt.",
+  h1: "Aave looping: hoe een loop met hefboom werkt en wanneer hij wordt geliquideerd",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Hoe werkt looping op Aave, en wanneer wordt een loop geliquideerd?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Aave looping betekent dat je een asset stort, een nauw verwant asset ertegen leent, dat terugwisselt naar het eerste
+  asset en opnieuw stort, tot de positie een veelvoud is van het beginbedrag. Een loop verdient het verschil tussen het
+  rendement van het onderpand en de leenrente, vermenigvuldigd met de hefboom, en verliest op dezelfde manier als dat
+  verschil negatief wordt. In de E-Mode "ETH correlated" kan een loop 14,3 keer hefboom bereiken, met een health factor
+  van 1,02, waar een beweging van 2,1% tot liquidatie leidt. Op 15 november 2026 leverde een wstETH-loop met tien keer
+  hefboom ongeveer 4,4% per jaar op over de eigen ETH, tegenover 2,3% voor wstETH aanhouden zonder te lenen.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Laatst gecontroleerd: 15 november 2026.** Rentes en parameters zijn op die datum van de chain gelezen, en elke tool is
+bekeken in de eigen documentatie. Tokenping, dat deze gids publiceert, is een health factor-alertdienst voor Aave en
+Morpho die je een bericht stuurt via Signal, Telegram of e-mail; het bouwt of sluit geen loops.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Wat is looping op Aave?
+
+Een loop is één positie die in een cirkel is opgebouwd. Je stort wstETH, leent WETH ertegen, zet de WETH om in meer wstETH en stort dat ook. Met de hand kost dat veel rondes. Tools doen het in één transactie met een flash loan: ze lenen de hele schuld vooraf, kopen het onderpand, storten het en lenen daarna bij Aave om de flash loan terug te betalen.
+
+Het resultaat heeft altijd dezelfde vorm: een grote hoeveelheid van één asset als onderpand, een iets kleinere hoeveelheid van een verwant asset als schuld, en je eigen geld als dunne laag ertussen. Drie soorten komen vaak voor:
+
+- **Staking-loops.** wstETH of weETH als onderpand, WETH als schuld. De loop ontvangt het stakingrendement over de hele positie en betaalt de leenrente van WETH over de schuld.
+- **Stablecoin-loops.** sUSDe als onderpand, USDC of USDT als schuld. De loop ontvangt het sUSDe-rendement van Ethena en betaalt de leenrente van de stablecoin.
+- **Pendle PT-loops.** Een principal token als onderpand, een stablecoin als schuld. Op 15 november 2026 was er op Aave V3 Ethereum Core niets te openen: alle 16 PT-reserves daar waren verlopen, de nieuwste op 22 okt 2026.
+
+Loops leven in [E-Mode](/nl/blog/aave-e-mode-uitgelegd), want E-Mode laat je veel meer lenen tegen onderpand dat meebeweegt met de schuld. Buiten E-Mode heeft wstETH een loan-to-value-limiet van 79%; binnen de categorie "ETH correlated" is dat 93%.
+
+## Hoeveel hefboom en welke health factor heeft een loop?
+
+Hefboom is de omvang van het onderpand gedeeld door je eigen geld. Twee formules geven al het andere, waarbij LTV de limiet is tot waar je mag lenen en LT de liquidatiedrempel:
+
+- Hoogste hefboom = 1 ÷ (1 − LTV).
+- Health factor = LT × hefboom ÷ (hefboom − 1).
+
+Deze tabel is de loopcalculator voor de Aave-categorie "ETH correlated" op Ethereum Core (LTV 93%, LT 95%, gelezen op 15 nov 2026). De rendementskolom gebruikt de rentes van die dag: een stETH-APR van 2,265% bij Lido en een leenrente van 2,031% voor WETH, vóór kosten.
+
+| Hefboom       | Schuld als deel van het onderpand | Health factor | Daling van het onderpand ten opzichte van de schuld die liquideert | Rendement op je eigen ETH |
+| ------------- | --------------------------------- | ------------- | ------------------------------------------------------------------ | ------------------------- |
+| 1 (geen loop) | 0%                                | Geen          | Geen                                                               | 2,27%                     |
+| 2             | 50%                               | 1,90          | 47,4%                                                              | 2,50%                     |
+| 3             | 66,7%                             | 1,43          | 29,8%                                                              | 2,73%                     |
+| 5             | 80%                               | 1,19          | 15,8%                                                              | 3,20%                     |
+| 8             | 87,5%                             | 1,09          | 7,9%                                                               | 3,90%                     |
+| 10            | 90%                               | 1,06          | 5,3%                                                               | 4,37%                     |
+| 14,3 (limiet) | 93%                               | 1,02          | 2,1%                                                               | 5,37%                     |
+
+Lees de laatste twee kolommen samen. Van geen loop naar tien keer hefboom gaat het rendement met minder dan een factor twee omhoog, en je houdt een positie over die bij een beweging van 5,3% wordt gesloten. De [gids over de Aave health factor](/nl/blog/aave-health-factor-uitgelegd) legt het getal zelf uit, en [wat een veilige health factor is](/nl/blog/veilige-aave-health-factor) heeft dezelfde tabel met marges voor gewone leningen.
+
+Andere categorieën geven andere limieten. Op Arbitrum staat de categorie "wstETH/WETH" 94% LTV toe met een drempel van 96%, en op Base 93% met 95%. De categorie "sUSDe Stablecoins" op Ethereum Core staat 90% toe met een drempel van 92%, dus hooguit tien keer hefboom, met een health factor van 1,02 op de limiet.
+
+## Wat levert een loop vandaag op?
+
+Rendement op je eigen geld = hefboom × rendement van het onderpand − (hefboom − 1) × leenrente.
+
+Bij de staking-loop lagen de twee rentes op 15 november 2026 dicht bij elkaar: 2,265% ontvangen, 2,031% betaald. Elke extra hefboomslag voegt daarom maar het verschil van 0,23 punt toe. Aave betaalt bijna niets op gestort wstETH zelf (0,0001%), dus het stakingrendement is het enige wat de loop ontvangt.
+
+De stablecoin-loop laat zien hoeveel het geleende asset uitmaakt. Ethena meldde een sUSDe-rendement van 5,25%. Op dezelfde dag kostte lenen van USDT 4,27% op Ethereum Core en van USDC 5,49%.
+
+| sUSDe-loop met vijf keer hefboom | Leenrente | Rendement op je eigen geld |
+| -------------------------------- | --------- | -------------------------- |
+| Geen loop                        | Geen      | 5,25%                      |
+| USDT lenen                       | 4,27%     | 9,2%                       |
+| USDC lenen                       | 5,49%     | 4,3%                       |
+
+Met USDC lenen leverde de loop minder op dan sUSDe aanhouden zonder schuld. De regel is simpel: als de leenrente boven het rendement van het onderpand ligt, kost elke hefboomslag je geld. Beide rentes zijn variabel, en [de leenrente van Aave kan binnen uren pieken](/nl/blog/aave-rente).
+
+## Waardoor verliest een loop geld of wordt hij geliquideerd?
+
+Drie verschillende dingen, en alleen het tweede werkt snel.
+
+**De leenrente stijgt boven het rendement.** In juli 2025 duwde een grote opname van ETH uit Aave de leenrente van WETH van de gebruikelijke 2% tot 3% omhoog naar 18,03% op het hoogste gemeten punt, op 21 jul 2025. Tegen die rente verliest een staking-loop met tien keer hefboom ongeveer 0,4% van de eigen ETH per dag. Een renteverhoging holt een loop uit lang voordat hij hem liquideert: bij 18% zou het maanden duren voordat alleen de rente een health factor van 1,06 tot 1 had gebracht.
+
+**De prijs van het onderpand, zoals Aave die leest, daalt ten opzichte van de schuld.** Aave prijst wstETH niet uit de markt. Het vermenigvuldigt de eigen wisselkoers van Lido met de ETH/USD-feed, met een plafond op hoe snel de koers mag stijgen. Een marktkorting op stETH verandert je health factor dus niet. Een fout in de instellingen van de oracle wel. Op 10 mrt 2026 liet een verkeerd ingesteld plafond Aave de wstETH-koers ongeveer 2,85% te laag lezen op Ethereum Core en Prime. Posities met een health factor onder 1,0288 werden geliquideerd: ongeveer 10.938 wstETH over 34 accounts, zonder oninbare schuld, en de post-mortem zei dat de DAO-schatkist het verlies van de gebruikers zou dekken. Een loop op de leenlimiet zat op 1,02, binnen die band.
+
+Stablecoin-loops hebben een eigen variant. Aave prijst USDe uit de USDT/USD-feed, niet uit de marktprijs van USDe, en sUSDe als zijn vaultkoers maal die feed. Toen USDe op 10 okt 2025 op Binance tot $0,65 zakte, bleef de prijs van Aave ervoor tussen $1,0003 en $1,0057 in de blokken die we bekeken. Een loop die USDC leent, hangt nog steeds af van USDT dat standhoudt tegenover USDC. [Wat een stablecoin-depeg met je Aave-lening doet](/nl/blog/stablecoin-depeg-op-aave) gaat hierop in.
+
+**Governance verandert de regels.** Na de exploit van de hot wallet van Binance op 29 okt 2026 bevroor Aave 175 V3-reserves. Zolang een reserve bevroren is, kan er niets nieuws in worden gestort, dus de enige manier om een health factor te verhogen is aflossen. Op 10 nov 2026 vroeg een voorstel om rsETH, osETH, LBTC, tBTC en rETH op Ethereum Core te bevriezen. Het was op 15 november 2026 nog niet uitgevoerd. [Waarom opnemen of lenen op Aave mislukt](/nl/blog/waarom-opnemen-of-lenen-op-aave-mislukt) somt op wat een bevriezing blokkeert.
+
+Als de health factor wel onder 1 komt, mag een liquidator de helft van de schuld aflossen, of alles zodra de health factor 0,95 of lager is of een van beide kanten minder dan $2.000 waard is. In de categorie "ETH correlated" is de bonus van de liquidator 1%. Bij een loop met tien keer hefboom is 1% van de halve schuld ongeveer 4,5% van het geld dat je erin stak. [Hoe liquidatie op Aave werkt](/nl/blog/hoe-werkt-liquidatie-op-aave) geeft alle regels.
+
+## Hoe bouw je een loop af?
+
+Er zijn twee uitgangen, en ze kosten verschillend.
+
+**Verkopen.** "Repay with collateral" (aflossen met onderpand) in de Aave-app, of Repay of Close van een tool, wisselt onderpand om in het schuldasset tegen de marktprijs. Dat gaat snel, en hier bereikt een marktkorting je uiteindelijk. In juli 2025 zakte stETH 0,3% tot 0,6% onder ETH; bij een loop met tien keer hefboom is dat 3% tot 6% van je eigen geld. De laagste koers die we in de Curve stETH-pool bekeken in juni 2022 was 0,931 ETH per stETH. Een loop met tien keer hefboom afbouwen tegen die prijs had ongeveer twee derde van het eigen vermogen gekost.
+
+**Inwisselen.** Een opname bij Lido betaalt de volledige wisselkoers. Op 15 november 2026 schatte Lido ongeveer 27,6 uur voor maximaal 1.000 stETH en ongeveer 4,2 dagen voor 50.000. Maar het wstETH moet eerst uit de positie, en dat kan een loop niet zonder schuld af te lossen, dus inwisselen werkt in kleine stappen of met ander geld. In juli 2025 liep de wachttijd voor het verlaten van validators op tot meer dan acht dagen.
+
+Een loop is dus makkelijk te openen en kan duur zijn om te verlaten, juist in de dagen dat je weg wilt.
+
+## Welke tools bouwen een loop in één transactie?
+
+| Tool           | Wat het doet                                                          | Wallet                                              | Vermelde vergoeding                                 |
+| -------------- | --------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| Aave-app (V3)  | Geen loop. Aflossen met onderpand, onderpandswap en schuldswap        | Je eigen wallet                                     | Niet vermeld                                        |
+| Aave V4        | Een hefboomorder in de API; op 15 november 2026 niet aan in Aave Pro  | Je eigen wallet                                     | Swaps: 0,15% of 0,25%, plus 0,05% op een flash loan |
+| DeFi Saver     | Leveraged Create, Boost, Repay en Close op Aave V3, Aave V4 en Morpho | Create en Close vragen een Safe smart wallet        | 0,01%, 0,10% of 0,25% van de swap, per paar         |
+| Contango       | Loops met één klik op Aave, Morpho en andere markten                  | Contango beheert het account; de positie is een NFT | 0,05% of 0,25% van de verandering in omvang         |
+| Fluid Multiply | Loops op de eigen vaults van Fluid, niet op Aave of Morpho            | Niet vermeld                                        | Niet vermeld                                        |
+| Morpho-app     | Geen hefboomfunctie gevonden                                          | Je eigen wallet                                     | Geen                                                |
+| Summer.fi      | Gedeactiveerd                                                         | Geen                                                | Geen                                                |
+
+Een praktisch punt: als een tool de positie in een smart wallet bewaart, hoort de health factor bij het adres van die wallet, niet bij de wallet waarmee je tekent. Een tracker of alert moet het adres volgen dat de lening houdt. [DeFi Saver-alternatieven](/nl/blog/defi-saver-alternatieven) vergelijkt de tools die ook voor je kunnen aflossen.
+
+## Is looping op Morpho anders?
+
+Op drie punten.
+
+- **Eén getal.** Een Morpho-markt heeft één limiet, de LLTV, die zowel het maximum is dat je kunt lenen als de lijn waar liquidatie begint. Niets belet je een positie precies daarop te openen.
+- **Hogere limieten.** De grootste wstETH/WETH-markt op Ethereum heeft een LLTV van 96,5% ($51,1 mln geleend tegen 2,20% op 15 november 2026), en een andere 94,5% ($13,4 mln). Dat geeft 28,6 en 18,2 keer hefboom.
+- **Geen halve stap.** Een liquidator kan de hele schuld in één transactie aflossen. De bonus volgt uit de LLTV: ongeveer 1,06% bij 96,5% en 1,68% bij 94,5%.
+
+Ook deze markten prijzen wstETH uit de wisselkoers, niet uit de markt. Elke Morpho-markt heeft een eigen oracle, gekozen bij het aanmaken van de markt, dus controleer die voordat je loopt. [De gids over de Morpho health factor](/nl/blog/morpho-health-factor-uitgelegd) en [hoe liquidatie op Morpho werkt](/nl/blog/hoe-werkt-liquidatie-op-morpho) leggen de rest uit.
+
+## Kan een alert een loop beschermen?
+
+Dat hangt af van waar je hem draait.
+
+Een loop op de leenlimiet zit op een health factor van ongeveer 1,02. Daar helpt geen alert: één oracle-update kan onder 1 komen voordat er een bericht aankomt. Een loop met marge is anders. Bij vijf keer hefboom in de categorie "ETH correlated" is de health factor 1,19, en wat die uitholt, rente en een langzaam veranderend renteverschil, duurt dagen of weken.
+
+Tokenping leest je health factor elke 5 minuten van de chain en stuurt, zolang hij onder je drempel ligt, elke 15 minuten een bericht via Signal, Telegram of e-mail.
+
+- **Op Aave** loopt de drempel van 1,1 tot 10. Dat past bij een staking-loop tot ongeveer zeven keer hefboom, waar de health factor nog boven 1,1 ligt.
+- **Op Morpho** loopt de drempel tot 1,02 omlaag, omdat posities met een hoge LLTV lager zitten.
+
+1. Open het [Aave-dashboard](/nl/aave) of het [Morpho-dashboard](/nl/morpho) en koppel de wallet die de loop houdt. Je posities bekijken vraagt geen betaling.
+2. Betaal voor alerttoegang (<AlertPrice />, in USDC op Arbitrum One) en log in door een bericht te ondertekenen.
+3. Stel de drempel iets boven het niveau in waarop je zou ingrijpen, en druk op **Test sturen**.
+
+[Hoe je een health factor-alert instelt](/nl/blog/aave-health-factor-alert-instellen) behandelt elke stap. Een alert waarschuwt je; hij lost niet af. Wil je de positie zonder alerts zien, dan vergelijkt [Aave health factor-monitors](/nl/blog/aave-health-factor-monitor) de trackers.
+
+## Bronnen
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) en [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) op Ethereum, gelezen op blok 26419304, met de Pools op [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) en [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): E-Mode-categorieën, leenrentes, prijzen en PT-vervaldata (geraadpleegd op 15 november 2026)
+- [Lido API: stETH APR](https://eth-api.lido.fi/v1/protocol/steth/apr/last) en [schatting van de opnametijd](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (geraadpleegd op 15 november 2026)
+- [Ethena API: protocol- en stakingrendement](https://ethena.fi/api/yields/protocol-and-staking-yield) (geraadpleegd op 15 november 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): hoe de adapters met plafond voor wisselkoersen, stablecoins en PT's de prijs bepalen (geraadpleegd op 15 november 2026)
+- [Aave governance: update van de sUSDe- en USDe-prijsfeed](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) en [Ethena USDe-risico-oracle](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe geprijsd als USDT, en de Binance-prijs van 10 okt 2025 (geraadpleegd op 15 november 2026)
+- [Aave governance: post-mortem, afwijkende wisselkoers van wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (geraadpleegd op 15 november 2026)
+- [Aave governance: bevriezing van reserves na de exploit van 29 okt 2026](https://governance.aave.com/t/25954), [herpositionering van Aave V3 Core](https://governance.aave.com/t/26191) en [consolidatie van Ethena E-Mode](https://governance.aave.com/t/26304) (geraadpleegd op 15 november 2026)
+- [Galaxy Research: waarom de ETH-unstakingwachtrij opzwol](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) en [The Block: wachtrij voor validatoruitstap](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): leenrentes en de stETH-korting van juli 2025 (geraadpleegd op 15 november 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor en E-Mode-bonus (geraadpleegd op 15 november 2026)
+- [Aave docs: swapfuncties](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [Aave V4-swapkosten](https://aave.com/docs/aave-v4/tools/swaps) en [Aave MCP-tools](https://aave.com/docs/mcp/tools): aflossen met onderpand en de hefboomorder van V4 (geraadpleegd op 15 november 2026)
+- [DeFi Saver help: Boost en Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create en Close](https://help.defisaver.com/features/leveraged-create-and-close) en [vergoedingen](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (geraadpleegd op 15 november 2026)
+- [Contango docs: vergoedingen](https://docs.contango.xyz/basics/key-features/fees) en [FAQ](https://docs.contango.xyz/resources/faq) (geraadpleegd op 15 november 2026)
+- [Fluid-gidsen: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) en [Summer.fi](https://summer.fi) (geraadpleegd op 15 november 2026)
+- [Morpho API](https://api.morpho.org/graphql): vermelde wstETH/WETH-markten; [Morpho docs: liquidatie](https://docs.morpho.org/learn/concepts/liquidation) en [Morpho-help: appfuncties](https://help.morpho.org/en/collections/14730095-morpho-app-features) (geraadpleegd op 15 november 2026)
+
+_Educatieve inhoud, geen financieel advies. Alerts verkleinen het risico, maar voorkomen geen liquidatie._

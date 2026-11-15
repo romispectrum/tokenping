@@ -1,0 +1,165 @@
+export const meta = {
+  slug: "looping-sur-aave",
+  title: "Aave looping : stratégie, levier et risque de liquidation",
+  description:
+    "Comment fonctionne l'Aave looping : levier et facteur de santé à chaque étape, ce que rapporte une boucle, ce qui la liquide et comment la défaire.",
+  h1: "Aave looping : comment fonctionne une boucle à effet de levier et quand elle est liquidée",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Comment fonctionne le looping sur Aave, et quand une boucle est-elle liquidée ?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  L'Aave looping consiste à déposer un actif, à emprunter contre lui un actif très proche, à le rééchanger contre le
+  premier actif et à le déposer de nouveau, jusqu'à ce que la position fasse plusieurs fois sa taille de départ. Une
+  boucle gagne l'écart entre le rendement du collatéral et le taux d'emprunt, multiplié par le levier, et perd de la
+  même façon quand cet écart devient négatif. Dans l'E-Mode « ETH correlated » d'Aave, une boucle peut atteindre un
+  levier de 14,3 fois, où le facteur de santé est de 1,02 et où un mouvement de 2,1 % mène à la liquidation. Le 15
+  novembre 2026, une boucle wstETH à dix fois rapportait environ 4,4 % par an sur son propre ETH, contre 2,3 % pour
+  détenir du wstETH sans emprunter.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Dernière vérification : 15 novembre 2026.** Les taux et les paramètres ont été lus sur la chaîne ce jour-là, et chaque
+outil a été revérifié dans sa propre documentation. Tokenping, qui publie ce guide, est un service d'alertes de facteur
+de santé pour Aave et Morpho qui vous écrit sur Signal, Telegram ou par e-mail ; il ne construit ni ne défait de
+boucles.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Qu'est-ce que le looping sur Aave ?
+
+Une boucle est une position construite en cercle. Vous déposez du wstETH, vous empruntez du WETH contre lui, vous transformez le WETH en davantage de wstETH et vous déposez aussi celui-ci. À la main, il faut de nombreux tours. Des outils le font en une seule transaction grâce à un flash loan : ils empruntent d'emblée toute la dette, achètent le collatéral, le déposent, puis empruntent sur Aave pour rembourser le flash loan.
+
+Le résultat a toujours la même forme : une grande quantité d'un actif en collatéral, une quantité un peu plus petite d'un actif apparenté en dette, et votre propre argent comme fine tranche entre les deux. Trois types sont courants :
+
+- **Les boucles de staking.** Du wstETH ou du weETH en collatéral, du WETH en dette. La boucle touche le rendement de staking sur toute la position et paie le taux d'emprunt du WETH sur la dette.
+- **Les boucles de stablecoins.** Du sUSDe en collatéral, de l'USDC ou de l'USDT en dette. La boucle touche le rendement du sUSDe d'Ethena et paie le taux d'emprunt du stablecoin.
+- **Les boucles Pendle PT.** Un principal token en collatéral, un stablecoin en dette. Le 15 novembre 2026, aucune ne pouvait être ouverte sur Aave V3 Ethereum Core : les 16 réserves PT y étaient arrivées à échéance, la plus récente le 22 octobre 2026.
+
+Les boucles vivent dans l'[E-Mode](/fr/blog/e-mode-aave), car l'E-Mode permet d'emprunter bien davantage contre un collatéral qui évolue avec la dette. Hors E-Mode, le wstETH a une limite de ratio prêt/valeur (LTV) de 79 % ; dans la catégorie « ETH correlated », elle est de 93 %.
+
+## Quel levier et quel facteur de santé a une boucle ?
+
+Le levier est la taille du collatéral divisée par votre propre argent. Deux formules donnent tout le reste, où le LTV est la limite jusqu'à laquelle vous pouvez emprunter et LT le seuil de liquidation :
+
+- Levier maximal = 1 ÷ (1 − LTV).
+- Facteur de santé = LT × levier ÷ (levier − 1).
+
+Ce tableau est la calculatrice de looping pour la catégorie « ETH correlated » d'Aave sur Ethereum Core (LTV 93 %, LT 95 %, lus le 15 novembre 2026). La colonne du rendement utilise les taux de ce jour : un APR du stETH de Lido de 2,265 % et un taux d'emprunt du WETH de 2,031 %, avant frais.
+
+| Levier          | Dette en part du collatéral | Facteur de santé | Baisse du collatéral face à la dette qui liquide | Rendement sur votre propre ETH |
+| --------------- | --------------------------- | ---------------- | ------------------------------------------------ | ------------------------------ |
+| 1 (sans boucle) | 0 %                         | Aucun            | Aucune                                           | 2,27 %                         |
+| 2               | 50 %                        | 1,90             | 47,4 %                                           | 2,50 %                         |
+| 3               | 66,7 %                      | 1,43             | 29,8 %                                           | 2,73 %                         |
+| 5               | 80 %                        | 1,19             | 15,8 %                                           | 3,20 %                         |
+| 8               | 87,5 %                      | 1,09             | 7,9 %                                            | 3,90 %                         |
+| 10              | 90 %                        | 1,06             | 5,3 %                                            | 4,37 %                         |
+| 14,3 (limite)   | 93 %                        | 1,02             | 2,1 %                                            | 5,37 %                         |
+
+Lisez ensemble les deux dernières colonnes. Passer de l'absence de boucle à un levier de dix fois fait moins que doubler le rendement, et laisse une position qu'un mouvement de 5,3 % ferme. Le [guide du facteur de santé Aave](/fr/blog/facteur-de-sante-aave) explique le chiffre lui-même, et [le facteur de santé sûr](/fr/blog/facteur-de-sante-aave-sur) donne le même tableau de marges pour les prêts ordinaires.
+
+D'autres catégories donnent d'autres limites. Sur Arbitrum, la catégorie « wstETH/WETH » autorise un LTV de 94 % avec un seuil de 96 %, et sur Base 93 % avec 95 %. La catégorie « sUSDe Stablecoins » sur Ethereum Core autorise 90 % avec un seuil de 92 %, soit dix fois de levier au plus, avec un facteur de santé de 1,02 à la limite.
+
+## Que rapporte une boucle aujourd'hui ?
+
+Rendement sur votre propre argent = levier × rendement du collatéral − (levier − 1) × taux d'emprunt.
+
+Pour la boucle de staking, les deux taux étaient proches le 15 novembre 2026 : 2,265 % gagnés, 2,031 % payés. Chaque tour de levier supplémentaire n'ajoute donc que l'écart de 0,23 point. Aave ne verse presque rien sur le wstETH déposé lui-même (0,0001 %), si bien que le rendement de staking est tout ce que la boucle encaisse.
+
+La boucle de stablecoins montre à quel point l'actif emprunté compte. Ethena annonçait un rendement du sUSDe de 5,25 %. Le même jour, emprunter de l'USDT coûtait 4,27 % sur Ethereum Core et de l'USDC 5,49 %.
+
+| Boucle sUSDe à 5 fois de levier | Taux d'emprunt | Rendement sur votre propre argent |
+| ------------------------------- | -------------- | --------------------------------- |
+| Sans boucle                     | Aucun          | 5,25 %                            |
+| Emprunt d'USDT                  | 4,27 %         | 9,2 %                             |
+| Emprunt d'USDC                  | 5,49 %         | 4,3 %                             |
+
+En empruntant de l'USDC, la boucle rapportait moins que détenir du sUSDe sans aucune dette. La règle est simple : quand le taux d'emprunt dépasse le rendement du collatéral, chaque tour de levier vous coûte. Les deux taux sont variables, et [les taux d'emprunt d'Aave peuvent s'envoler](/fr/blog/taux-interet-aave) en quelques heures.
+
+## Qu'est-ce qui fait perdre de l'argent à une boucle ou la fait liquider ?
+
+Trois choses différentes, et seule la deuxième agit vite.
+
+**Le taux d'emprunt passe au-dessus du rendement.** En juillet 2025, un important retrait d'ETH d'Aave a fait monter le taux d'emprunt du WETH de ses 2 % à 3 % habituels jusqu'à 18,03 % à son point échantillonné le plus haut, le 21 juillet 2025. À ce taux, une boucle de staking à dix fois perd environ 0,4 % de son propre ETH par jour. Un pic de taux draine une boucle bien avant de la liquider : à 18 %, il faudrait des mois pour que les seuls intérêts ramènent un facteur de santé de 1,06 à 1.
+
+**Le prix du collatéral, tel qu'Aave le lit, baisse face à la dette.** Aave ne prend pas le prix du wstETH sur le marché. Il multiplie le taux de change propre à Lido par le flux ETH/USD, avec un plafond sur la vitesse à laquelle ce taux peut croître. Une décote de marché sur le stETH ne fait donc pas bouger votre facteur de santé. Une erreur dans les réglages de l'oracle, si. Le 10 mars 2026, un plafond mal configuré a fait lire à Aave un taux du wstETH inférieur d'environ 2,85 % sur Ethereum Core et Prime. Les positions dont le facteur de santé était sous 1,0288 ont été liquidées : environ 10 938 wstETH sur 34 comptes, sans mauvaise dette, et le post-mortem indiquait que la trésorerie de la DAO couvrirait la perte des utilisateurs. Une boucle à la limite d'emprunt se trouvait à 1,02, dans cette bande.
+
+Les boucles de stablecoins ont leur propre version. Aave évalue l'USDe à partir du flux USDT/USD, pas du prix de marché de l'USDe, et le sUSDe comme le taux de son vault multiplié par ce flux. Quand l'USDe est tombé jusqu'à 0,65 $ sur Binance le 10 octobre 2025, le prix qu'Aave lui donnait est resté entre 1,0003 $ et 1,0057 $ dans les blocs que nous avons échantillonnés. Une boucle qui emprunte de l'USDC dépend quand même du maintien de l'USDT face à l'USDC. [Ce qu'un depeg de stablecoin fait à votre prêt Aave](/fr/blog/depeg-stablecoin-aave) traite ce point.
+
+**La gouvernance change les règles.** Après l'exploit du hot wallet de Binance du 29 octobre 2026, Aave a gelé 175 réserves V3. Tant qu'une réserve est gelée, rien de nouveau ne peut y être déposé, et le seul moyen de relever un facteur de santé est de rembourser. Le 10 novembre 2026, une proposition demandait de geler rsETH, osETH, LBTC, tBTC et rETH sur Ethereum Core. Elle n'avait pas été exécutée le 15 novembre 2026. [Pourquoi un retrait ou un emprunt Aave échoue](/fr/blog/pourquoi-retrait-ou-emprunt-aave-echoue) liste ce qu'un gel bloque.
+
+Quand le facteur de santé passe bien sous 1, un liquidateur peut rembourser jusqu'à la moitié de la dette, ou toute la dette une fois le facteur de santé à 0,95 ou moins, ou si l'un des deux côtés vaut moins de 2 000 $. Dans la catégorie « ETH correlated », le bonus du liquidateur est de 1 %. Sur une boucle à dix fois, 1 % de la moitié de la dette représente environ 4,5 % de l'argent que vous avez mis. [Comment fonctionne la liquidation sur Aave](/fr/blog/fonctionnement-liquidation-aave) donne toutes les règles.
+
+## Comment défaire une boucle ?
+
+Il y a deux sorties, et elles ne coûtent pas la même chose.
+
+**Vendre.** « Repay with collateral » (rembourser avec le collatéral) dans l'application Aave, ou le Repay ou le Close d'un outil, échange du collatéral contre l'actif de la dette au prix du marché. C'est rapide, et c'est là qu'une décote de marché finit par vous atteindre. En juillet 2025, le stETH a glissé de 0,3 % à 0,6 % sous l'ETH ; sur une boucle à dix fois, cela fait 3 % à 6 % de votre propre argent. La cote la plus basse que nous ayons échantillonnée dans le pool stETH de Curve en juin 2022 était de 0,931 ETH par stETH. Défaire une boucle à dix fois à ce prix aurait consommé environ les deux tiers de ses fonds propres.
+
+**Racheter.** Un retrait Lido paie le taux de change complet. Le 15 novembre 2026, Lido estimait environ 27,6 heures pour jusqu'à 1 000 stETH et environ 4,2 jours pour 50 000. Mais le wstETH doit d'abord quitter la position, ce qu'une boucle ne peut pas faire sans rembourser de la dette : le rachat se fait donc par petites étapes ou avec d'autres fonds. En juillet 2025, l'attente de sortie des validateurs a dépassé huit jours.
+
+Une boucle est donc facile à ouvrir et peut coûter cher à quitter, précisément les jours où vous voudriez partir.
+
+## Quels outils construisent une boucle en une seule transaction ?
+
+| Outil                 | Ce qu'il fait                                                                | Wallet                                           | Frais indiqués                                          |
+| --------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------- |
+| Application Aave (V3) | Pas de boucle. Repay with collateral, échange de collatéral et de dette      | Votre propre wallet                              | Non indiqué                                             |
+| Aave V4               | Un ordre de levier dans l'API ; pas activé dans Aave Pro le 15 novembre 2026 | Votre propre wallet                              | Swaps : 0,15 % ou 0,25 %, plus 0,05 % sur un flash loan |
+| DeFi Saver            | Leveraged Create, Boost, Repay et Close sur Aave V3, Aave V4 et Morpho       | Create et Close demandent un smart wallet Safe   | 0,01 %, 0,10 % ou 0,25 % du swap, selon la paire        |
+| Contango              | Des boucles en un clic sur Aave, Morpho et d'autres marchés                  | Contango gère le compte ; la position est un NFT | 0,05 % ou 0,25 % de la variation de taille              |
+| Fluid Multiply        | Des boucles sur les vaults propres à Fluid, pas sur Aave ni Morpho           | Non indiqué                                      | Non indiqué                                             |
+| Application Morpho    | Aucune fonction de levier trouvée                                            | Votre propre wallet                              | Aucun                                                   |
+| Summer.fi             | Désactivé                                                                    | Aucun                                            | Aucun                                                   |
+
+Un point pratique : quand un outil garde la position dans un smart wallet, le facteur de santé appartient à l'adresse de ce wallet, pas au wallet avec lequel vous signez. Un suivi ou une alerte doit surveiller l'adresse qui détient le prêt. [Les alternatives à DeFi Saver](/fr/blog/alternatives-a-defi-saver) comparent les outils qui peuvent aussi rembourser à votre place.
+
+## Le looping sur Morpho est-il différent ?
+
+Sur trois points.
+
+- **Un seul chiffre.** Un marché Morpho a une seule limite, le LLTV, qui est à la fois le maximum que vous pouvez emprunter et la ligne où commence la liquidation. Rien ne vous empêche d'ouvrir une position pile dessus.
+- **Des limites plus hautes.** Le plus grand marché wstETH/WETH sur Ethereum a un LLTV de 96,5 % (51,1 M$ empruntés à 2,20 % le 15 novembre 2026), et un autre de 94,5 % (13,4 M$). Cela permet 28,6 et 18,2 fois de levier.
+- **Pas de demi-étape.** Un liquidateur peut rembourser toute la dette en une transaction. Le bonus découle du LLTV : environ 1,06 % à 96,5 % et 1,68 % à 94,5 %.
+
+Ces marchés évaluent aussi le wstETH à partir de son taux de change, pas du marché. Chaque marché Morpho a son propre oracle, choisi à sa création, alors vérifiez-le avant de faire une boucle. [Le guide du facteur de santé Morpho](/fr/blog/facteur-de-sante-morpho) et [le fonctionnement de la liquidation Morpho](/fr/blog/fonctionnement-liquidation-morpho) expliquent le reste.
+
+## Une alerte peut-elle protéger une boucle ?
+
+Cela dépend de l'endroit où vous la placez.
+
+Une boucle à la limite d'emprunt se trouve à un facteur de santé d'environ 1,02. Aucune alerte n'aide là : une seule mise à jour d'oracle peut passer sous 1 avant l'arrivée du moindre message. Une boucle avec de la marge, c'est différent. À cinq fois de levier dans la catégorie « ETH correlated », le facteur de santé est de 1,19, et ce qui l'érode, les intérêts et un écart de taux qui change lentement, prend des jours ou des semaines.
+
+Tokenping lit votre facteur de santé sur la chaîne toutes les 5 minutes et, tant qu'il est sous votre seuil, vous écrit toutes les 15 minutes sur Signal, Telegram ou par e-mail.
+
+- **Sur Aave**, le seuil va de 1,1 à 10. Cela convient à une boucle de staking allant jusqu'à environ sept fois de levier, où le facteur de santé reste au-dessus de 1,1.
+- **Sur Morpho**, le seuil descend jusqu'à 1,02, car les positions à LLTV élevé se placent plus bas.
+
+1. Ouvrez le [tableau de bord Aave](/fr/aave) ou le [tableau de bord Morpho](/fr/morpho) et connectez le wallet qui détient la boucle. Consulter vos positions ne demande aucun paiement.
+2. Payez l'accès aux alertes (<AlertPrice />, en USDC sur Arbitrum One) et connectez-vous en signant un message.
+3. Fixez le seuil un peu au-dessus du niveau auquel vous agiriez, puis appuyez sur **Envoyer un test**.
+
+[Comment configurer une alerte de facteur de santé](/fr/blog/configurer-alertes-facteur-de-sante-aave) détaille chaque étape. Une alerte vous prévient ; elle ne rembourse pas. Si vous voulez voir la position sans alertes, [les outils de suivi du facteur de santé Aave](/fr/blog/suivi-facteur-de-sante-aave) sont comparés dans un guide à part.
+
+## Sources
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) et [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) sur Ethereum, lus au bloc 26419304, avec les Pools sur [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) et [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD) : catégories E-Mode, taux d'emprunt, prix et échéances des PT (consulté le 15 novembre 2026)
+- [API Lido : APR du stETH](https://eth-api.lido.fi/v1/protocol/steth/apr/last) et [estimation du délai de retrait](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (consulté le 15 novembre 2026)
+- [API Ethena : rendement du protocole et du staking](https://ethena.fi/api/yields/protocol-and-staking-yield) (consulté le 15 novembre 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md) : fonctionnement des adaptateurs de prix plafonnés (taux de change, stablecoins et PT) (consulté le 15 novembre 2026)
+- [Gouvernance Aave : mise à jour du flux de prix sUSDe et USDe](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) et [oracle de risque Ethena USDe](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303) : USDe évalué comme l'USDT, et prix Binance du 10 octobre 2025 (consulté le 15 novembre 2026)
+- [Gouvernance Aave : post-mortem, désalignement du taux de change du wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (consulté le 15 novembre 2026)
+- [Gouvernance Aave : gel des réserves après l'exploit du 29 octobre 2026](https://governance.aave.com/t/25954), [repositionnement d'Aave V3 Core](https://governance.aave.com/t/26191) et [consolidation de l'E-Mode Ethena](https://governance.aave.com/t/26304) (consulté le 15 novembre 2026)
+- [Galaxy Research : pourquoi la file de retrait d'ETH a gonflé](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) et [The Block : file de sortie des validateurs](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever) : taux d'emprunt de juillet 2025 et décote du stETH (consulté le 15 novembre 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin : facteur de clôture et bonus E-Mode (consulté le 15 novembre 2026)
+- [Documentation Aave : fonctions de swap](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [frais de swap d'Aave V4](https://aave.com/docs/aave-v4/tools/swaps) et [outils MCP d'Aave](https://aave.com/docs/mcp/tools) : remboursement avec le collatéral et ordre de levier V4 (consulté le 15 novembre 2026)
+- [Aide DeFi Saver : Boost et Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create et Close](https://help.defisaver.com/features/leveraged-create-and-close) et [frais](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (consulté le 15 novembre 2026)
+- [Documentation Contango : frais](https://docs.contango.xyz/basics/key-features/fees) et [FAQ](https://docs.contango.xyz/resources/faq) (consulté le 15 novembre 2026)
+- [Guides Fluid : Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) et [Summer.fi](https://summer.fi) (consulté le 15 novembre 2026)
+- [API Morpho](https://api.morpho.org/graphql) : marchés wstETH/WETH listés ; [documentation Morpho : liquidation](https://docs.morpho.org/learn/concepts/liquidation) et [aide Morpho : fonctions de l'application](https://help.morpho.org/en/collections/14730095-morpho-app-features) (consulté le 15 novembre 2026)
+
+_Contenu éducatif, pas un conseil financier. Les alertes réduisent le risque, elles n'empêchent pas la liquidation._

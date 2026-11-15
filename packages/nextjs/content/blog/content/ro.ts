@@ -26,6 +26,8 @@ import CryptoBackedLoans from "~~/content/blog/ro/imprumuturi-garantate-cu-crypt
 import AaveMarketWindDown from "~~/content/blog/ro/inchiderea-unei-piete-aave.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/ro/instrumente-alerte-lichidare-aave.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/ro/lichidat-pe-aave-sau-morpho-ce-faci-acum.mdx";
+import AaveLooping from "~~/content/blog/ro/looping-pe-aave.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/ro/monitorizare-health-factor-aave.mdx";
 import MorphoPreLiquidation from "~~/content/blog/ro/pre-lichidare-morpho.mdx";
 import AaveLiquidationPrice from "~~/content/blog/ro/pretul-de-lichidare-aave.mdx";
 import ShortFiatWithAave from "~~/content/blog/ro/short-pe-fiat-cu-aave.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternative-la-defi-saver": DefiSaverAlternatives,
   "alerta-de-lichidare-telegram": LiquidationAlertTelegram,
   "alerte-de-lichidare-morpho": MorphoLiquidationAlerts,
+  "looping-pe-aave": AaveLooping,
+  "monitorizare-health-factor-aave": AaveHealthFactorMonitor,
 };

@@ -2,10 +2,12 @@
 import AaveAlertsDoNotDisturb from "~~/content/blog/aave-alerts-do-not-disturb.mdx";
 import AaveEMode from "~~/content/blog/aave-e-mode.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/aave-health-factor-alert-setup.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/aave-health-factor-monitor.mdx";
 import AaveHealthFactor from "~~/content/blog/aave-health-factor.mdx";
 import AaveInterestRates from "~~/content/blog/aave-interest-rates.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/aave-liquidation-alert-tools.mdx";
 import AaveLiquidationPrice from "~~/content/blog/aave-liquidation-price.mdx";
+import AaveLooping from "~~/content/blog/aave-looping.mdx";
 import AaveMarketWindDown from "~~/content/blog/aave-market-wind-down.mdx";
 import AaveV4VsV3 from "~~/content/blog/aave-v4-vs-v3.mdx";
 import AaveVsMorpho from "~~/content/blog/aave-vs-morpho.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "defi-saver-alternatives": DefiSaverAlternatives,
   "liquidation-alert-telegram": LiquidationAlertTelegram,
   "morpho-liquidation-alerts": MorphoLiquidationAlerts,
+  "aave-looping": AaveLooping,
+  "aave-health-factor-monitor": AaveHealthFactorMonitor,
 };

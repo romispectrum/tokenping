@@ -398,6 +398,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping",
+        title: "Aave looping: strategy, leverage and liquidation risk",
+        description:
+          "How Aave looping works: the leverage and health factor at each step, what a loop earns today, what gets it liquidated, and how to unwind one.",
+        h1: "Aave looping: how a leveraged loop works and when it is liquidated",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "How does looping on Aave work, and when does a loop get liquidated?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-health-factor-monitor",
+        title: "Aave health factor monitor: position trackers compared",
+        description:
+          "Which trackers show your Aave health factor: the Aave app, DeBank, Rabby, DeFi Saver and two extensions. Plus how to read it from the contract yourself.",
+        h1: "Aave health factor monitor: which trackers show the number, and how to read it yourself",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Which tools show my Aave health factor, and how do I read it myself?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   cs: [
     {
@@ -791,6 +817,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "looping-na-aave",
+        title: "Looping na Aave: strategie, páka a riziko likvidace",
+        description:
+          "Jak funguje looping na Aave: páka a health factor v každém kroku, co smyčka dnes vydělá, co ji dostane do likvidace a jak ji rozpustit.",
+        h1: "Looping na Aave: jak funguje smyčka s pákou a kdy skončí likvidací",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Jak funguje looping na Aave a kdy je smyčka zlikvidována?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "sledovani-health-factoru-aave",
+        title: "Sledování health factoru Aave: srovnání nástrojů",
+        description:
+          "Které nástroje ukazují váš health factor na Aave: aplikace Aave, DeBank, Rabby, DeFi Saver a dvě rozšíření. A jak ho přečíst přímo z kontraktu.",
+        h1: "Sledování health factoru Aave: které nástroje číslo ukážou a jak ho přečíst sami",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Které nástroje ukazují můj health factor na Aave a jak ho přečtu sám?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -1192,6 +1244,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "looping-en-aave",
+        title: "Looping en Aave: estrategia, apalancamiento y riesgo",
+        description:
+          "Cómo funciona el looping en Aave: apalancamiento y factor de salud en cada paso, lo que rinde hoy, qué lo liquida y cómo deshacerlo.",
+        h1: "Looping en Aave: cómo funciona un bucle apalancado y cuándo se liquida",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "¿Cómo funciona el looping en Aave y cuándo se liquida un bucle?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "monitor-factor-de-salud-aave",
+        title: "Monitor de factor de salud de Aave: rastreadores comparados",
+        description:
+          "Qué rastreadores muestran tu factor de salud de Aave: la app de Aave, DeBank, Rabby, DeFi Saver y dos extensiones, y cómo leerlo tú mismo del contrato.",
+        h1: "Monitor de factor de salud de Aave: qué rastreadores muestran la cifra y cómo leerla tú mismo",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "¿Qué herramientas muestran mi factor de salud de Aave y cómo lo leo yo mismo?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   hi: [
     {
@@ -1585,6 +1663,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-looping-kya-hai",
+        title: "Aave looping क्या है: रणनीति, लीवरेज और लिक्विडेशन जोखिम",
+        description:
+          "Aave looping कैसे काम करता है: हर कदम पर लीवरेज और हेल्थ फ़ैक्टर, आज लूप कितना कमाता है, क्या उसे लिक्विडेट करवाता है, और उसे कैसे खोलें।",
+        h1: "Aave looping क्या है: लीवरेज वाला लूप कैसे चलता है और कब लिक्विडेट होता है",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Aave पर looping कैसे काम करता है, और लूप कब लिक्विडेट होता है?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-health-factor-monitor",
+        title: "Aave हेल्थ फ़ैक्टर मॉनिटर: पोज़िशन ट्रैकर की तुलना",
+        description:
+          "कौन-से ट्रैकर आपका Aave हेल्थ फ़ैक्टर दिखाते हैं: Aave ऐप, DeBank, Rabby, DeFi Saver और दो एक्सटेंशन। साथ में इसे कॉन्ट्रैक्ट से खुद पढ़ने का तरीका।",
+        h1: "Aave हेल्थ फ़ैक्टर मॉनिटर: कौन-से ट्रैकर यह संख्या दिखाते हैं, और इसे खुद कैसे पढ़ें",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "कौन-से टूल मेरा Aave हेल्थ फ़ैक्टर दिखाते हैं, और मैं इसे खुद कैसे पढ़ूँ?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -1985,6 +2089,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping-erklaert",
+        title: "Aave Looping: Strategie, Hebel und Liquidationsrisiko",
+        description:
+          "So funktioniert Aave Looping: Hebel und Health Factor je Schritt, was ein Loop heute abwirft, was ihn liquidiert und wie du ihn auflöst.",
+        h1: "Aave Looping: wie ein Hebel-Loop funktioniert und wann er liquidiert wird",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Wie funktioniert Looping auf Aave, und wann wird ein Loop liquidiert?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-health-factor-ueberwachen",
+        title: "Aave Health Factor überwachen: Tracker im Vergleich",
+        description:
+          "Welche Tracker den Aave Health Factor zeigen: Aave App, DeBank, Rabby, DeFi Saver und zwei Erweiterungen. Dazu: wie du ihn selbst aus dem Contract liest.",
+        h1: "Aave Health Factor überwachen: welche Tracker die Zahl zeigen und wie du sie selbst liest",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Welche Tools zeigen meinen Aave Health Factor, und wie lese ich ihn selbst aus?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   vi: [
     {
@@ -2379,6 +2509,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "looping-tren-aave",
+        title: "Looping trên Aave: chiến lược, đòn bẩy và rủi ro thanh lý",
+        description:
+          "Aave looping hoạt động ra sao: đòn bẩy và hệ số sức khỏe ở từng bước, một loop sinh lời bao nhiêu hiện nay, điều gì gây thanh lý và cách gỡ loop.",
+        h1: "Aave looping: loop đòn bẩy hoạt động ra sao và khi nào bị thanh lý",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Looping trên Aave hoạt động thế nào, và khi nào một loop bị thanh lý?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "theo-doi-he-so-suc-khoe-aave",
+        title: "Theo dõi hệ số sức khỏe Aave: so sánh các công cụ",
+        description:
+          "Công cụ nào hiện hệ số sức khỏe Aave: ứng dụng Aave, DeBank, Rabby, DeFi Saver và hai tiện ích mở rộng. Cùng cách tự đọc số này từ hợp đồng.",
+        h1: "Theo dõi hệ số sức khỏe Aave: công cụ nào hiện con số này, và cách tự đọc nó",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Công cụ nào hiện hệ số sức khỏe Aave của tôi, và làm sao để tự đọc nó?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -2779,6 +2935,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "looping-sur-aave",
+        title: "Aave looping : stratégie, levier et risque de liquidation",
+        description:
+          "Comment fonctionne l'Aave looping : levier et facteur de santé à chaque étape, ce que rapporte une boucle, ce qui la liquide et comment la défaire.",
+        h1: "Aave looping : comment fonctionne une boucle à effet de levier et quand elle est liquidée",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Comment fonctionne le looping sur Aave, et quand une boucle est-elle liquidée ?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "suivi-facteur-de-sante-aave",
+        title: "Suivi du facteur de santé Aave : trackers comparés",
+        description:
+          "Quels outils affichent votre facteur de santé Aave : l'app Aave, DeBank, Rabby, DeFi Saver et deux extensions. Et comment le lire dans le contrat.",
+        h1: "Suivi du facteur de santé Aave : quels trackers affichent le chiffre, et comment le lire vous-même",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Quels outils affichent mon facteur de santé Aave, et comment le lire moi-même ?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -3182,6 +3364,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "looping-na-aave",
+        title: "Looping na Aave: estratégia, alavancagem e risco",
+        description:
+          "Como funciona o looping na Aave: alavancagem e fator de saúde a cada etapa, quanto um loop rende hoje, o que causa liquidação e como desfazê-lo.",
+        h1: "Looping na Aave: como funciona um loop alavancado e quando ele é liquidado",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Como funciona o looping na Aave e quando um loop é liquidado?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "monitor-fator-de-saude-aave",
+        title: "Monitor de fator de saúde do Aave: rastreadores comparados",
+        description:
+          "Quais rastreadores mostram o fator de saúde do Aave: o app do Aave, DeBank, Rabby, DeFi Saver e duas extensões. E como ler direto do contrato.",
+        h1: "Monitor de fator de saúde do Aave: quais rastreadores mostram o número e como ler você mesmo",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Quais ferramentas mostram o meu fator de saúde no Aave e como leio ele eu mesmo?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   it: [
     {
@@ -3578,6 +3786,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "looping-su-aave",
+        title: "Looping su Aave: leva, rendimento e rischio di liquidazione",
+        description:
+          "Come funziona il looping su Aave: leva e fattore di salute a ogni passo, quanto rende oggi, che cosa causa la liquidazione e come chiudere un loop.",
+        h1: "Looping su Aave: come funziona un loop con leva e quando viene liquidato",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Come funziona il looping su Aave e quando un loop viene liquidato?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "monitorare-fattore-di-salute-aave",
+        title: "Monitorare il fattore di salute di Aave: tracker a confronto",
+        description:
+          "Quali tracker mostrano il fattore di salute su Aave: l'app Aave, DeBank, Rabby, DeFi Saver e due estensioni. E come leggerlo tu stesso dal contratto.",
+        h1: "Monitorare il fattore di salute di Aave: quali tracker mostrano il numero e come leggerlo da solo",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Quali strumenti mostrano il mio fattore di salute su Aave e come lo leggo da solo?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -3978,6 +4212,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "looping-na-aave",
+        title: "Looping na Aave: strategia, dźwignia i ryzyko likwidacji",
+        description:
+          "Jak działa looping na Aave: dźwignia i współczynnik zdrowia na każdym kroku, ile loop zarabia dziś, co prowadzi do likwidacji i jak go rozwinąć.",
+        h1: "Looping na Aave: jak działa loop z dźwignią i kiedy zostaje zlikwidowany",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Jak działa looping na Aave i kiedy loop zostaje zlikwidowany?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "monitor-wspolczynnika-zdrowia-aave",
+        title: "Monitor współczynnika zdrowia Aave: porównanie narzędzi",
+        description:
+          "Które narzędzia pokazują współczynnik zdrowia Aave: aplikacja Aave, DeBank, Rabby, DeFi Saver i dwa rozszerzenia. Plus jak odczytać go z kontraktu.",
+        h1: "Monitor współczynnika zdrowia Aave: które narzędzia pokazują liczbę i jak odczytać ją samemu",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Które narzędzia pokazują mój współczynnik zdrowia Aave i jak odczytać go samemu?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   tr: [
     {
@@ -4372,6 +4632,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-looping",
+        title: "Aave looping: strateji, kaldıraç ve likidasyon riski",
+        description:
+          "Aave looping nasıl çalışır: her adımdaki kaldıraç ve sağlık faktörü, bir loop'un bugün ne kazandırdığı, neyin likidasyona yol açtığı ve nasıl kapatılacağı.",
+        h1: "Aave looping: kaldıraçlı bir loop nasıl çalışır ve ne zaman likide edilir?",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Aave'de looping nasıl çalışır ve bir loop ne zaman likide edilir?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-saglik-faktoru-takibi",
+        title: "Aave sağlık faktörü takibi: pozisyon takip araçları",
+        description:
+          "Aave sağlık faktörünüzü hangi araçlar gösterir: Aave uygulaması, DeBank, Rabby, DeFi Saver ve iki eklenti. Değeri sözleşmeden kendiniz nasıl okursunuz.",
+        h1: "Aave sağlık faktörü takibi: hangi araçlar değeri gösterir ve kendiniz nasıl okursunuz",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Aave sağlık faktörümü hangi araçlar gösteriyor ve kendim nasıl okurum?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -4775,6 +5061,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "looping-di-aave",
+        title: "Looping Aave: strategi, leverage, dan risiko likuidasi",
+        description:
+          "Cara kerja looping Aave: leverage dan faktor kesehatan di setiap langkah, hasil sebuah loop hari ini, penyebab likuidasi, dan cara membongkarnya.",
+        h1: "Looping Aave: cara kerja loop berleverage dan kapan loop dilikuidasi",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Bagaimana looping di Aave bekerja, dan kapan sebuah loop dilikuidasi?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "pantau-faktor-kesehatan-aave",
+        title: "Pantau faktor kesehatan Aave: perbandingan pelacak posisi",
+        description:
+          "Alat mana yang menampilkan faktor kesehatan Aave Anda: aplikasi Aave, DeBank, Rabby, DeFi Saver, dan dua ekstensi. Plus cara membacanya dari kontrak.",
+        h1: "Pantau faktor kesehatan Aave: alat mana yang menampilkan angkanya, dan cara membacanya sendiri",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Alat apa yang menampilkan faktor kesehatan Aave saya, dan bagaimana cara membacanya sendiri?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   nl: [
     {
@@ -5171,6 +5483,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping-uitgelegd",
+        title: "Aave looping: strategie, hefboom en liquidatierisico",
+        description:
+          "Hoe Aave looping werkt: de hefboom en health factor per stap, wat een loop nu oplevert, wat tot liquidatie leidt en hoe je er een afbouwt.",
+        h1: "Aave looping: hoe een loop met hefboom werkt en wanneer hij wordt geliquideerd",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Hoe werkt looping op Aave, en wanneer wordt een loop geliquideerd?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-health-factor-monitor",
+        title: "Aave health factor monitor: trackers vergeleken",
+        description:
+          "Welke trackers tonen je Aave health factor: de Aave-app, DeBank, Rabby, DeFi Saver en twee extensies. Plus hoe je hem zelf uit het contract leest.",
+        h1: "Aave health factor monitor: welke trackers tonen het getal, en hoe lees je het zelf uit",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Welke tools tonen mijn Aave health factor, en hoe lees ik hem zelf uit?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   ro: [
     {
@@ -5565,6 +5903,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "looping-pe-aave",
+        title: "Looping pe Aave: strategie, levier și risc de lichidare",
+        description:
+          "Cum funcționează looping-ul pe Aave: levierul și health factor-ul la fiecare pas, cât câștigă un loop azi, ce îl lichidează și cum îl desfaci.",
+        h1: "Looping pe Aave: cum funcționează un loop cu levier și când este lichidat",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Cum funcționează looping-ul pe Aave și când este lichidat un loop?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "monitorizare-health-factor-aave",
+        title: "Monitorizare health factor Aave: trackere comparate",
+        description:
+          "Ce trackere îți arată health factor-ul de pe Aave: aplicația Aave, DeBank, Rabby, DeFi Saver și două extensii. Plus cum îl citești singur din contract.",
+        h1: "Monitorizare health factor Aave: ce trackere arată numărul și cum îl citești singur",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Ce instrumente îmi arată health factor-ul de pe Aave și cum îl citesc singur?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -5966,6 +6330,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping-magyarazat",
+        title: "Aave looping: stratégia, tőkeáttétel és likvidálási kockázat",
+        description:
+          "Hogyan működik az Aave looping: a tőkeáttétel és a health factor lépésenként, mit hoz ma egy loop, mitől likvidálják, és hogyan bontható vissza.",
+        h1: "Aave looping: hogyan működik a tőkeáttételes loop, és mikor likvidálják",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Hogyan működik a looping az Aave-n, és mikor likvidálják a loopot?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-health-factor-figyeles",
+        title: "Aave health factor figyelő: követők összehasonlítása",
+        description:
+          "Mely követők mutatják az Aave health factorodat: az Aave app, a DeBank, a Rabby, a DeFi Saver és két bővítmény. És hogyan olvasd ki magad a szerződésből.",
+        h1: "Aave health factor figyelő: mely követők mutatják a számot, és hogyan olvasd ki magad",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Mely eszközök mutatják az Aave health factoromat, és hogyan olvasom ki magam?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   hr: [
     {
@@ -6362,6 +6752,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping-objasnjen",
+        title: "Aave looping: strategija, poluga i rizik likvidacije",
+        description:
+          "Kako funkcionira Aave looping: poluga i health factor u svakom koraku, što loop danas zarađuje, što ga likvidira i kako ga zatvoriti.",
+        h1: "Aave looping: kako funkcionira loop s polugom i kada se likvidira",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Kako funkcionira looping na Aaveu i kada se loop likvidira?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "pracenje-aave-health-factora",
+        title: "Praćenje Aave health factora: usporedba alata",
+        description:
+          "Koji alati prikazuju tvoj Aave health factor: aplikacija Aave, DeBank, Rabby, DeFi Saver i dva proširenja. I kako ga sam pročitaš iz ugovora.",
+        h1: "Praćenje Aave health factora: koji alati prikazuju broj i kako ga sam pročitati",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Koji alati prikazuju moj Aave health factor i kako ga mogu sam pročitati?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   sl: [
     {
@@ -6756,6 +7172,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-looping-razlozen",
+        title: "Aave looping: strategija, vzvod in tveganje likvidacije",
+        description:
+          "Kako deluje Aave looping: vzvod in health factor na vsakem koraku, koliko loop danes prinese, kaj ga pripelje do likvidacije in kako ga razgraditi.",
+        h1: "Aave looping: kako deluje loop z vzvodom in kdaj ga likvidirajo",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Kako deluje looping na Aave in kdaj je loop likvidiran?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "spremljanje-aave-health-factorja",
+        title: "Aave health factor monitor: primerjava sledilnikov pozicij",
+        description:
+          "Kateri sledilniki prikažejo tvoj Aave health factor: aplikacija Aave, DeBank, Rabby, DeFi Saver in dve razširitvi. Pa kako ga sam prebereš iz pogodbe.",
+        h1: "Aave health factor monitor: kateri sledilniki prikažejo število in kako ga prebereš sam",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Katera orodja prikažejo moj Aave health factor in kako ga prebereš sam?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -7155,6 +7597,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping-objasnjen",
+        title: "Aave looping: kako radi loop, poluga i rizik likvidacije",
+        description:
+          "Kako radi Aave looping: poluga i health factor u svakom koraku, šta loop zarađuje danas, šta ga dovodi do likvidacije i kako se zatvara.",
+        h1: "Aave looping: kako radi loop sa polugom i kada se likvidira",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Kako radi looping na Aaveu i kada se loop likvidira?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "pracenje-aave-health-factora",
+        title: "Aave health factor monitor: poređenje alata za praćenje",
+        description:
+          "Koji alati prikazuju tvoj Aave health factor: Aave app, DeBank, Rabby, DeFi Saver i dve ekstenzije. Plus kako da ga sam pročitaš iz ugovora.",
+        h1: "Aave health factor monitor: koji alati prikazuju broj i kako da ga sam pročitaš",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Koji alati prikazuju moj Aave health factor i kako da ga sam pročitam?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   sv: [
     {
@@ -7549,6 +8017,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-looping-forklarad",
+        title: "Aave looping: strategi, hävstång och likvidationsrisk",
+        description:
+          "Så fungerar Aave looping: hävstången och health factor i varje steg, vad en loop ger i dag, vad som leder till likvidation och hur du avvecklar den.",
+        h1: "Aave looping: så fungerar en hävstångsloop och när den likvideras",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Hur fungerar looping på Aave, och när likvideras en loop?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "bevaka-aave-health-factor",
+        title: "Bevaka Aave health factor: verktyg jämförda",
+        description:
+          "Vilka verktyg visar din Aave health factor: Aave-appen, DeBank, Rabby, DeFi Saver och två tillägg. Plus hur du läser den själv från kontraktet.",
+        h1: "Bevaka Aave health factor: vilka verktyg visar talet, och hur läser du det själv?",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Vilka verktyg visar min Aave health factor, och hur läser jag den själv?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -7949,6 +8443,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping-forklaret",
+        title: "Aave looping: strategi, gearing og likvidationsrisiko",
+        description:
+          "Sådan virker Aave looping: gearing og health factor i hvert trin, hvad et loop indtjener i dag, hvad der får det likvideret, og hvordan du afvikler det.",
+        h1: "Aave looping: sådan virker et gearet loop, og hvornår det bliver likvideret",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Hvordan virker looping på Aave, og hvornår bliver et loop likvideret?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "overvaag-aave-health-factor",
+        title: "Aave health factor monitor: trackere sammenlignet",
+        description:
+          "Hvilke trackere viser din Aave health factor: Aave-appen, DeBank, Rabby, DeFi Saver og to udvidelser. Og hvordan du selv læser den fra kontrakten.",
+        h1: "Aave health factor monitor: hvilke trackere viser tallet, og hvordan læser du det selv",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Hvilke værktøjer viser min Aave health factor, og hvordan læser jeg den selv?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   nb: [
     {
@@ -8343,6 +8863,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-looping-forklart",
+        title: "Aave looping: strategi, giring og likvidasjonsrisiko",
+        description:
+          "Slik fungerer Aave looping: giringen og health factor i hvert steg, hva en loop tjener i dag, hva som får den likvidert, og hvordan du avvikler en.",
+        h1: "Aave looping: slik fungerer en gjentatt belåning, og når blir den likvidert?",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Hvordan fungerer looping på Aave, og når blir en loop likvidert?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "overvak-aave-health-factor",
+        title: "Overvåke Aave health factor: sporingsverktøy sammenlignet",
+        description:
+          "Hvilke verktøy viser health factor på Aave: Aave-appen, DeBank, Rabby, DeFi Saver og to utvidelser. Og hvordan du leser den fra kontrakten selv.",
+        h1: "Overvåke Aave health factor: hvilke verktøy viser tallet, og hvordan du leser det selv",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Hvilke verktøy viser health factor på Aave, og hvordan leser jeg den selv?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -8744,6 +9290,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping-ipinaliwanag",
+        title: "Aave looping ipinaliwanag: leverage at liquidation risk",
+        description:
+          "Paano gumagana ang Aave looping: leverage at health factor sa bawat hakbang, ang kinikita ng loop ngayon, ang nagpapa-liquidate dito at paano ito i-unwind.",
+        h1: "Aave looping: paano gumagana ang leveraged loop at kailan ito na-liquidate",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Paano gumagana ang looping sa Aave, at kailan na-liquidate ang isang loop?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-health-factor-monitor",
+        title: "Aave health factor monitor: paghahambing ng mga tracker",
+        description:
+          "Aling mga tracker ang nagpapakita ng Aave health factor mo: Aave app, DeBank, Rabby, DeFi Saver at dalawang extension. At paano ito basahin sa contract.",
+        h1: "Aave health factor monitor: aling mga tracker ang nagpapakita ng numero, at paano ito basahin mismo",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Aling mga tool ang nagpapakita ng Aave health factor ko, at paano ko ito mababasa mismo?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   bg: [
     {
@@ -9139,6 +9711,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-looping-obyasnenie",
+        title: "Aave looping: стратегия, ливъридж и риск от ликвидация",
+        description:
+          "Как работи Aave looping: ливъриджът и health factor на всяка стъпка, колко печели един loop днес, какво го ликвидира и как се затваря.",
+        h1: "Aave looping: как работи loop с ливъридж и кога се ликвидира?",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Как работи looping в Aave и кога един loop се ликвидира?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "nablyudenie-aave-health-factor",
+        title: "Наблюдение на health factor в Aave: сравнение на тракери",
+        description:
+          "Кои тракери показват health factor в Aave: приложението на Aave, DeBank, Rabby, DeFi Saver и две разширения. И как да го прочетете сами от договора.",
+        h1: "Наблюдение на health factor в Aave: кои тракери показват числото и как да го прочетете сами",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Кои инструменти показват health factor ми в Aave и как да го прочета сам?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -9537,6 +10135,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-08",
       },
     },
+    {
+      meta: {
+        slug: "aave-looping-obyasnenie",
+        title: "Aave looping: стратегия, плечо и риск ликвидации",
+        description:
+          "Как работает Aave looping: плечо и health factor на каждом шаге, сколько цикл приносит сейчас, что ведёт к ликвидации и как цикл закрыть.",
+        h1: "Aave looping: как работает цикл с плечом и когда его ликвидируют",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Как работает looping на Aave и когда цикл ликвидируют?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "monitoring-aave-health-factor",
+        title: "Монитор health factor Aave: сравнение трекеров",
+        description:
+          "Какие трекеры показывают health factor на Aave: приложение Aave, DeBank, Rabby, DeFi Saver и два расширения. И как прочитать его из контракта самому.",
+        h1: "Монитор health factor Aave: какие трекеры показывают число и как прочитать его самому",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Какие инструменты показывают мой health factor на Aave и как прочитать его самому?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
+      },
+    },
   ],
   uk: [
     {
@@ -9931,6 +10555,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-looping-poiasnennia",
+        title: "Aave looping: стратегія, плече й ризик ліквідації",
+        description:
+          "Як працює Aave looping: плече й health factor на кожному кроці, скільки петля заробляє сьогодні, що призводить до ліквідації і як розгорнути петлю назад.",
+        h1: "Aave looping: як працює петля з плечем і коли її ліквідують",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Як працює looping на Aave і коли петлю ліквідують?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "monitorynh-aave-health-factor",
+        title: "Моніторинг health factor Aave: порівняння трекерів",
+        description:
+          "Які трекери показують health factor на Aave: застосунок Aave, DeBank, Rabby, DeFi Saver і два розширення. А також як зчитати його з контракту самому.",
+        h1: "Моніторинг health factor Aave: які трекери показують число і як зчитати його самому",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Які інструменти показують мій health factor на Aave і як зчитати його самому?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],
@@ -10333,6 +10983,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         readingMinutes: 6,
         protocol: "morpho",
         figuresAsOf: "2026-11-08",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-looping-exigisi",
+        title: "Aave looping: μόχλευση και κίνδυνος ρευστοποίησης",
+        description:
+          "Πώς λειτουργεί το Aave looping: μόχλευση και health factor σε κάθε βήμα, τι αποδίδει σήμερα ένα loop, τι το ρευστοποιεί και πώς το κλείνετε.",
+        h1: "Aave looping: πώς λειτουργεί ένα loop μόχλευσης και πότε ρευστοποιείται",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Πώς λειτουργεί το looping στο Aave και πότε ρευστοποιείται ένα loop?",
+        readingMinutes: 9,
+        figuresAsOf: "2026-11-15",
+      },
+    },
+    {
+      meta: {
+        slug: "parakolouthisi-aave-health-factor",
+        title: "Παρακολούθηση Aave health factor: σύγκριση εργαλείων",
+        description:
+          "Ποια εργαλεία δείχνουν το health factor σας στο Aave: η εφαρμογή Aave, DeBank, Rabby, DeFi Saver, δύο επεκτάσεις, και πώς να το διαβάσετε μόνοι σας.",
+        h1: "Παρακολούθηση Aave health factor: ποια εργαλεία δείχνουν τον αριθμό και πώς να τον διαβάσετε μόνοι σας",
+        publishedAt: "2026-11-15",
+        primaryQuestion: "Ποια εργαλεία δείχνουν το health factor μου στο Aave και πώς το διαβάζω μόνος μου?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-11-15",
       },
     },
   ],

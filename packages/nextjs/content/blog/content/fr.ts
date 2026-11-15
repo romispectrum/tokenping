@@ -20,6 +20,7 @@ import HowAaveLiquidationWorks from "~~/content/blog/fr/fonctionnement-liquidati
 import HowMorphoLiquidationWorks from "~~/content/blog/fr/fonctionnement-liquidation-morpho.mdx";
 import IsDefiLendingSafe from "~~/content/blog/fr/le-pret-defi-est-il-sur.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/fr/liquide-sur-aave-ou-morpho-que-faire.mdx";
+import AaveLooping from "~~/content/blog/fr/looping-sur-aave.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/fr/morpho-midnight-prets-taux-fixe.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/fr/outils-alertes-liquidation-aave.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/fr/pourquoi-facteur-de-sante-aave-a-baisse.mdx";
@@ -28,6 +29,7 @@ import MorphoPreLiquidation from "~~/content/blog/fr/preliquidation-morpho.mdx";
 import CryptoBackedLoans from "~~/content/blog/fr/prets-garantis-par-crypto.mdx";
 import AaveLiquidationPrice from "~~/content/blog/fr/prix-de-liquidation-aave.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/fr/qui-a-besoin-alertes-facteur-de-sante.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/fr/suivi-facteur-de-sante-aave.mdx";
 import AaveInterestRates from "~~/content/blog/fr/taux-interet-aave.mdx";
 import ShortFiatWithAave from "~~/content/blog/fr/vendre-a-decouvert-une-monnaie-fiat-avec-aave.mdx";
 import type { PostContent } from "~~/content/blog/types";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternatives-a-defi-saver": DefiSaverAlternatives,
   "alerte-de-liquidation-telegram": LiquidationAlertTelegram,
   "alertes-de-liquidation-morpho": MorphoLiquidationAlerts,
+  "looping-sur-aave": AaveLooping,
+  "suivi-facteur-de-sante-aave": AaveHealthFactorMonitor,
 };

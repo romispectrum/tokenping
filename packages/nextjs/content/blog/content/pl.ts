@@ -18,6 +18,8 @@ import HowMorphoLiquidationWorks from "~~/content/blog/pl/jak-dziala-likwidacja-
 import AvoidAaveLiquidation from "~~/content/blog/pl/jak-uniknac-likwidacji-na-aave.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/pl/komu-przydadza-sie-alerty-wspolczynnika-zdrowia.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/pl/likwidacja-na-aave-lub-morpho-co-teraz.mdx";
+import AaveLooping from "~~/content/blog/pl/looping-na-aave.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/pl/monitor-wspolczynnika-zdrowia-aave.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/pl/morpho-midnight-pozyczki-o-stalym-oprocentowaniu.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/pl/narzedzia-alertow-o-likwidacji-aave.mdx";
 import AaveInterestRates from "~~/content/blog/pl/oprocentowanie-aave.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternatywy-dla-defi-saver": DefiSaverAlternatives,
   "alert-likwidacji-telegram": LiquidationAlertTelegram,
   "alerty-likwidacji-morpho": MorphoLiquidationAlerts,
+  "looping-na-aave": AaveLooping,
+  "monitor-wspolczynnika-zdrowia-aave": AaveHealthFactorMonitor,
 };

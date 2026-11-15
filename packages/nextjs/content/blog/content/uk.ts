@@ -2,6 +2,7 @@
 import type { PostContent } from "~~/content/blog/types";
 import AaveEMode from "~~/content/blog/uk/aave-e-mode-poiasnennia.mdx";
 import AaveHealthFactor from "~~/content/blog/uk/aave-health-factor-poiasnennia.mdx";
+import AaveLooping from "~~/content/blog/uk/aave-looping-poiasnennia.mdx";
 import AaveV4VsV3 from "~~/content/blog/uk/aave-v4-vs-v3-vidminnosti.mdx";
 import AaveVsMorpho from "~~/content/blog/uk/aave-vs-morpho-porivniannia.mdx";
 import DefiSaverAlternatives from "~~/content/blog/uk/alternatyvy-defi-saver.mdx";
@@ -13,6 +14,7 @@ import StablecoinDepegAave from "~~/content/blog/uk/depeg-steiblkoina-na-aave.md
 import AaveLiquidationAlertTools from "~~/content/blog/uk/instrumenty-spovishchen-pro-likvidatsiiu-aave.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/uk/komu-potribni-spovishchennia-health-factor.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/uk/likviduvaly-na-aave-chy-morpho-shcho-robyty.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/uk/monitorynh-aave-health-factor.mdx";
 import MorphoHealthFactor from "~~/content/blog/uk/morpho-health-factor-poiasnennia.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/uk/morpho-midnight-pozyky-z-fiksovanoiu-stavkoiu.mdx";
 import MorphoPreLiquidation from "~~/content/blog/uk/morpho-peredlikvidatsiia.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternatyvy-defi-saver": DefiSaverAlternatives,
   "spovishchennia-pro-likvidatsiiu-telegram": LiquidationAlertTelegram,
   "morpho-spovishchennia-pro-likvidatsiiu": MorphoLiquidationAlerts,
+  "aave-looping-poiasnennia": AaveLooping,
+  "monitorynh-aave-health-factor": AaveHealthFactorMonitor,
 };

@@ -1,0 +1,162 @@
+export const meta = {
+  slug: "looping-pe-aave",
+  title: "Looping pe Aave: strategie, levier și risc de lichidare",
+  description:
+    "Cum funcționează looping-ul pe Aave: levierul și health factor-ul la fiecare pas, cât câștigă un loop azi, ce îl lichidează și cum îl desfaci.",
+  h1: "Looping pe Aave: cum funcționează un loop cu levier și când este lichidat",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Cum funcționează looping-ul pe Aave și când este lichidat un loop?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Looping-ul pe Aave înseamnă să depui un activ, să împrumuți împotriva lui un activ strâns legat de el, să schimbi
+  împrumutul înapoi în primul activ și să-l depui din nou, până când poziția ajunge de câteva ori mai mare decât la
+  început. Un loop câștigă diferența dintre randamentul garanției și rata de împrumut, înmulțită cu levierul, și pierde
+  în același fel când diferența devine negativă. În E-Mode-ul „ETH correlated” al Aave, un loop poate ajunge la un
+  levier de 14,3 ori, unde health factor-ul este 1,02, iar o mișcare de 2,1% duce la lichidare. Pe 15 noiembrie 2026, un
+  loop wstETH cu levier de zece ori a câștigat aproximativ 4,4% pe an la ETH-ul propriu, față de 2,3% pentru wstETH
+  ținut fără împrumut.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Ultima verificare: 15 noiembrie 2026.** Ratele și parametrii au fost citiți de pe blockchain la acea dată, iar fiecare instrument a fost verificat pe propria documentație. Tokenping, care publică acest ghid, este un serviciu de alerte pentru health factor pe Aave și Morpho, care îți trimite mesaje pe Signal, Telegram sau e-mail; nu construiește și nu desface loop-uri.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Ce este looping-ul pe Aave?
+
+Un loop este o singură poziție construită în cerc. Depui wstETH, împrumuți WETH împotriva lui, transformi WETH-ul în mai mult wstETH și depui și acel wstETH. Făcut manual, asta cere multe runde. Instrumentele îl fac într-o singură tranzacție, cu un flash loan: împrumută de la început toată datoria, cumpără garanția, o depun, apoi împrumută de la Aave ca să ramburseze flash loan-ul.
+
+Rezultatul are mereu aceeași formă: o cantitate mare dintr-un activ ca garanție, o cantitate puțin mai mică dintr-un activ înrudit ca datorie, iar banii tăi sunt felia subțire dintre ele. Trei tipuri sunt frecvente:
+
+- **Loop-uri de staking.** wstETH sau weETH ca garanție, WETH ca datorie. Loop-ul încasează randamentul de staking pe toată poziția și plătește rata de împrumut a WETH pe datorie.
+- **Loop-uri cu stablecoin-uri.** sUSDe ca garanție, USDC sau USDT ca datorie. Loop-ul încasează randamentul sUSDe de la Ethena și plătește rata de împrumut a stablecoin-ului.
+- **Loop-uri Pendle PT.** Un principal token ca garanție, un stablecoin ca datorie. Pe 15 noiembrie 2026 niciunul nu poate fi deschis pe Aave V3 Ethereum Core: toate cele 16 rezerve PT de acolo ajunseseră la scadență, cea mai nouă pe 22 octombrie 2026.
+
+Loop-urile trăiesc în [E-Mode](/ro/blog/aave-e-mode-explicat), pentru că E-Mode te lasă să împrumuți mult mai mult împotriva unei garanții care se mișcă odată cu datoria. În afara E-Mode, wstETH are o limită de loan-to-value de 79%; în categoria „ETH correlated” este 93%.
+
+## Ce levier și ce health factor are un loop?
+
+Levierul este mărimea garanției împărțită la banii tăi. Două formule dau tot restul, unde LTV este limita până la care poți împrumuta, iar LT este pragul de lichidare:
+
+- Levier maxim = 1 ÷ (1 − LTV).
+- Health factor = LT × levier ÷ (levier − 1).
+
+Tabelul este calculatorul de looping pentru categoria „ETH correlated” a Aave pe Ethereum Core (LTV 93%, LT 95%, citite pe 15 noiembrie 2026). Coloana de randament folosește ratele din acea zi: APR-ul stETH de la Lido de 2,265% și o rată de împrumut WETH de 2,031%, înainte de taxe.
+
+| Levier        | Datoria ca parte din garanție | Health factor | Scăderea garanției față de datorie care lichidează | Randament la ETH-ul tău |
+| ------------- | ----------------------------- | ------------- | -------------------------------------------------- | ----------------------- |
+| 1 (fără loop) | 0%                            | Niciunul      | Niciuna                                            | 2,27%                   |
+| 2             | 50%                           | 1,90          | 47,4%                                              | 2,50%                   |
+| 3             | 66,7%                         | 1,43          | 29,8%                                              | 2,73%                   |
+| 5             | 80%                           | 1,19          | 15,8%                                              | 3,20%                   |
+| 8             | 87,5%                         | 1,09          | 7,9%                                               | 3,90%                   |
+| 10            | 90%                           | 1,06          | 5,3%                                               | 4,37%                   |
+| 14,3 (limita) | 93%                           | 1,02          | 2,1%                                               | 5,37%                   |
+
+Citește împreună ultimele două coloane. De la fără loop la levier de zece ori, randamentul nu se dublează nici măcar, iar poziția rămasă se închide la o mișcare de 5,3%. [Ghidul despre health factor-ul Aave](/ro/blog/health-factor-aave-explicat) explică numărul în sine, iar [care este un health factor sigur](/ro/blog/health-factor-sigur-aave) are același tabel de marjă pentru împrumuturile obișnuite.
+
+Alte categorii dau alte limite. Pe Arbitrum, categoria „wstETH/WETH” permite un LTV de 94% cu un prag de 96%, iar pe Base 93% cu 95%. Categoria „sUSDe Stablecoins” de pe Ethereum Core permite 90% cu un prag de 92%, deci cel mult levier de zece ori, cu un health factor de 1,02 la limită.
+
+## Cât câștigă un loop azi?
+
+Randamentul la banii tăi = levier × randamentul garanției − (levier − 1) × rata de împrumut.
+
+Pentru loop-ul de staking, cele două rate erau apropiate pe 15 noiembrie 2026: 2,265% câștigat, 2,031% plătit. Fiecare tur în plus de levier adaugă deci doar diferența de 0,23 puncte. Aave plătește aproape nimic pentru wstETH depus în sine (0,0001%), așa că randamentul de staking este tot ce încasează loop-ul.
+
+Loop-ul cu stablecoin-uri arată cât contează activul împrumutat. Ethena a raportat un randament sUSDe de 5,25%. În aceeași zi, împrumutul în USDT costa 4,27% pe Ethereum Core, iar în USDC 5,49%.
+
+| Loop sUSDe cu levier de 5 ori | Rata de împrumut | Randament la banii tăi |
+| ----------------------------- | ---------------- | ---------------------- |
+| Fără loop                     | Niciuna          | 5,25%                  |
+| Împrumut în USDT              | 4,27%            | 9,2%                   |
+| Împrumut în USDC              | 5,49%            | 4,3%                   |
+
+Cu împrumut în USDC, loop-ul a câștigat mai puțin decât ținerea sUSDe fără nicio datorie. Regula este simplă: când rata de împrumut este peste randamentul garanției, fiecare tur de levier te costă. Ambele rate sunt variabile, iar [ratele de împrumut Aave pot exploda](/ro/blog/dobanzile-aave) în câteva ore.
+
+## Ce face un loop să piardă bani sau să fie lichidat?
+
+Trei lucruri diferite, iar doar al doilea acționează repede.
+
+**Rata de împrumut urcă peste randament.** În iulie 2025, o retragere mare de ETH din Aave a împins rata de împrumut a WETH de la obișnuitele 2% până la 3% sus la 18,03% în punctul cel mai înalt eșantionat, pe 21 iulie 2025. La o asemenea rată, un loop de staking cu levier de zece ori pierde aproximativ 0,4% din ETH-ul propriu pe zi. O explozie a ratei golește un loop cu mult înainte să-l lichideze: la 18% ar fi nevoie de luni pentru ca dobânda singură să coboare un health factor de 1,06 la 1.
+
+**Prețul garanției, așa cum îl citește Aave, scade față de datorie.** Aave nu prețuiește wstETH după piață. Înmulțește cursul de schimb propriu al Lido cu feed-ul ETH/USD, cu un plafon asupra vitezei cu care poate crește cursul. Deci un discount de piață la stETH nu îți mișcă health factor-ul. O eroare în setările oracolului o poate face. Pe 10 martie 2026, un plafon configurat greșit a făcut Aave să citească cursul wstETH cu aproximativ 2,85% prea mic pe Ethereum Core și Prime. Pozițiile cu un health factor sub 1,0288 au fost lichidate: circa 10.938 wstETH în 34 de conturi, fără datorie neacoperită, iar post-mortem-ul spunea că trezoreria DAO va acoperi pierderea utilizatorilor. Un loop la limita de împrumut stătea la 1,02, în interiorul acelui interval.
+
+Loop-urile cu stablecoin-uri au propria variantă. Aave prețuiește USDe după feed-ul USDT/USD, nu după prețul de piață al USDe, iar sUSDe după cursul vault-ului înmulțit cu acel feed. Când USDe a scăzut până la 0,65 $ pe Binance, pe 10 octombrie 2025, prețul Aave pentru el a rămas între 1,0003 $ și 1,0057 $ în blocurile eșantionate. Un loop care împrumută USDC depinde totuși de menținerea USDT față de USDC. [Ce face un depeg de stablecoin împrumutului tău pe Aave](/ro/blog/depeg-stablecoin-pe-aave) tratează acest subiect.
+
+**Guvernanța schimbă regulile.** După exploatarea portofelului fierbinte Binance din 29 octombrie 2026, Aave a înghețat 175 de rezerve V3. Cât timp o rezervă este înghețată, nu se mai poate depune nimic nou, deci singura cale de a ridica un health factor este să rambursezi. Pe 10 noiembrie 2026, o propunere cerea înghețarea rsETH, osETH, LBTC, tBTC și rETH pe Ethereum Core. Pe 15 noiembrie 2026 nu fusese executată. [De ce eșuează o retragere sau un împrumut pe Aave](/ro/blog/de-ce-nu-poti-retrage-sau-imprumuta-pe-aave) listează ce blochează o înghețare.
+
+Când health factor-ul trece de fapt sub 1, un lichidator poate rambursa până la jumătate din datorie, sau toată, odată ce health factor-ul este la 0,95 sau mai jos ori una dintre părți valorează mai puțin de 2.000 $. În categoria „ETH correlated”, bonusul lichidatorului este 1%. Pe un loop de zece ori, 1% din jumătate de datorie înseamnă aproximativ 4,5% din banii pe care i-ai pus. [Cum funcționează lichidarea pe Aave](/ro/blog/cum-functioneaza-lichidarea-pe-aave) are regulile complete.
+
+## Cum desfaci un loop?
+
+Există două ieșiri, iar costurile lor diferă.
+
+**Vânzarea.** „Repay with collateral” (rambursare cu garanția) în aplicația Aave, sau Repay ori Close dintr-un instrument, schimbă garanția în activul de datorie la prețul pieței. Este rapid și aici ajunge în sfârșit la tine discount-ul de piață. În iulie 2025, stETH a alunecat cu 0,3% până la 0,6% sub ETH; pe un loop de zece ori, asta înseamnă 3% până la 6% din banii tăi. Cea mai mică cotație eșantionată în pool-ul Curve stETH în iunie 2022 a fost 0,931 ETH pentru un stETH. Desfacerea unui loop de zece ori la acel preț ar fi consumat cam două treimi din capitalul propriu.
+
+**Răscumpărarea.** O retragere din Lido plătește cursul de schimb întreg. Pe 15 noiembrie 2026, Lido estima aproximativ 27,6 ore pentru până la 1.000 stETH și aproximativ 4,2 zile pentru 50.000. Dar wstETH-ul trebuie mai întâi să iasă din poziție, ceea ce un loop nu poate face fără să ramburseze datoria, așa că răscumpărarea merge în pași mici sau cu alți bani. În iulie 2025, așteptarea pentru ieșirea validatorilor a depășit opt zile.
+
+Un loop este deci ușor de deschis și poate fi scump de părăsit chiar în zilele în care vrei să pleci.
+
+## Ce instrumente construiesc un loop într-o singură tranzacție?
+
+| Instrument          | Ce face                                                                   | Portofel                                         | Taxă declarată                                         |
+| ------------------- | ------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ |
+| Aplicația Aave (V3) | Fără loop. Repay with collateral, schimb de garanție și schimb de datorie | Propriul portofel                                | Nespecificat                                           |
+| Aave V4             | Un ordin de levier în API; neactivat în Aave Pro pe 15 noiembrie 2026     | Propriul portofel                                | Swap-uri: 0,15% sau 0,25%, plus 0,05% la un flash loan |
+| DeFi Saver          | Leveraged Create, Boost, Repay și Close pe Aave V3, Aave V4 și Morpho     | Create și Close cer un smart wallet Safe         | 0,01%, 0,10% sau 0,25% din swap, în funcție de pereche |
+| Contango            | Loop-uri dintr-un clic pe Aave, Morpho și alte piețe                      | Contango gestionează contul; poziția este un NFT | 0,05% sau 0,25% din schimbarea mărimii                 |
+| Fluid Multiply      | Loop-uri pe vault-urile proprii Fluid, nu pe Aave sau Morpho              | Nespecificat                                     | Nespecificat                                           |
+| Aplicația Morpho    | Nicio funcție de levier găsită                                            | Propriul portofel                                | Niciuna                                                |
+| Summer.fi           | Dezactivat                                                                | Niciunul                                         | Niciuna                                                |
+
+Un detaliu practic: când un instrument ține poziția într-un smart wallet, health factor-ul aparține adresei acelui portofel, nu portofelului cu care semnezi. Un tracker sau o alertă trebuie să urmărească adresa care deține împrumutul. [Alternativele la DeFi Saver](/ro/blog/alternative-la-defi-saver) compară instrumentele care pot și rambursa în locul tău.
+
+## Este looping-ul pe Morpho diferit?
+
+În trei feluri.
+
+- **Un singur număr.** O piață Morpho are o singură limită, LLTV, care este atât maximul pe care îl poți împrumuta, cât și linia unde începe lichidarea. Nimic nu te oprește să deschizi o poziție chiar la ea.
+- **Limite mai mari.** Cea mai mare piață wstETH/WETH de pe Ethereum are un LLTV de 96,5% (51,1 milioane $ împrumutați la 2,20% pe 15 noiembrie 2026), iar alta are 94,5% (13,4 milioane $). Asta permite levier de 28,6 și 18,2 ori.
+- **Fără pas intermediar.** Un lichidator poate rambursa toată datoria într-o singură tranzacție. Bonusul rezultă din LLTV: aproximativ 1,06% la 96,5% și 1,68% la 94,5%.
+
+Aceste piețe prețuiesc și ele wstETH după cursul de schimb, nu după piață. Fiecare piață Morpho are propriul oracol, ales la crearea ei, așa că verifică-l înainte să faci loop. [Ghidul despre health factor-ul Morpho](/ro/blog/health-factor-morpho-explicat) și [cum funcționează lichidarea pe Morpho](/ro/blog/cum-functioneaza-lichidarea-pe-morpho) explică restul.
+
+## Poate o alertă să protejeze un loop?
+
+Depinde de unde îl rulezi.
+
+Un loop la limita de împrumut stă la un health factor de aproximativ 1,02. Nicio alertă nu ajută acolo: o singură actualizare a oracolului poate trece de 1 înainte să sosească vreun mesaj. Un loop cu marjă este altceva. La levier de cinci ori în categoria „ETH correlated”, health factor-ul este 1,19, iar lucrurile care îl erodează, dobânda și o diferență de rate care se schimbă lent, durează zile sau săptămâni.
+
+Tokenping îți citește health factor-ul de pe blockchain la fiecare 5 minute și, cât timp este sub pragul tău, îți trimite mesaje la fiecare 15 minute pe Signal, Telegram sau e-mail.
+
+- **Pe Aave** pragul merge de la 1,1 la 10. Se potrivește unui loop de staking cu levier de până la aproximativ șapte ori, unde health factor-ul este încă peste 1,1.
+- **Pe Morpho** pragul coboară până la 1,02, pentru că pozițiile cu LLTV mare stau mai jos.
+
+1. Deschide [panoul Aave](/ro/aave) sau [panoul Morpho](/ro/morpho) și conectează portofelul care deține loop-ul. Vizualizarea pozițiilor nu cere nicio plată.
+2. Plătește accesul la alerte (<AlertPrice />, în USDC pe Arbitrum One) și autentifică-te semnând un mesaj.
+3. Setează pragul puțin peste nivelul la care ai acționa și apasă **Trimite un test**.
+
+[Cum configurezi o alertă de health factor](/ro/blog/configurare-alerta-health-factor-aave) acoperă fiecare pas. O alertă te anunță; nu rambursează. Dacă vrei să vezi poziția fără alerte, [monitoarele de health factor Aave](/ro/blog/monitorizare-health-factor-aave) compară tracker-ele.
+
+## Surse
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) și [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) pe Ethereum, citite la blocul 26419304, cu Pool-urile de pe [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) și [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): categorii E-Mode, rate de împrumut, prețuri și scadențe PT (accesat la 15 noiembrie 2026)
+- [Lido API: APR stETH](https://eth-api.lido.fi/v1/protocol/steth/apr/last) și [estimarea timpului de retragere](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (accesat la 15 noiembrie 2026)
+- [Ethena API: randamentul protocolului și al staking-ului](https://ethena.fi/api/yields/protocol-and-staking-yield) (accesat la 15 noiembrie 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): cum funcționează adaptoarele de preț cu curs de schimb plafonat, pentru stablecoin-uri și pentru PT (accesat la 15 noiembrie 2026)
+- [Guvernanța Aave: actualizarea feed-ului de preț sUSDe și USDe](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) și [oracolul de risc Ethena USDe](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe prețuit ca USDT și prețul Binance din 10 octombrie 2025 (accesat la 15 noiembrie 2026)
+- [Guvernanța Aave: post-mortem, nealiniere a cursului de schimb la wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (accesat la 15 noiembrie 2026)
+- [Guvernanța Aave: înghețarea rezervelor după exploatarea din 29 octombrie 2026](https://governance.aave.com/t/25954), [repoziționarea Aave V3 Core](https://governance.aave.com/t/26191) și [consolidarea E-Mode Ethena](https://governance.aave.com/t/26304) (accesat la 15 noiembrie 2026)
+- [Galaxy Research: de ce s-a umflat coada de unstaking ETH](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) și [The Block: coada de ieșire a validatorilor](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): ratele de împrumut din iulie 2025 și discount-ul stETH (accesat la 15 noiembrie 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor și bonusul E-Mode (accesat la 15 noiembrie 2026)
+- [Documentația Aave: funcții de swap](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [taxele de swap Aave V4](https://aave.com/docs/aave-v4/tools/swaps) și [instrumentele Aave MCP](https://aave.com/docs/mcp/tools): rambursare cu garanția și ordinul de levier V4 (accesat la 15 noiembrie 2026)
+- [Ajutor DeFi Saver: Boost și Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create și Close](https://help.defisaver.com/features/leveraged-create-and-close) și [taxe](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (accesat la 15 noiembrie 2026)
+- [Documentația Contango: taxe](https://docs.contango.xyz/basics/key-features/fees) și [întrebări frecvente](https://docs.contango.xyz/resources/faq) (accesat la 15 noiembrie 2026)
+- [Ghiduri Fluid: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) și [Summer.fi](https://summer.fi) (accesat la 15 noiembrie 2026)
+- [Morpho API](https://api.morpho.org/graphql): piețele wstETH/WETH listate; [documentația Morpho: lichidare](https://docs.morpho.org/learn/concepts/liquidation) și [ajutor Morpho: funcțiile aplicației](https://help.morpho.org/en/collections/14730095-morpho-app-features) (accesat la 15 noiembrie 2026)
+
+_Conținut educațional, nu sfat financiar. Alertele reduc riscul, dar nu împiedică lichidarea._

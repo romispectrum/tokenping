@@ -1,0 +1,161 @@
+export const meta = {
+  slug: "aave-looping-razlozen",
+  title: "Aave looping: strategija, vzvod in tveganje likvidacije",
+  description:
+    "Kako deluje Aave looping: vzvod in health factor na vsakem koraku, koliko loop danes prinese, kaj ga pripelje do likvidacije in kako ga razgraditi.",
+  h1: "Aave looping: kako deluje loop z vzvodom in kdaj ga likvidirajo",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Kako deluje looping na Aave in kdaj je loop likvidiran?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Aave looping pomeni, da sredstvo vplačaš kot zavarovanje, si proti njemu izposodiš tesno povezano sredstvo, ga
+  zamenjaš nazaj v prvo sredstvo in ga znova vplačaš, dokler pozicija ni nekajkrat večja od začetne. Loop zasluži
+  razliko med donosom zavarovanja in obrestno mero izposoje, pomnoženo z vzvodom, in z isto mero izgublja, ko postane
+  razlika negativna. V Aavejevem E-Mode „ETH correlated“ lahko loop doseže 14,3-kratni vzvod, pri katerem je health
+  factor 1,02 in likvidacijo sproži že 2,1-odstotni premik. Na dan 15. novembra 2026 je desetkratni loop wstETH zaslužil
+  okoli 4,4 % na leto na lastnem ETH, medtem ko je imetje wstETH brez izposoje prineslo 2,3 %.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Zadnje preverjanje: 15. november 2026.** Mere in parametri so bili na ta dan prebrani iz verige, vsako orodje pa je bilo preverjeno v svoji dokumentaciji. Tokenping, ki objavlja ta vodnik, je storitev opozoril o health factorju za Aave in Morpho, ki te obvesti na Signalu, Telegramu ali po e-pošti; loopov ne gradi in ne razgrajuje.
+
+{/* Viri in dejstva za vsako številko: content/blog/snapshots/aave-looping.md */}
+
+## Kaj je looping na Aave?
+
+Loop je ena pozicija, zgrajena v krogu. Vplačaš wstETH, proti njemu si izposodiš WETH, WETH zamenjaš v več wstETH in tudi tega vplačaš. Ročno je to veliko krogov. Orodja to opravijo v eni transakciji s flash loanom: vzamejo ves dolg vnaprej, kupijo zavarovanje, ga vplačajo, nato si izposodijo pri Aave, da flash loan poplačajo.
+
+Rezultat je vedno iste oblike: velik znesek enega sredstva kot zavarovanje, nekoliko manjši znesek sorodnega sredstva kot dolg in tvoj denar kot tanka rezina vmes. Običajne so tri vrste:
+
+- **Loopi staking sredstev.** wstETH ali weETH kot zavarovanje, WETH kot dolg. Loop pobira donos stakinga na celotni poziciji in plačuje obrestno mero izposoje WETH na dolg.
+- **Loopi stabilnih kovancev.** sUSDe kot zavarovanje, USDC ali USDT kot dolg. Loop pobira Ethenin donos sUSDe in plačuje obrestno mero izposoje stabilnega kovanca.
+- **Loopi Pendle PT.** Glavniški žeton (principal token) kot zavarovanje, stabilni kovanec kot dolg. Na dan 15. novembra 2026 jih na Aave V3 Ethereum Core ni bilo mogoče odpreti: vseh 16 rezerv PT je zapadlo, najnovejša 22. oktobra 2026.
+
+Loopi živijo v [E-Mode](/sl/blog/aave-e-mode-razlozen), ker ti E-Mode omogoča izposojo bistveno več proti zavarovanju, ki se giblje skupaj z dolgom. Zunaj E-Mode ima wstETH omejitev razmerja med posojilom in vrednostjo (LTV) 79 %; znotraj kategorije „ETH correlated“ je 93 %.
+
+## Kolikšen vzvod in health factor ima loop?
+
+Vzvod je velikost zavarovanja, deljena s tvojim denarjem. Dve formuli dasta vse drugo, pri čemer je LTV meja, do katere si smeš izposoditi, LT pa prag likvidacije:
+
+- Največji vzvod = 1 ÷ (1 − LTV).
+- Health factor = LT × vzvod ÷ (vzvod − 1).
+
+Ta tabela je kalkulator loopov za Aavejevo kategorijo „ETH correlated“ na Ethereum Core (LTV 93 %, LT 95 %, prebrano 15. novembra 2026). Stolpec donosa uporablja mere tistega dne: Lidov APR za stETH 2,265 % in obrestno mero izposoje WETH 2,031 %, pred provizijami.
+
+| Vzvod          | Dolg kot delež zavarovanja | Health factor | Padec zavarovanja glede na dolg, ki sproži likvidacijo | Donos na tvoj ETH |
+| -------------- | -------------------------- | ------------- | ------------------------------------------------------ | ----------------- |
+| 1 (brez loopa) | 0 %                        | Brez          | Brez                                                   | 2,27 %            |
+| 2              | 50 %                       | 1,90          | 47,4 %                                                 | 2,50 %            |
+| 3              | 66,7 %                     | 1,43          | 29,8 %                                                 | 2,73 %            |
+| 5              | 80 %                       | 1,19          | 15,8 %                                                 | 3,20 %            |
+| 8              | 87,5 %                     | 1,09          | 7,9 %                                                  | 3,90 %            |
+| 10             | 90 %                       | 1,06          | 5,3 %                                                  | 4,37 %            |
+| 14,3 (meja)    | 93 %                       | 1,02          | 2,1 %                                                  | 5,37 %            |
+
+Zadnja dva stolpca beri skupaj. Od pozicije brez loopa do desetkratnega vzvoda se donos ne podvoji, ostane pa pozicija, ki jo zapre 5,3-odstotni premik. [Vodnik o Aave health factorju](/sl/blog/aave-health-factor-razlozen) razloži samo število, [kaj je varen health factor](/sl/blog/varen-aave-health-factor) pa ima isto tabelo rezerve za navadna posojila.
+
+Druge kategorije imajo druge meje. Na Arbitrumu kategorija „wstETH/WETH“ dovoljuje 94 % LTV s 96-odstotnim pragom, na Base pa 93 % s 95 %. Kategorija „sUSDe Stablecoins“ na Ethereum Core dovoljuje 90 % z 92-odstotnim pragom, torej največ desetkratni vzvod, s health factorjem 1,02 na meji.
+
+## Koliko loop danes prinese?
+
+Donos na tvoj denar = vzvod × donos zavarovanja − (vzvod − 1) × obrestna mera izposoje.
+
+Pri loopu staking sredstev sta bili meri 15. novembra 2026 blizu: 2,265 % zasluženo, 2,031 % plačano. Vsak dodatni krog vzvoda zato doda le razliko 0,23 točke. Aave za vplačani wstETH sam skoraj ne plača ničesar (0,0001 %), zato je donos stakinga vse, kar loop pobere.
+
+Loop stabilnih kovancev pokaže, kako pomembno je izposojeno sredstvo. Ethena je poročala o donosu sUSDe 5,25 %. Isti dan je izposoja USDT na Ethereum Core stala 4,27 %, USDC pa 5,49 %.
+
+| Loop sUSDe s petkratnim vzvodom | Obrestna mera izposoje | Donos na tvoj denar |
+| ------------------------------- | ---------------------- | ------------------- |
+| Brez loopa                      | Brez                   | 5,25 %              |
+| Izposoja USDT                   | 4,27 %                 | 9,2 %               |
+| Izposoja USDC                   | 5,49 %                 | 4,3 %               |
+
+Pri izposoji USDC je loop zaslužil manj kot imetje sUSDe brez dolga. Pravilo je preprosto: ko je obrestna mera izposoje nad donosom zavarovanja, te vsak krog vzvoda stane. Obe meri sta spremenljivi, [Aavejeve obrestne mere izposoje pa lahko poskočijo](/sl/blog/aave-obrestne-mere) v nekaj urah.
+
+## Zaradi česa loop izgublja denar ali je likvidiran?
+
+Zaradi treh različnih stvari, hitro pa se premika le druga.
+
+**Obrestna mera izposoje preseže donos.** Julija 2025 je velik dvig ETH iz Aave potisnil obrestno mero izposoje WETH z običajnih 2 % do 3 % na 18,03 % v najvišji vzorčeni točki, 21. julija 2025. Pri taki meri desetkratni loop staking sredstev izgubi okoli 0,4 % svojega ETH na dan. Skok mere izčrpa loop dolgo, preden ga likvidira: pri 18 % bi trajalo mesece, da bi same obresti spustile health factor 1,06 na 1.
+
+**Cena zavarovanja, kot jo bere Aave, pade glede na dolg.** Aave wstETH ne ceni po trgu. Pomnoži Lidov lastni menjalni tečaj z virom cene ETH/USD, s kapico na hitrost rasti tečaja. Tržni popust na stETH zato ne premakne tvojega health factorja. Napaka v nastavitvah oraklja ga lahko. Dne 10. marca 2026 je napačno nastavljena kapica povzročila, da je Aave na Ethereum Core in Prime wstETH bral okoli 2,85 % prenizko. Likvidirane so bile pozicije s health factorjem pod 1,0288: okoli 10.938 wstETH na 34 računih, brez slabega dolga, poročilo po dogodku (post-mortem) pa je povedalo, da bo zakladnica DAO uporabnikom povrnila izgubo. Loop na meji izposoje je bil pri 1,02, znotraj tega pasu.
+
+Loopi stabilnih kovancev imajo svojo različico. Aave USDe ceni po viru USDT/USD, ne po tržni ceni USDe, sUSDe pa kot menjalni tečaj trezorja, pomnožen s tem virom. Ko je USDe 10. oktobra 2025 na Binance padel do 0,65 $, je Aavejeva cena zanj v vzorčenih blokih ostala med 1,0003 $ in 1,0057 $. Loop, ki si izposoja USDC, je še vedno odvisen od tega, da USDT drži proti USDC. [Kaj depeg stabilnega kovanca naredi tvojemu posojilu na Aave](/sl/blog/depeg-stablecoina-na-aave) to obravnava.
+
+**Upravljanje spremeni pravila.** Po vdoru v vročo denarnico Binance 29. oktobra 2026 je Aave zamrznil 175 rezerv V3. Dokler je rezerva zamrznjena, ni mogoče vplačati ničesar novega, zato je edini način, da dvigneš health factor, odplačilo. Dne 10. novembra 2026 je predlog zahteval zamrznitev rsETH, osETH, LBTC, tBTC in rETH na Ethereum Core. Do 15. novembra 2026 ni bil izveden. [Zakaj dvig ali izposoja na Aave ne uspe](/sl/blog/zakaj-dvig-ali-izposoja-na-aave-ne-uspe) našteje, kaj zamrznitev blokira.
+
+Ko health factor res pade pod 1, lahko likvidator odplača do polovice dolga, ali ves dolg, ko je health factor 0,95 ali manj ali je katera od strani vredna manj kot 2.000 $. V kategoriji „ETH correlated“ je bonus likvidatorja 1 %. Pri desetkratnem loopu je 1 % polovice dolga okoli 4,5 % denarja, ki si ga vložil. [Kako deluje likvidacija na Aave](/sl/blog/kako-deluje-likvidacija-na-aave) ima vsa pravila.
+
+## Kako razgradiš loop?
+
+Dva izhoda sta in stala te bosta različno.
+
+**Prodaja.** „Repay with collateral“ (odplačilo z zavarovanjem) v aplikaciji Aave ali Repay oziroma Close v orodju zamenja zavarovanje v sredstvo dolga po tržni ceni. To je hitro in prav tu te tržni popust končno doseže. Julija 2025 je stETH zdrsnil 0,3 % do 0,6 % pod ETH; pri desetkratnem loopu je to 3 % do 6 % tvojega denarja. Najnižja vzorčena cena v poolu Curve stETH junija 2022 je bila 0,931 ETH za stETH. Razgradnja desetkratnega loopa po tej ceni bi porabila okoli dve tretjini njegovega kapitala.
+
+**Odkup.** Dvig pri Lidu izplača poln menjalni tečaj. Dne 15. novembra 2026 je Lido ocenil okoli 27,6 ure za do 1.000 stETH in okoli 4,2 dneva za 50.000. A wstETH mora najprej zapustiti pozicijo, česar loop ne zmore brez odplačila dolga, zato odkup deluje v majhnih korakih ali z drugimi sredstvi. Julija 2025 je čakanje na izstop validatorjev preseglo osem dni.
+
+Loop je torej lahko vstopiti in drago zapustiti prav v dneh, ko bi ga hotel zapustiti.
+
+## Katera orodja zgradijo loop v eni transakciji?
+
+| Orodje         | Kaj počne                                                                | Denarnica                                          | Navedena provizija                                      |
+| -------------- | ------------------------------------------------------------------------ | -------------------------------------------------- | ------------------------------------------------------- |
+| Aave app (V3)  | Ne gradi loopa. Odplačilo z zavarovanjem, zamenjava zavarovanja in dolga | Tvoja denarnica                                    | Ni navedeno                                             |
+| Aave V4        | Nalog za vzvod v API-ju; 15. novembra 2026 ni vklopljen v Aave Pro       | Tvoja denarnica                                    | Zamenjave: 0,15 % ali 0,25 %, plus 0,05 % na flash loan |
+| DeFi Saver     | Leveraged Create, Boost, Repay in Close na Aave V3, Aave V4 in Morpho    | Create in Close potrebujeta pametno denarnico Safe | 0,01 %, 0,10 % ali 0,25 % zamenjave, glede na par       |
+| Contango       | Loopi z enim klikom na Aave, Morpho in drugih trgih                      | Račun upravlja Contango; pozicija je NFT           | 0,05 % ali 0,25 % spremembe velikosti                   |
+| Fluid Multiply | Loopi na Fluidovih lastnih trezorjih, ne na Aave ali Morpho              | Ni navedeno                                        | Ni navedeno                                             |
+| Morpho app     | Funkcije vzvoda nismo našli                                              | Tvoja denarnica                                    | Brez                                                    |
+| Summer.fi      | Deaktiviran                                                              | Brez                                               | Brez                                                    |
+
+Ena praktična točka: kadar orodje drži pozicijo v pametni denarnici, health factor pripada naslovu te denarnice, ne denarnici, s katero podpisuješ. Sledilnik ali opozorilo mora spremljati naslov, ki drži posojilo. [Alternative za DeFi Saver](/sl/blog/alternative-za-defi-saver) primerja orodja, ki lahko posojilo tudi odplačajo namesto tebe.
+
+## Je looping na Morpho drugačen?
+
+Na tri načine.
+
+- **Eno število.** Trg Morpho ima eno samo mejo, LLTV, ki je hkrati največ, kar si lahko izposodiš, in črta, kjer se začne likvidacija. Nič te ne ovira, da pozicijo odpreš tik ob njej.
+- **Višje meje.** Največji trg wstETH/WETH na Ethereumu ima LLTV 96,5 % (51,1 mio. $ izposojenih po 2,20 % 15. novembra 2026), drug pa 94,5 % (13,4 mio. $). To omogoča 28,6- in 18,2-kratni vzvod.
+- **Brez polovičnega koraka.** Likvidator lahko v eni transakciji odplača ves dolg. Bonus izhaja iz LLTV: okoli 1,06 % pri 96,5 % in 1,68 % pri 94,5 %.
+
+Tudi ti trgi wstETH ocenjujejo po njegovem menjalnem tečaju, ne po trgu. Vsak trg Morpho ima svoj orakelj, izbran ob nastanku trga, zato ga preveri, preden narediš loop. [Vodnik o Morpho health factorju](/sl/blog/morpho-health-factor-razlozen) in [kako deluje likvidacija na Morpho](/sl/blog/kako-deluje-likvidacija-na-morpho) razložita preostalo.
+
+## Ali opozorilo lahko zaščiti loop?
+
+Odvisno, kje ga poganjaš.
+
+Loop na meji izposoje je pri health factorju okoli 1,02. Tam noben alarm ne pomaga: ena posodobitev oraklja lahko preseže 1, preden prispe sporočilo. Loop z rezervo je drugačen. Pri petkratnem vzvodu v kategoriji „ETH correlated“ je health factor 1,19, stvari, ki ga razjedajo, obresti in počasi se spreminjajoča razlika mer, pa trajajo dneve ali tedne.
+
+Tokenping bere tvoj health factor iz verige vsakih 5 minut in, dokler je pod tvojim pragom, vsakih 15 minut pošlje sporočilo na Signalu, Telegramu ali po e-pošti.
+
+- **Na Aave** gre prag od 1,1 do 10. To ustreza loopu staking sredstev do okoli sedemkratnega vzvoda, kjer je health factor še nad 1,1.
+- **Na Morpho** gre prag navzdol do 1,02, ker so pozicije z visokim LLTV nižje.
+
+1. Odpri [nadzorno ploščo Aave](/sl/aave) ali [nadzorno ploščo Morpho](/sl/morpho) in poveži denarnico, ki drži loop. Ogled tvojih pozicij ne zahteva plačila.
+2. Plačaj dostop do opozoril (<AlertPrice />, v USDC na Arbitrum One) in se prijavi s podpisom sporočila.
+3. Nastavi prag malo nad ravnjo, pri kateri bi ukrepal, in pritisni **Pošlji test**.
+
+[Kako nastaviti opozorilo o health factorju](/sl/blog/nastavitev-aave-health-factor-opozorila) pokriva vse korake. Opozorilo te obvesti; ne odplača. Če želiš pozicijo gledati brez opozoril, [spremljanje Aave health factorja](/sl/blog/spremljanje-aave-health-factorja) primerja sledilnike.
+
+## Viri
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) in [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) na Ethereumu, prebrani v bloku 26419304, s pooloma na [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) in [Arbitrumu](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): kategorije E-Mode, obrestne mere izposoje, cene in zapadlosti PT (dostopano 15. novembra 2026)
+- [Lido API: APR za stETH](https://eth-api.lido.fi/v1/protocol/steth/apr/last) in [ocena časa dviga](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (dostopano 15. novembra 2026)
+- [Ethena API: donos protokola in stakinga](https://ethena.fi/api/yields/protocol-and-staking-yield) (dostopano 15. novembra 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): kako delujejo adapterji cen s kapico menjalnega tečaja, za stabilne kovance in za PT (dostopano 15. novembra 2026)
+- [Aave governance: posodobitev vira cene sUSDe in USDe](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) in [Ethena USDe risk oracle](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe ocenjen kot USDT in cena Binance z 10. oktobra 2025 (dostopano 15. novembra 2026)
+- [Aave governance: poročilo po dogodku, neusklajenost menjalnega tečaja wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (dostopano 15. novembra 2026)
+- [Aave governance: zamrznitev rezerv po vdoru z 29. oktobra 2026](https://governance.aave.com/t/25954), [repozicioniranje Aave V3 Core](https://governance.aave.com/t/26191) in [konsolidacija Ethena E-Mode](https://governance.aave.com/t/26304) (dostopano 15. novembra 2026)
+- [Galaxy Research: zakaj je vrsta za odklep ETH naraščala](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) in [The Block: vrsta za izstop validatorjev](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): obrestne mere izposoje iz julija 2025 in popust na stETH (dostopano 15. novembra 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor in bonus E-Mode (dostopano 15. novembra 2026)
+- [Dokumentacija Aave: funkcije zamenjave](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [provizije zamenjav Aave V4](https://aave.com/docs/aave-v4/tools/swaps) in [orodja Aave MCP](https://aave.com/docs/mcp/tools): odplačilo z zavarovanjem in nalog za vzvod V4 (dostopano 15. novembra 2026)
+- [Pomoč DeFi Saver: Boost in Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create in Close](https://help.defisaver.com/features/leveraged-create-and-close) in [provizije](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (dostopano 15. novembra 2026)
+- [Dokumentacija Contango: provizije](https://docs.contango.xyz/basics/key-features/fees) in [pogosta vprašanja](https://docs.contango.xyz/resources/faq) (dostopano 15. novembra 2026)
+- [Vodniki Fluid: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) in [Summer.fi](https://summer.fi) (dostopano 15. novembra 2026)
+- [Morpho API](https://api.morpho.org/graphql): navedeni trgi wstETH/WETH; [dokumentacija Morpho: likvidacija](https://docs.morpho.org/learn/concepts/liquidation) in [pomoč Morpho: funkcije aplikacije](https://help.morpho.org/en/collections/14730095-morpho-app-features) (dostopano 15. novembra 2026)
+
+_Izobraževalna vsebina, ne finančni nasvet. Opozorila zmanjšajo tveganje, a ne preprečijo likvidacije._

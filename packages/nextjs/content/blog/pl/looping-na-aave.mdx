@@ -1,0 +1,163 @@
+export const meta = {
+  slug: "looping-na-aave",
+  title: "Looping na Aave: strategia, dźwignia i ryzyko likwidacji",
+  description:
+    "Jak działa looping na Aave: dźwignia i współczynnik zdrowia na każdym kroku, ile loop zarabia dziś, co prowadzi do likwidacji i jak go rozwinąć.",
+  h1: "Looping na Aave: jak działa loop z dźwignią i kiedy zostaje zlikwidowany",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Jak działa looping na Aave i kiedy loop zostaje zlikwidowany?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Looping na Aave polega na tym, że wpłacasz aktywo, pożyczasz pod nie blisko powiązane, zamieniasz je z powrotem na
+  pierwsze aktywo i wpłacasz ponownie, aż pozycja będzie kilka razy większa od początkowej. Loop zarabia różnicę między
+  rentownością zabezpieczenia a oprocentowaniem pożyczki, pomnożoną przez dźwignię, i tak samo traci, gdy ta różnica
+  robi się ujemna. W kategorii E-Mode "ETH correlated" w Aave loop może osiągnąć dźwignię 14,3x, przy której
+  współczynnik zdrowia wynosi 1,02, a ruch o 2,1% kończy się likwidacją. 15 listopada 2026 loop wstETH z dźwignią
+  dziesięciokrotną zarabiał około 4,4% rocznie od własnych ETH, wobec 2,3% przy samym trzymaniu wstETH bez pożyczki.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Ostatnie sprawdzenie: 15 listopada 2026.** Oprocentowanie i parametry odczytano z łańcucha tego dnia, a każde narzędzie
+sprawdzono w jego własnej dokumentacji. Tokenping, który publikuje ten poradnik, to usługa alertów o współczynniku
+zdrowia dla Aave i Morpho, która wysyła wiadomości na Signal, Telegram lub e-mail; nie buduje ani nie rozwija loopów.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Czym jest looping na Aave?
+
+Loop to jedna pozycja zbudowana w kółko. Wpłacasz wstETH, pożyczasz pod nie WETH, zamieniasz WETH na kolejne wstETH i je też wpłacasz. Ręcznie wymaga to wielu rund. Narzędzia robią to w jednej transakcji z flash loanem: pożyczają od razu cały dług, kupują zabezpieczenie, wpłacają je, a potem pożyczają z Aave, żeby spłacić flash loan.
+
+Wynik ma zawsze ten sam kształt: duża ilość jednego aktywa jako zabezpieczenie, nieco mniejsza ilość powiązanego aktywa jako dług, a twoje własne pieniądze to cienka warstwa pomiędzy nimi. Popularne są trzy rodzaje:
+
+- **Loopy stakingowe.** wstETH lub weETH jako zabezpieczenie, WETH jako dług. Loop zbiera rentowność stakingu z całej pozycji i płaci oprocentowanie pożyczki WETH od długu.
+- **Loopy na stablecoinach.** sUSDe jako zabezpieczenie, USDC lub USDT jako dług. Loop zbiera rentowność sUSDe od Ethena i płaci oprocentowanie pożyczki w stablecoinie.
+- **Loopy na Pendle PT.** Token główny (principal token) jako zabezpieczenie, stablecoin jako dług. 15 listopada 2026 żadnego nie dało się otworzyć na Aave V3 Ethereum Core: wszystkie 16 rezerw PT już zapadło, najnowsza 22 października 2026.
+
+Loopy działają w [E-Mode](/pl/blog/e-mode-aave), bo E-Mode pozwala pożyczyć dużo więcej pod zabezpieczenie, którego cena porusza się razem z długiem. Poza E-Mode wstETH ma limit loan-to-value (LTV) 79%; w kategorii "ETH correlated" jest to 93%.
+
+## Jaką dźwignię i jaki współczynnik zdrowia ma loop?
+
+Dźwignia to wielkość zabezpieczenia podzielona przez twoje własne pieniądze. Dwa wzory dają całą resztę, gdzie LTV to limit, do którego wolno pożyczać, a LT to próg likwidacji:
+
+- Najwyższa dźwignia = 1 ÷ (1 − LTV).
+- Współczynnik zdrowia = LT × dźwignia ÷ (dźwignia − 1).
+
+Ta tabela jest kalkulatorem loopingu dla kategorii "ETH correlated" w Aave na Ethereum Core (LTV 93%, LT 95%, odczyt z 15 listopada 2026). Kolumna rentowności używa stóp z tego dnia: APR stETH w Lido 2,265% i oprocentowanie pożyczki WETH 2,031%, przed opłatami.
+
+| Dźwignia      | Dług jako część zabezpieczenia | Współczynnik zdrowia | Spadek zabezpieczenia względem długu, który likwiduje | Rentowność od twoich własnych ETH |
+| ------------- | ------------------------------ | -------------------- | ----------------------------------------------------- | --------------------------------- |
+| 1 (bez loopa) | 0%                             | Brak                 | Brak                                                  | 2,27%                             |
+| 2             | 50%                            | 1,90                 | 47,4%                                                 | 2,50%                             |
+| 3             | 66,7%                          | 1,43                 | 29,8%                                                 | 2,73%                             |
+| 5             | 80%                            | 1,19                 | 15,8%                                                 | 3,20%                             |
+| 8             | 87,5%                          | 1,09                 | 7,9%                                                  | 3,90%                             |
+| 10            | 90%                            | 1,06                 | 5,3%                                                  | 4,37%                             |
+| 14,3 (limit)  | 93%                            | 1,02                 | 2,1%                                                  | 5,37%                             |
+
+Czytaj dwie ostatnie kolumny razem. Przejście od braku loopa do dźwigni dziesięciokrotnej daje mniej niż dwukrotnie wyższą rentowność, a zostawia pozycję, którą zamyka ruch o 5,3%. [Poradnik o współczynniku zdrowia Aave](/pl/blog/wspolczynnik-zdrowia-aave) wyjaśnia samą liczbę, a [jaki jest bezpieczny współczynnik zdrowia](/pl/blog/bezpieczny-wspolczynnik-zdrowia-aave) ma tabelę marginesów dla zwykłych pożyczek.
+
+Inne kategorie dają inne limity. W Arbitrum kategoria "wstETH/WETH" pozwala na LTV 94% z progiem 96%, a w Base 93% z 95%. Kategoria "sUSDe Stablecoins" na Ethereum Core pozwala na 90% z progiem 92%, czyli dźwignię najwyżej dziesięciokrotną, z współczynnikiem zdrowia 1,02 przy limicie.
+
+## Ile loop zarabia dziś?
+
+Rentowność od twoich pieniędzy = dźwignia × rentowność zabezpieczenia − (dźwignia − 1) × oprocentowanie pożyczki.
+
+Przy loopie stakingowym obie stopy były 15 listopada 2026 blisko siebie: 2,265% zarobku, 2,031% kosztu. Każdy dodatkowy obrót dźwigni dodaje więc tylko różnicę 0,23 punktu. Aave płaci za wpłacone wstETH prawie nic (0,0001%), więc rentowność stakingu to wszystko, co loop zbiera.
+
+Loop na stablecoinach pokazuje, jak dużo znaczy pożyczane aktywo. Ethena podała rentowność sUSDe 5,25%. Tego samego dnia pożyczka USDT kosztowała na Ethereum Core 4,27%, a USDC 5,49%.
+
+| Loop sUSDe z dźwignią 5x | Oprocentowanie pożyczki | Rentowność od twoich pieniędzy |
+| ------------------------ | ----------------------- | ------------------------------ |
+| Bez loopa                | Brak                    | 5,25%                          |
+| Pożyczka w USDT          | 4,27%                   | 9,2%                           |
+| Pożyczka w USDC          | 5,49%                   | 4,3%                           |
+
+Przy pożyczce w USDC loop zarabiał mniej niż samo trzymanie sUSDe bez długu. Zasada jest prosta: gdy oprocentowanie pożyczki jest wyższe niż rentowność zabezpieczenia, każdy obrót dźwigni cię kosztuje. Obie stopy są zmienne, a [oprocentowanie pożyczek w Aave potrafi skoczyć](/pl/blog/oprocentowanie-aave) w ciągu godzin.
+
+## Co sprawia, że loop traci pieniądze lub zostaje zlikwidowany?
+
+Trzy różne rzeczy i tylko druga działa szybko.
+
+**Oprocentowanie pożyczki rośnie ponad rentowność.** W lipcu 2025 duża wypłata ETH z Aave podniosła oprocentowanie pożyczki WETH z zwykłych 2% do 3% aż do 18,03% w najwyższym próbkowanym punkcie, 21 lipca 2025. Przy takiej stopie loop stakingowy z dźwignią dziesięciokrotną traci około 0,4% swoich własnych ETH dziennie. Skok stóp wyczerpuje loop długo przed likwidacją: przy 18% same odsetki obniżałyby współczynnik zdrowia z 1,06 do 1 przez miesiące.
+
+**Cena zabezpieczenia, tak jak czyta ją Aave, spada względem długu.** Aave nie wycenia wstETH z rynku. Mnoży własny kurs wymiany Lido przez kurs ETH/USD, z limitem tempa wzrostu tego kursu. Rynkowy dyskont stETH nie rusza więc twojego współczynnika zdrowia. Błąd w ustawieniach wyroczni (oracle) może. 10 marca 2026 błędnie ustawiony limit sprawił, że Aave odczytywało kurs wstETH o około 2,85% za nisko na Ethereum Core i Prime. Pozycje ze współczynnikiem zdrowia poniżej 1,0288 zostały zlikwidowane: około 10 938 wstETH na 34 kontach, bez złych długów, a w analizie poawaryjnej napisano, że skarbiec DAO pokryje stratę użytkowników. Loop przy limicie pożyczki miał 1,02, czyli mieścił się w tym paśmie.
+
+Loopy na stablecoinach mają własną wersję. Aave wycenia USDe z kursu USDT/USD, nie z rynkowej ceny USDe, a sUSDe jako jego kurs w skarbcu razy ten kurs. Gdy 10 października 2025 USDe spadło na Binance do 0,65 USD, cena Aave dla niego mieściła się w próbkowanych blokach między 1,0003 a 1,0057 USD. Loop, który pożycza USDC, nadal zależy od tego, czy USDT utrzymuje kurs względem USDC. [Co depeg stablecoina robi z twoją pożyczką na Aave](/pl/blog/depeg-stablecoina-na-aave) opisuje to dokładniej.
+
+**Governance zmienia zasady.** Po ataku na gorący portfel Binance z 29 października 2026 Aave zamroziło 175 rezerw V3. Gdy rezerwa jest zamrożona, nie można wpłacić nic nowego, więc jedynym sposobem podniesienia współczynnika zdrowia jest spłata. 10 listopada 2026 pojawiła się propozycja zamrożenia rsETH, osETH, LBTC, tBTC i rETH na Ethereum Core. 15 listopada 2026 nie została wykonana. [Dlaczego wypłata lub pożyczka na Aave nie działa](/pl/blog/dlaczego-wyplata-lub-pozyczka-na-aave-nie-dziala) wymienia, co blokuje zamrożenie.
+
+Gdy współczynnik zdrowia spada poniżej 1, likwidator może spłacić do połowy długu albo cały dług, gdy współczynnik zdrowia wynosi 0,95 lub mniej albo któraś ze stron jest warta mniej niż 2 000 USD. W kategorii "ETH correlated" bonus likwidatora to 1%. Przy loopie dziesięciokrotnym 1% połowy długu to około 4,5% wpłaconych przez ciebie pieniędzy. [Jak działa likwidacja na Aave](/pl/blog/jak-dziala-likwidacja-na-aave) zawiera pełne zasady.
+
+## Jak rozwinąć loop?
+
+Są dwa wyjścia i kosztują inaczej.
+
+**Sprzedaż.** "Repay with collateral" (spłata zabezpieczeniem) w aplikacji Aave albo Repay lub Close w narzędziu zamienia zabezpieczenie na aktywo długu po cenie rynkowej. Jest szybka i właśnie tu rynkowy dyskont w końcu do ciebie dociera. W lipcu 2025 stETH spadło o 0,3% do 0,6% poniżej ETH; przy loopie dziesięciokrotnym to 3% do 6% twoich własnych pieniędzy. Najniższa próbkowana wycena w puli stETH w Curve w czerwcu 2022 wynosiła 0,931 ETH za stETH. Rozwinięcie loopa dziesięciokrotnego po takiej cenie zużyłoby około dwóch trzecich jego kapitału własnego.
+
+**Umorzenie.** Wypłata z Lido płaci pełny kurs wymiany. 15 listopada 2026 Lido szacowało około 27,6 godziny dla do 1000 stETH i około 4,2 dnia dla 50 000. Ale wstETH musi najpierw opuścić pozycję, czego loop nie zrobi bez spłaty długu, więc umorzenie działa małymi krokami albo z innymi środkami. W lipcu 2025 czas oczekiwania na wyjście walidatorów przekroczył osiem dni.
+
+Do loopa łatwo więc wejść, a wyjść z niego bywa drogo właśnie w dniach, w których chcesz wyjść.
+
+## Które narzędzia budują loop w jednej transakcji?
+
+| Narzędzie           | Co robi                                                                          | Portfel                                              | Podana opłata                                     |
+| ------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------- |
+| Aplikacja Aave (V3) | Nie buduje loopa. Spłata zabezpieczeniem, zamiana zabezpieczenia i zamiana długu | Twój własny portfel                                  | Nie podano                                        |
+| Aave V4             | Zlecenie dźwigni w API; 15 listopada 2026 niewłączone w Aave Pro                 | Twój własny portfel                                  | Swapy: 0,15% lub 0,25%, plus 0,05% od flash loana |
+| DeFi Saver          | Leveraged Create, Boost, Repay i Close na Aave V3, Aave V4 i Morpho              | Create i Close wymagają inteligentnego portfela Safe | 0,01%, 0,10% lub 0,25% swapu, zależnie od pary    |
+| Contango            | Loopy jednym kliknięciem na Aave, Morpho i innych rynkach                        | Contango obsługuje konto; pozycja jest NFT           | 0,05% lub 0,25% zmiany wielkości                  |
+| Fluid Multiply      | Loopy na własnych skarbcach Fluid, nie na Aave ani Morpho                        | Nie podano                                           | Nie podano                                        |
+| Aplikacja Morpho    | Nie znaleziono funkcji dźwigni                                                   | Twój własny portfel                                  | Brak                                              |
+| Summer.fi           | Dezaktywowane                                                                    | Brak                                                 | Brak                                              |
+
+Jedna praktyczna uwaga: gdy narzędzie trzyma pozycję w inteligentnym portfelu, współczynnik zdrowia należy do adresu tego portfela, a nie do portfela, którym podpisujesz. Tracker lub alert musi obserwować adres, który trzyma pożyczkę. [Alternatywy dla DeFi Saver](/pl/blog/alternatywy-dla-defi-saver) porównują narzędzia, które potrafią też spłacać za ciebie.
+
+## Czy looping na Morpho wygląda inaczej?
+
+Pod trzema względami.
+
+- **Jedna liczba.** Rynek Morpho ma jeden limit, LLTV, który jest zarazem najwyższą dozwoloną pożyczką i linią, od której zaczyna się likwidacja. Nic nie przeszkadza otworzyć pozycji dokładnie przy nim.
+- **Wyższe limity.** Największy rynek wstETH/WETH na Ethereum ma LLTV 96,5% (51,1 mln USD pożyczone po 2,20% 15 listopada 2026), a inny 94,5% (13,4 mln USD). To dźwignia 28,6x i 18,2x.
+- **Bez półkroku.** Likwidator może spłacić cały dług w jednej transakcji. Bonus wynika z LLTV: około 1,06% przy 96,5% i 1,68% przy 94,5%.
+
+Te rynki też wyceniają wstETH z jego kursu wymiany, nie z rynku. Każdy rynek Morpho ma własną wyrocznię, wybraną przy jego tworzeniu, więc sprawdź ją przed loopem. [Poradnik o współczynniku zdrowia Morpho](/pl/blog/wspolczynnik-zdrowia-morpho) i [jak działa likwidacja na Morpho](/pl/blog/jak-dziala-likwidacja-na-morpho) wyjaśniają resztę.
+
+## Czy alert może ochronić loop?
+
+Zależy, gdzie go ustawisz.
+
+Loop przy limicie pożyczki ma współczynnik zdrowia około 1,02. Żaden alert tu nie pomoże: jedna aktualizacja wyroczni może przekroczyć 1, zanim dojdzie jakakolwiek wiadomość. Loop z marginesem to co innego. Przy dźwigni pięciokrotnej w kategorii "ETH correlated" współczynnik zdrowia wynosi 1,19, a rzeczy, które go nadgryzają, czyli odsetki i powoli zmieniająca się różnica stóp, trwają dni lub tygodnie.
+
+Tokenping odczytuje twój współczynnik zdrowia z łańcucha co 5 minut, a dopóki jest poniżej twojego progu, wysyła wiadomość co 15 minut na Signal, Telegram lub e-mail.
+
+- **Na Aave** próg wynosi od 1,1 do 10. Pasuje to do loopa stakingowego z dźwignią do około siedmiokrotnej, przy której współczynnik zdrowia jest jeszcze powyżej 1,1.
+- **Na Morpho** próg schodzi do 1,02, bo pozycje z wysokim LLTV leżą niżej.
+
+1. Otwórz [panel Aave](/pl/aave) lub [panel Morpho](/pl/morpho) i połącz portfel, który trzyma loop. Podgląd pozycji nie wymaga płatności.
+2. Zapłać za dostęp do alertów (<AlertPrice />, w USDC na Arbitrum One) i zaloguj się, podpisując wiadomość.
+3. Ustaw próg trochę powyżej poziomu, przy którym chcesz działać, i naciśnij **Wyślij test**.
+
+[Jak ustawić alert o współczynniku zdrowia](/pl/blog/alerty-wspolczynnika-zdrowia-aave-konfiguracja) opisuje każdy krok. Alert informuje, nie spłaca. Jeśli chcesz oglądać pozycję bez alertów, [monitory współczynnika zdrowia Aave](/pl/blog/monitor-wspolczynnika-zdrowia-aave) porównują trackery.
+
+## Źródła
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) i [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) na Ethereum, odczytane w bloku 26419304, wraz z Pool w [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) i [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): kategorie E-Mode, oprocentowanie pożyczek, ceny i terminy zapadalności PT (sprawdzono 15 listopada 2026)
+- [Lido API: APR stETH](https://eth-api.lido.fi/v1/protocol/steth/apr/last) i [szacowany czas wypłaty](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (sprawdzono 15 listopada 2026)
+- [Ethena API: rentowność protokołu i stakingu](https://ethena.fi/api/yields/protocol-and-staking-yield) (sprawdzono 15 listopada 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): jak działają adaptery cen z limitem kursu wymiany, stablecoinów i PT (sprawdzono 15 listopada 2026)
+- [Aave governance: aktualizacja kursów sUSDe i USDe](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) i [wyrocznia ryzyka Ethena USDe](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe wyceniane jak USDT oraz cena z Binance z 10 października 2025 (sprawdzono 15 listopada 2026)
+- [Aave governance: analiza poawaryjna, rozjazd kursu wymiany wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (sprawdzono 15 listopada 2026)
+- [Aave governance: zamrożenie rezerw po ataku z 29 października 2026](https://governance.aave.com/t/25954), [zmiana pozycjonowania Aave V3 Core](https://governance.aave.com/t/26191) i [konsolidacja E-Mode Ethena](https://governance.aave.com/t/26304) (sprawdzono 15 listopada 2026)
+- [Galaxy Research: dlaczego kolejka wypłat ETH urosła](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) i [The Block: kolejka wyjść walidatorów](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): oprocentowanie pożyczek z lipca 2025 i dyskont stETH (sprawdzono 15 listopada 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor i bonus E-Mode (sprawdzono 15 listopada 2026)
+- [Dokumentacja Aave: funkcje swap](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [opłaty swap w Aave V4](https://aave.com/docs/aave-v4/tools/swaps) i [narzędzia MCP Aave](https://aave.com/docs/mcp/tools): spłata zabezpieczeniem i zlecenie dźwigni w V4 (sprawdzono 15 listopada 2026)
+- [Pomoc DeFi Saver: Boost i Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create i Close](https://help.defisaver.com/features/leveraged-create-and-close) oraz [opłaty](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (sprawdzono 15 listopada 2026)
+- [Dokumentacja Contango: opłaty](https://docs.contango.xyz/basics/key-features/fees) i [FAQ](https://docs.contango.xyz/resources/faq) (sprawdzono 15 listopada 2026)
+- [Poradniki Fluid: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) i [Summer.fi](https://summer.fi) (sprawdzono 15 listopada 2026)
+- [Morpho API](https://api.morpho.org/graphql): wymienione rynki wstETH/WETH; [dokumentacja Morpho: likwidacja](https://docs.morpho.org/learn/concepts/liquidation) i [pomoc Morpho: funkcje aplikacji](https://help.morpho.org/en/collections/14730095-morpho-app-features) (sprawdzono 15 listopada 2026)
+
+_Treści edukacyjne, nie porada finansowa. Alerty zmniejszają ryzyko, ale nie zapobiegają likwidacji._

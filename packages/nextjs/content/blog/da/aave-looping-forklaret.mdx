@@ -1,0 +1,163 @@
+export const meta = {
+  slug: "aave-looping-forklaret",
+  title: "Aave looping: strategi, gearing og likvidationsrisiko",
+  description:
+    "Sådan virker Aave looping: gearing og health factor i hvert trin, hvad et loop indtjener i dag, hvad der får det likvideret, og hvordan du afvikler det.",
+  h1: "Aave looping: sådan virker et gearet loop, og hvornår det bliver likvideret",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Hvordan virker looping på Aave, og hvornår bliver et loop likvideret?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Aave looping betyder, at du indsætter et aktiv, låner et nært beslægtet aktiv mod det, bytter det tilbage til det
+  første aktiv og indsætter det igen, indtil positionen er flere gange så stor som i begyndelsen. Et loop indtjener
+  forskellen mellem sikkerhedens afkast og lånerenten, ganget med gearingen, og taber på samme måde, når forskellen
+  bliver negativ. I Aaves E-Mode »ETH correlated« kan et loop nå en gearing på 14,3, hvor health factor er 1,02, og en
+  bevægelse på 2,1 % ender i likvidation. Den 15. november 2026 indtjente et wstETH-loop med gearing 10 omkring 4,4 % om
+  året på sin egen ETH, mod 2,3 % for at holde wstETH uden at låne.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Senest tjekket: 15. november 2026.** Renter og parametre blev aflæst fra kæden den dato, og hvert værktøj blev
+tjekket mod sin egen dokumentation. Tokenping, som udgiver denne guide, er en health factor-alarmtjeneste til Aave og
+Morpho, der skriver til dig på Signal, Telegram eller e-mail; den bygger eller afvikler ikke loops.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Hvad er looping på Aave?
+
+Et loop er én position bygget i en cirkel. Du indsætter wstETH, låner WETH mod det, bytter WETH til mere wstETH og indsætter også det. Gør du det i hånden, kræver det mange runder. Værktøjer gør det i én transaktion med et flash loan: de låner hele gælden på forhånd, køber sikkerheden, indsætter den og låner derefter fra Aave for at betale flash loanet tilbage.
+
+Resultatet har altid samme form: en stor mængde af ét aktiv som sikkerhed, en lidt mindre mængde af et beslægtet aktiv som gæld og dine egne penge som den tynde skive imellem. Tre slags er almindelige:
+
+- **Staking-loops.** wstETH eller weETH som sikkerhed, WETH som gæld. Loopet får stakingafkastet på hele positionen og betaler WETH-lånerenten på gælden.
+- **Stablecoin-loops.** sUSDe som sikkerhed, USDC eller USDT som gæld. Loopet får Ethenas sUSDe-afkast og betaler stablecoinens lånerente.
+- **Pendle PT-loops.** Et principal token som sikkerhed, en stablecoin som gæld. Den 15. november 2026 kan ingen åbnes på Aave V3 Ethereum Core: alle 16 PT-reserver dér var udløbet, den nyeste den 22. oktober 2026.
+
+Loops lever i [E-Mode](/da/blog/aave-e-mode-forklaret), fordi E-Mode lader dig låne langt mere mod sikkerhed, der bevæger sig med gælden. Uden for E-Mode har wstETH en belåningsgrad (loan-to-value) på 79 %; i kategorien »ETH correlated« er den 93 %.
+
+## Hvor meget gearing og hvilken health factor har et loop?
+
+Gearing er sikkerhedens størrelse divideret med dine egne penge. To formler giver alt det andet, hvor LTV er den grænse, du må låne op til, og LT er likvidationstærsklen:
+
+- Højeste gearing = 1 ÷ (1 − LTV).
+- Health factor = LT × gearing ÷ (gearing − 1).
+
+Denne tabel er looping-regneren for Aaves kategori »ETH correlated« på Ethereum Core (LTV 93 %, LT 95 %, aflæst den 15. november 2026). Kolonnen med afkast bruger dagens renter: Lidos stETH-APR på 2,265 % og en WETH-lånerente på 2,031 %, før gebyrer.
+
+| Gearing        | Gæld som andel af sikkerheden | Health factor | Fald i sikkerheden mod gælden, der likviderer | Afkast på din egen ETH |
+| -------------- | ----------------------------- | ------------- | --------------------------------------------- | ---------------------- |
+| 1 (intet loop) | 0 %                           | Ingen         | Ingen                                         | 2,27 %                 |
+| 2              | 50 %                          | 1,90          | 47,4 %                                        | 2,50 %                 |
+| 3              | 66,7 %                        | 1,43          | 29,8 %                                        | 2,73 %                 |
+| 5              | 80 %                          | 1,19          | 15,8 %                                        | 3,20 %                 |
+| 8              | 87,5 %                        | 1,09          | 7,9 %                                         | 3,90 %                 |
+| 10             | 90 %                          | 1,06          | 5,3 %                                         | 4,37 %                 |
+| 14,3 (grænse)  | 93 %                          | 1,02          | 2,1 %                                         | 5,37 %                 |
+
+Læs de to sidste kolonner sammen. Fra intet loop til gearing 10 bliver afkastet knap fordoblet, og du står med en position, som en bevægelse på 5,3 % lukker. [Guiden til Aave health factor](/da/blog/aave-health-factor-forklaret) forklarer selve tallet, og [hvad en sikker health factor er](/da/blog/sikker-aave-health-factor) har den samme margentabel for almindelige lån.
+
+Andre kategorier giver andre grænser. På Arbitrum tillader kategorien »wstETH/WETH« 94 % LTV med en tærskel på 96 %, og på Base 93 % med 95 %. Kategorien »sUSDe Stablecoins« på Ethereum Core tillader 90 % med en tærskel på 92 %, altså højst gearing 10 med en health factor på 1,02 ved grænsen.
+
+## Hvad indtjener et loop i dag?
+
+Afkast på dine egne penge = gearing × sikkerhedens afkast − (gearing − 1) × lånerente.
+
+For staking-loopet lå de to renter tæt på hinanden den 15. november 2026: 2,265 % indtjent, 2,031 % betalt. Hvert ekstra gearingstrin lægger derfor kun forskellen på 0,23 point til. Aave betaler næsten intet på indsat wstETH selv (0,0001 %), så stakingafkastet er alt, hvad loopet får.
+
+Stablecoin-loopet viser, hvor meget det lånte aktiv betyder. Ethena opgav et sUSDe-afkast på 5,25 %. Samme dag kostede det 4,27 % at låne USDT på Ethereum Core og 5,49 % at låne USDC.
+
+| sUSDe-loop med gearing 5 | Lånerente | Afkast på dine egne penge |
+| ------------------------ | --------- | ------------------------- |
+| Intet loop               | Ingen     | 5,25 %                    |
+| Lån af USDT              | 4,27 %    | 9,2 %                     |
+| Lån af USDC              | 5,49 %    | 4,3 %                     |
+
+Når loopet lånte USDC, indtjente det mindre end at holde sUSDe uden gæld. Reglen er enkel: når lånerenten ligger over sikkerhedens afkast, koster hvert gearingstrin dig penge. Begge renter er variable, og [Aaves lånerenter kan springe op](/da/blog/aave-renter) i løbet af få timer.
+
+## Hvad får et loop til at tabe penge eller blive likvideret?
+
+Tre forskellige ting, og kun den anden bevæger sig hurtigt.
+
+**Lånerenten stiger over afkastet.** I juli 2025 skubbede en stor udtrækning af ETH fra Aave WETH-lånerenten fra de sædvanlige 2 % til 3 % op til 18,03 % på det højeste målte punkt, den 21. juli 2025. Med den rente taber et staking-loop med gearing 10 omkring 0,4 % af sin egen ETH om dagen. Et rentespring dræner et loop længe før, det likviderer et: ved 18 % ville det tage måneder, før renter alene bragte en health factor på 1,06 ned til 1.
+
+**Sikkerhedens pris, som Aave læser den, falder mod gælden.** Aave prisfastsætter ikke wstETH ud fra markedet. Det ganger Lidos egen vekselkurs med ETH/USD-feedet, med et loft over, hvor hurtigt kursen må vokse. Så en markedsrabat på stETH flytter ikke din health factor. En fejl i orakelets indstillinger kan. Den 10. marts 2026 fik et forkert sat loft Aave til at læse wstETH-kursen omkring 2,85 % for lav på Ethereum Core og Prime. Positioner med en health factor under 1,0288 blev likvideret: omkring 10.938 wstETH fordelt på 34 konti, uden dårlig gæld, og post-mortem'en sagde, at DAO'ens kasse ville dække brugernes tab. Et loop ved lånegrænsen lå på 1,02, inde i det bånd.
+
+Stablecoin-loops har deres egen version. Aave prisfastsætter USDe ud fra USDT/USD-feedet, ikke USDe's markedspris, og sUSDe som dets vaultkurs gange det feed. Da USDe handlede helt nede på $0,65 på Binance den 10. oktober 2025, holdt Aaves pris for det sig mellem $1,0003 og $1,0057 i de blokke, vi udtog. Et loop, der låner USDC, afhænger stadig af, at USDT holder mod USDC. [Hvad en stablecoin-depeg gør ved dit Aave-lån](/da/blog/stablecoin-depeg-paa-aave) gennemgår det.
+
+**Governance ændrer reglerne.** Efter Binance-hot wallet-angrebet den 29. oktober 2026 frøs Aave 175 V3-reserver. Mens en reserve er frosset, kan intet nyt indsættes, så den eneste måde at hæve en health factor på er at tilbagebetale. Den 10. november 2026 bad et forslag om at fryse rsETH, osETH, LBTC, tBTC og rETH på Ethereum Core. Det var ikke gennemført den 15. november 2026. [Hvorfor en Aave-hævning eller et lån fejler](/da/blog/hvorfor-haevning-eller-laan-paa-aave-fejler) opregner, hvad en frysning blokerer.
+
+Når health factor krydser 1, må en likvidator tilbagebetale op til halvdelen af gælden, eller alt, når health factor er 0,95 eller derunder, eller den ene side er under $2.000 værd. I kategorien »ETH correlated« er likvidatorens bonus 1 %. På et loop med gearing 10 er 1 % af halvdelen af gælden omkring 4,5 % af de penge, du satte ind. [Sådan fungerer likvidation på Aave](/da/blog/saadan-fungerer-likvidation-paa-aave) har alle reglerne.
+
+## Hvordan afvikler du et loop?
+
+Der er to udgange, og de koster forskelligt.
+
+**Salg.** »Repay with collateral« (tilbagebetal med sikkerhed) i Aave-appen eller et værktøjs Repay eller Close bytter sikkerhed til gældsaktivet til markedsprisen. Det går hurtigt, og det er her, en markedsrabat endelig rammer dig. I juli 2025 gled stETH 0,3 % til 0,6 % under ETH; på et loop med gearing 10 er det 3 % til 6 % af dine egne penge. Den laveste kurs, vi udtog i Curves stETH-pulje i juni 2022, var 0,931 ETH pr. stETH. Havde du afviklet et loop med gearing 10 til den pris, var omkring to tredjedele af egenkapitalen gået tabt.
+
+**Indløsning.** En Lido-udbetaling giver den fulde vekselkurs. Den 15. november 2026 anslog Lido omkring 27,6 timer for op til 1.000 stETH og omkring 4,2 dage for 50.000. Men wstETH skal først ud af positionen, og det kan et loop ikke uden at tilbagebetale gæld, så indløsning sker i små trin eller med andre midler. I juli 2025 oversteg ventetiden for validatorudtræden otte dage.
+
+Et loop er derfor nemt at gå ind i og kan være dyrt at forlade i netop de dage, hvor du vil ud.
+
+## Hvilke værktøjer bygger et loop i én transaktion?
+
+| Værktøj         | Hvad det gør                                                               | Wallet                                           | Oplyst gebyr                                             |
+| --------------- | -------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------- |
+| Aave-appen (V3) | Intet loop. Repay with collateral, sikkerhedsswap og gældsswap             | Din egen wallet                                  | Ikke oplyst                                              |
+| Aave V4         | En gearingsordre i API'et; ikke slået til i Aave Pro den 15. november 2026 | Din egen wallet                                  | Swaps: 0,15 % eller 0,25 %, plus 0,05 % på et flash loan |
+| DeFi Saver      | Leveraged Create, Boost, Repay og Close på Aave V3, Aave V4 og Morpho      | Create og Close kræver en Safe-smart wallet      | 0,01 %, 0,10 % eller 0,25 % af swappet, efter par        |
+| Contango        | Loops med ét klik på Aave, Morpho og andre markeder                        | Contango håndterer kontoen; positionen er en NFT | 0,05 % eller 0,25 % af ændringen i størrelse             |
+| Fluid Multiply  | Loops på Fluids egne vaults, ikke på Aave eller Morpho                     | Ikke oplyst                                      | Ikke oplyst                                              |
+| Morpho-appen    | Ingen gearingsfunktion fundet                                              | Din egen wallet                                  | Ingen                                                    |
+| Summer.fi       | Deaktiveret                                                                | Ingen                                            | Ingen                                                    |
+
+Ét praktisk punkt: når et værktøj holder positionen i en smart wallet, tilhører health factor den wallets adresse, ikke den wallet, du signerer med. En tracker eller en alarm skal overvåge den adresse, der holder lånet. [Alternativer til DeFi Saver](/da/blog/alternativer-til-defi-saver) sammenligner de værktøjer, der også kan tilbagebetale for dig.
+
+## Er looping på Morpho anderledes?
+
+På tre måder.
+
+- **Ét tal.** Et Morpho-marked har en enkelt grænse, LLTV, som både er det mest, du kan låne, og den linje, hvor likvidation begynder. Intet forhindrer dig i at åbne en position lige ved den.
+- **Højere grænser.** Det største wstETH/WETH-marked på Ethereum har en LLTV på 96,5 % ($51,1 mio. lånt til 2,20 % den 15. november 2026), og et andet har 94,5 % ($13,4 mio.). Det giver gearing 28,6 og 18,2.
+- **Intet halvt skridt.** En likvidator kan tilbagebetale hele gælden i én transaktion. Bonussen følger af LLTV: omkring 1,06 % ved 96,5 % og 1,68 % ved 94,5 %.
+
+Disse markeder prisfastsætter også wstETH ud fra vekselkursen, ikke markedet. Hvert Morpho-marked har sit eget orakel, valgt da markedet blev oprettet, så tjek det, før du loopper. [Guiden til Morpho health factor](/da/blog/morpho-health-factor-forklaret) og [sådan fungerer likvidation på Morpho](/da/blog/saadan-fungerer-likvidation-paa-morpho) forklarer resten.
+
+## Kan en alarm beskytte et loop?
+
+Det afhænger af, hvor du kører det.
+
+Et loop ved lånegrænsen ligger på en health factor på omkring 1,02. Ingen alarm hjælper dér: én orakelopdatering kan krydse 1, før nogen besked når frem. Et loop med margin er noget andet. Ved gearing 5 i kategorien »ETH correlated« er health factor 1,19, og det, der æder af den, renter og en langsomt skiftende renteforskel, tager dage eller uger.
+
+Tokenping aflæser din health factor fra kæden hvert 5. minut og skriver til dig hvert 15. minut på Signal, Telegram eller e-mail, så længe den er under din tærskel.
+
+- **På Aave** går tærsklen fra 1,1 til 10. Det passer til et staking-loop på op til omkring gearing 7, hvor health factor stadig ligger over 1,1.
+- **På Morpho** går tærsklen ned til 1,02, fordi positioner med høj LLTV ligger lavere.
+
+1. Åbn [Aave-dashboardet](/da/aave) eller [Morpho-dashboardet](/da/morpho), og forbind den wallet, der holder loopet. Det koster ingenting at se dine positioner.
+2. Betal for alarmadgang (<AlertPrice />, i USDC på Arbitrum One), og log ind ved at signere en besked.
+3. Sæt tærsklen lidt over det niveau, hvor du ville handle, og tryk på **Send test**.
+
+[Sådan opsætter du en health factor-alarm](/da/blog/opsaet-aave-health-factor-alarm) gennemgår hvert trin. En alarm fortæller dig det; den tilbagebetaler ikke. Vil du se positionen uden alarmer, sammenligner [overvågning af Aave health factor](/da/blog/overvaag-aave-health-factor) trackerne.
+
+## Kilder
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) og [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) på Ethereum, aflæst ved blok 26419304, med Pools på [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) og [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): E-Mode-kategorier, lånerenter, priser og PT-udløb (hentet 15. november 2026)
+- [Lido API: stETH APR](https://eth-api.lido.fi/v1/protocol/steth/apr/last) og [skøn over udbetalingstid](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (hentet 15. november 2026)
+- [Ethena API: protokol- og stakingafkast](https://ethena.fi/api/yields/protocol-and-staking-yield) (hentet 15. november 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): sådan virker adaptere for kurs med loft, stablecoins og PT-priser (hentet 15. november 2026)
+- [Aave governance: opdatering af sUSDe- og USDe-prisfeed](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) og [Ethena USDe-risikoorakel](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe prisfastsat som USDT og Binance-prisen den 10. oktober 2025 (hentet 15. november 2026)
+- [Aave governance: post-mortem, fejlstillet vekselkurs på wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (hentet 15. november 2026)
+- [Aave governance: frysning af reserver efter angrebet den 29. oktober 2026](https://governance.aave.com/t/25954), [omplacering af Aave V3 Core](https://governance.aave.com/t/26191) og [samling af Ethena E-Mode](https://governance.aave.com/t/26304) (hentet 15. november 2026)
+- [Galaxy Research: why the ETH unstaking queue swelled](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) og [The Block: validator exit queue](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): lånerenter og stETH-rabatten i juli 2025 (hentet 15. november 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor og E-Mode-bonus (hentet 15. november 2026)
+- [Aave-dokumentation: swap-funktioner](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [Aave V4-swapgebyrer](https://aave.com/docs/aave-v4/tools/swaps) og [Aave MCP-værktøjer](https://aave.com/docs/mcp/tools): tilbagebetaling med sikkerhed og V4-gearingsordren (hentet 15. november 2026)
+- [DeFi Saver-hjælp: Boost og Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create og Close](https://help.defisaver.com/features/leveraged-create-and-close) og [gebyrer](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (hentet 15. november 2026)
+- [Contango-dokumentation: gebyrer](https://docs.contango.xyz/basics/key-features/fees) og [FAQ](https://docs.contango.xyz/resources/faq) (hentet 15. november 2026)
+- [Fluid-guides: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) og [Summer.fi](https://summer.fi) (hentet 15. november 2026)
+- [Morpho API](https://api.morpho.org/graphql): opførte wstETH/WETH-markeder; [Morpho-dokumentation: likvidation](https://docs.morpho.org/learn/concepts/liquidation) og [Morpho-hjælp: appens funktioner](https://help.morpho.org/en/collections/14730095-morpho-app-features) (hentet 15. november 2026)
+
+_Undervisningsindhold, ikke økonomisk rådgivning. Alarmer mindsker risikoen, men forhindrer ikke likvidation._

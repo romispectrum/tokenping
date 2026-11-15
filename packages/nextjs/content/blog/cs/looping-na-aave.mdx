@@ -1,0 +1,163 @@
+export const meta = {
+  slug: "looping-na-aave",
+  title: "Looping na Aave: strategie, páka a riziko likvidace",
+  description:
+    "Jak funguje looping na Aave: páka a health factor v každém kroku, co smyčka dnes vydělá, co ji dostane do likvidace a jak ji rozpustit.",
+  h1: "Looping na Aave: jak funguje smyčka s pákou a kdy skončí likvidací",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Jak funguje looping na Aave a kdy je smyčka zlikvidována?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Looping na Aave znamená vložit aktivum, půjčit si proti němu úzce související aktivum, vyměnit ho zpět za první
+  aktivum a vložit ho znovu, dokud pozice nebude několikanásobkem původní velikosti. Smyčka vydělává rozdíl mezi výnosem
+  kolaterálu a sazbou za půjčku, vynásobený pákou, a stejným způsobem prodělává, když je rozdíl záporný. V E-Mode „ETH
+  correlated“ může smyčka dosáhnout páky 14,3, kde je health factor 1,02 a pohyb o 2,1 % znamená likvidaci.
+  Desetinásobná smyčka s wstETH vydělávala 15. listopadu 2026 zhruba 4,4 % ročně ze svých vlastních ETH, proti 2,3 % při
+  držení wstETH bez půjčky.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Naposledy ověřeno: 15. listopadu 2026.** Sazby a parametry byly k tomuto datu přečteny z blockchainu a každý nástroj
+byl ověřen podle jeho vlastní dokumentace. Tokenping, který tento průvodce vydává, je služba upozornění na health
+factor pro Aave a Morpho, která vám pošle zprávu přes Signal, Telegram nebo e-mail; smyčky nestaví ani nerozpouští.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Co je looping na Aave?
+
+Smyčka je jedna pozice postavená do kruhu. Vložíte wstETH, půjčíte si proti němu WETH, změníte WETH na další wstETH a vložíte i to. Ručně to zabere mnoho kol. Nástroje to zvládnou v jedné transakci pomocí flash loanu: půjčí si celý dluh předem, koupí kolaterál, vloží ho a pak si od Aave půjčí, aby flash loan splatily.
+
+Výsledek má vždy stejný tvar: velké množství jednoho aktiva jako kolaterál, o něco menší množství příbuzného aktiva jako dluh a vaše vlastní peníze jako tenká vrstva mezi nimi. Běžné jsou tři druhy:
+
+- **Staking smyčky.** wstETH nebo weETH jako kolaterál, WETH jako dluh. Smyčka získává výnos ze stakingu z celé pozice a z dluhu platí sazbu za půjčku WETH.
+- **Smyčky se stablecoiny.** sUSDe jako kolaterál, USDC nebo USDT jako dluh. Smyčka získává výnos sUSDe od Ethena a platí sazbu za půjčku stablecoinu.
+- **Smyčky s Pendle PT.** Principal token jako kolaterál, stablecoin jako dluh. K 15. listopadu 2026 žádnou nelze na Aave V3 Ethereum Core otevřít: všech 16 rezerv PT tam splatnost už dosáhlo, nejnovější 22. října 2026.
+
+Smyčky žijí v [E-Mode](/cz/blog/aave-e-mode-vysvetleni), protože E-Mode umožňuje půjčit si mnohem víc proti kolaterálu, který se pohybuje spolu s dluhem. Mimo E-Mode má wstETH limit loan-to-value 79 %; v kategorii „ETH correlated“ je to 93 %.
+
+## Jakou páku a jaký health factor smyčka má?
+
+Páka je velikost kolaterálu dělená vašimi vlastními penězi. Dva vzorce dávají všechno ostatní, kde LTV je limit, do kterého si smíte půjčit, a LT je likvidační práh:
+
+- Nejvyšší páka = 1 ÷ (1 − LTV).
+- Health factor = LT × páka ÷ (páka − 1).
+
+Tato tabulka je kalkulačka looping pro kategorii „ETH correlated“ na Aave na Ethereum Core (LTV 93 %, LT 95 %, přečteno 15. listopadu 2026). Sloupec výnosu používá sazby téhož dne: stETH APR od Lido 2,265 % a sazbu za půjčku WETH 2,031 %, před poplatky.
+
+| Páka           | Dluh jako podíl kolaterálu | Health factor | Pokles kolaterálu proti dluhu, který vede k likvidaci | Výnos z vašich vlastních ETH |
+| -------------- | -------------------------- | ------------- | ----------------------------------------------------- | ---------------------------- |
+| 1 (bez smyčky) | 0 %                        | Žádný         | Žádný                                                 | 2,27 %                       |
+| 2              | 50 %                       | 1,90          | 47,4 %                                                | 2,50 %                       |
+| 3              | 66,7 %                     | 1,43          | 29,8 %                                                | 2,73 %                       |
+| 5              | 80 %                       | 1,19          | 15,8 %                                                | 3,20 %                       |
+| 8              | 87,5 %                     | 1,09          | 7,9 %                                                 | 3,90 %                       |
+| 10             | 90 %                       | 1,06          | 5,3 %                                                 | 4,37 %                       |
+| 14,3 (limit)   | 93 %                       | 1,02          | 2,1 %                                                 | 5,37 %                       |
+
+Čtěte poslední dva sloupce společně. Přechod z pozice bez smyčky na desetinásobnou páku výnos ani nezdvojnásobí a zanechá pozici, kterou uzavře pohyb o 5,3 %. [Průvodce health factorem na Aave](/cz/blog/aave-health-factor-vysvetleni) vysvětluje samotné číslo a článek [jaký health factor na Aave je bezpečný](/cz/blog/bezpecny-health-factor-aave) má stejnou tabulku rezerv pro běžné půjčky.
+
+Jiné kategorie mají jiné limity. Na Arbitrum dovoluje kategorie „wstETH/WETH“ LTV 94 % s prahem 96 % a na Base 93 % s 95 %. Kategorie „sUSDe Stablecoins“ na Ethereum Core dovoluje 90 % s prahem 92 %, tedy nejvýše desetinásobnou páku, s health factorem 1,02 na limitu.
+
+## Co smyčka dnes vydělá?
+
+Výnos z vašich vlastních peněz = páka × výnos kolaterálu − (páka − 1) × sazba za půjčku.
+
+U staking smyčky byly obě sazby 15. listopadu 2026 blízko sebe: 2,265 % výnos, 2,031 % platba. Každý další stupeň páky proto přidá jen rozdíl 0,23 bodu. Aave samo platí za vložené wstETH skoro nic (0,0001 %), takže výnos ze stakingu je vše, co smyčka získává.
+
+Smyčka se stablecoiny ukazuje, jak moc záleží na půjčeném aktivu. Ethena uvedla výnos sUSDe 5,25 %. Téhož dne stálo půjčení USDT na Ethereum Core 4,27 % a USDC 5,49 %.
+
+| Smyčka sUSDe s pákou 5 | Sazba za půjčku | Výnos z vašich vlastních peněz |
+| ---------------------- | --------------- | ------------------------------ |
+| Bez smyčky             | Žádná           | 5,25 %                         |
+| Půjčka USDT            | 4,27 %          | 9,2 %                          |
+| Půjčka USDC            | 5,49 %          | 4,3 %                          |
+
+Při půjčování USDC smyčka vydělala méně než držení sUSDe bez dluhu. Pravidlo je prosté: když je sazba za půjčku nad výnosem kolaterálu, každý stupeň páky vás stojí peníze. Obě sazby jsou proměnlivé a [sazby za půjčku na Aave mohou během hodin vyskočit](/cz/blog/urokove-sazby-aave).
+
+## Co způsobí, že smyčka prodělá nebo skončí likvidací?
+
+Tři různé věci a rychle se hýbe jen druhá.
+
+**Sazba za půjčku vystoupá nad výnos.** V červenci 2025 velký výběr ETH z Aave vytlačil sazbu za půjčku WETH z obvyklých 2 % až 3 % na 18,03 % v nejvyšším vzorkovaném bodě, 21. července 2025. Při takové sazbě desetinásobná staking smyčka ztrácí zhruba 0,4 % svých vlastních ETH denně. Skok sazby smyčku vysaje dlouho předtím, než ji zlikviduje: při 18 % by trvalo měsíce, než by samotný úrok srazil health factor 1,06 na 1.
+
+**Cena kolaterálu, jak ji čte Aave, klesne proti dluhu.** Aave neurčuje cenu wstETH z trhu. Vynásobí vlastní směnný kurz Lido kurzem ETH/USD, s horní hranicí rychlosti, jakou smí kurz růst. Takže tržní sleva na stETH váš health factor nehne. Chyba v nastavení orákula ano. Dne 10. března 2026 špatně nastavená hranice způsobila, že Aave čtalo kurz wstETH zhruba o 2,85 % nižší na Ethereum Core a Prime. Pozice s health factorem pod 1,0288 byly zlikvidovány: asi 10 938 wstETH na 34 účtech, bez špatného dluhu, a post-mortem uvedl, že ztrátu uživatelů pokryje pokladna DAO. Smyčka na limitu půjčky seděla na 1,02, tedy uvnitř tohoto pásma.
+
+Smyčky se stablecoiny mají vlastní verzi. Aave ocení USDe podle kurzu USDT/USD, ne podle tržní ceny USDe, a sUSDe jako směnný kurz trezoru krát tento kurz. Když USDe 10. října 2025 na Binance kleslo až na 0,65 $, cena, kterou mu přiřadilo Aave, zůstala v námi vzorkovaných blocích mezi 1,0003 $ a 1,0057 $. Smyčka, která si půjčuje USDC, přesto závisí na tom, že USDT drží proti USDC. [Co s vaší půjčkou na Aave udělá depeg stablecoinu](/cz/blog/depeg-stablecoinu-a-aave) to rozebírá.
+
+**Governance mění pravidla.** Po exploitu horké peněženky Binance z 29. října 2026 Aave zmrazilo 175 rezerv V3. Dokud je rezerva zmrazená, nelze nic nového vložit, takže jediný způsob, jak health factor zvýšit, je splácet. Dne 10. listopadu 2026 navrhl jeden návrh zmrazit rsETH, osETH, LBTC, tBTC a rETH na Ethereum Core. K 15. listopadu 2026 nebyl proveden. [Proč na Aave nejde vybrat nebo půjčit](/cz/blog/proc-nejde-vybrat-nebo-pujcit-na-aave) uvádí, co zmrazení blokuje.
+
+Když health factor klesne pod 1, může likvidátor splatit až polovinu dluhu, nebo celý dluh, jakmile je health factor na 0,95 nebo níže, nebo je některá strana hodnotná méně než 2 000 $. V kategorii „ETH correlated“ je bonus likvidátora 1 %. U desetinásobné smyčky je 1 % z poloviny dluhu zhruba 4,5 % peněz, které jste vložili. [Jak funguje likvidace na Aave](/cz/blog/jak-funguje-likvidace-aave) má úplná pravidla.
+
+## Jak smyčku rozpustit?
+
+Existují dva východy a stojí různě.
+
+**Prodej.** „Repay with collateral“ (splatit kolaterálem) v aplikaci Aave, nebo Repay či Close v nástroji, vymění kolaterál za dluhové aktivum za tržní cenu. Je to rychlé a právě tady vás tržní sleva konečně zasáhne. V červenci 2025 stETH kleslo o 0,3 % až 0,6 % pod ETH; u desetinásobné smyčky je to 3 % až 6 % vašich vlastních peněz. Nejnižší kotace, kterou jsme v poolu Curve stETH v červnu 2022 vzorkovali, byla 0,931 ETH za stETH. Rozpuštění desetinásobné smyčky za tuto cenu by spotřebovalo asi dvě třetiny jejího vlastního kapitálu.
+
+**Výplata.** Výběr z Lido vyplatí celý směnný kurz. K 15. listopadu 2026 Lido odhadovalo zhruba 27,6 hodiny pro až 1 000 stETH a zhruba 4,2 dne pro 50 000. Ale wstETH musí nejdřív z pozice odejít, což smyčka bez splacení dluhu nedokáže, takže výplata funguje v malých krocích nebo s jinými prostředky. V červenci 2025 čekání na odchod validátorů přesáhlo osm dní.
+
+Smyčku je proto snadné otevřít a může být drahé opustit ve dnech, kdy chcete odejít.
+
+## Které nástroje postaví smyčku v jedné transakci?
+
+| Nástroj            | Co dělá                                                                 | Peněženka                                      | Uvedený poplatek                                     |
+| ------------------ | ----------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------- |
+| Aplikace Aave (V3) | Smyčku nestaví. Repay with collateral, výměna kolaterálu a výměna dluhu | Vaše vlastní peněženka                         | Neuvedeno                                            |
+| Aave V4            | Příkaz k páce v API; k 15. listopadu 2026 nezapnutý v Aave Pro          | Vaše vlastní peněženka                         | Swapy: 0,15 % nebo 0,25 %, plus 0,05 % u flash loanu |
+| DeFi Saver         | Leveraged Create, Boost, Repay a Close na Aave V3, Aave V4 a Morpho     | Create a Close vyžadují chytrou peněženku Safe | 0,01 %, 0,10 % nebo 0,25 % ze swapu, podle páru      |
+| Contango           | Smyčky na jedno kliknutí na Aave, Morpho a dalších trzích               | Účet vede Contango; pozice je NFT              | 0,05 % nebo 0,25 % ze změny velikosti                |
+| Fluid Multiply     | Smyčky na vlastních vaultech Fluid, ne na Aave nebo Morpho              | Neuvedeno                                      | Neuvedeno                                            |
+| Aplikace Morpho    | Funkce pro páku nenalezena                                              | Vaše vlastní peněženka                         | Žádný                                                |
+| Summer.fi          | Deaktivováno                                                            | Žádná                                          | Žádný                                                |
+
+Jedna praktická poznámka: když nástroj drží pozici v chytré peněžence, health factor patří adrese této peněženky, ne peněžence, kterou podepisujete. Sledovač nebo upozornění musí hlídat adresu, která drží půjčku. [Alternativy DeFi Saver](/cz/blog/alternativy-defi-saver) porovnává nástroje, které umějí také splácet za vás.
+
+## Je looping na Morpho jiný?
+
+Ve třech věcech.
+
+- **Jedno číslo.** Trh Morpho má jediný limit, LLTV, který je zároveň nejvyšší půjčkou i hranicí, kde likvidace začíná. Nic vám nebrání otevřít pozici přesně na ní.
+- **Vyšší limity.** Největší trh wstETH/WETH na Ethereu má LLTV 96,5 % (51,1 mil. $ půjčeno při 2,20 % k 15. listopadu 2026) a jiný má 94,5 % (13,4 mil. $). To dovoluje páku 28,6 a 18,2.
+- **Žádný poloviční krok.** Likvidátor může splatit celý dluh v jedné transakci. Bonus vyplývá z LLTV: zhruba 1,06 % při 96,5 % a 1,68 % při 94,5 %.
+
+Tyto trhy také oceňují wstETH podle směnného kurzu, ne podle trhu. Každý trh Morpho má vlastní orákulum, zvolené při jeho vytvoření, takže ho před smyčkou zkontrolujte. [Průvodce health factorem na Morpho](/cz/blog/morpho-health-factor-vysvetleni) a [jak funguje likvidace na Morpho](/cz/blog/jak-funguje-likvidace-morpho) vysvětlují zbytek.
+
+## Může smyčku ochránit upozornění?
+
+Záleží na tom, kde ji provozujete.
+
+Smyčka na limitu půjčky sedí na health factoru zhruba 1,02. Žádné upozornění tam nepomůže: jediná aktualizace orákula může překročit 1 dřív, než dorazí jakákoli zpráva. Smyčka s rezervou je jiná věc. Při páce 5 v kategorii „ETH correlated“ je health factor 1,19 a věci, které ho nahlodávají, úrok a pomalu se měnící rozdíl sazeb, trvají dny nebo týdny.
+
+Tokenping čte váš health factor z blockchainu každých 5 minut a dokud je pod vaším prahem, posílá vám zprávu každých 15 minut přes Signal, Telegram nebo e-mail.
+
+- **Na Aave** se práh nastavuje od 1,1 do 10. To se hodí pro staking smyčku s pákou do zhruba sedmi, kde je health factor stále nad 1,1.
+- **Na Morpho** se práh dá nastavit až na 1,02, protože pozice s vysokým LLTV sedí níž.
+
+1. Otevřete [panel Aave](/cz/aave) nebo [panel Morpho](/cz/morpho) a připojte peněženku, která smyčku drží. Prohlížení pozic nevyžaduje žádnou platbu.
+2. Zaplaťte za přístup k upozorněním (<AlertPrice />, v USDC na Arbitrum One) a přihlaste se podepsáním zprávy.
+3. Nastavte práh trochu nad úrovní, na které byste jednali, a stiskněte **Poslat test**.
+
+[Jak nastavit upozornění na health factor](/cz/blog/nastaveni-upozorneni-health-factor-aave) pokrývá každý krok. Upozornění vám dá vědět; nesplácí. Pokud chcete pozici vidět bez upozornění, [sledovače health factoru na Aave](/cz/blog/sledovani-health-factoru-aave) porovnávají trackery.
+
+## Zdroje
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) a [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) na Ethereu, přečteno v bloku 26419304, s Pooly na [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) a [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): kategorie E-Mode, sazby za půjčku, ceny a splatnosti PT (načteno 15. listopadu 2026)
+- [Lido API: stETH APR](https://eth-api.lido.fi/v1/protocol/steth/apr/last) a [odhad doby výběru](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (načteno 15. listopadu 2026)
+- [Ethena API: výnos protokolu a stakingu](https://ethena.fi/api/yields/protocol-and-staking-yield) (načteno 15. listopadu 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): jak fungují adaptéry cen pro omezený směnný kurz, stablecoiny a PT (načteno 15. listopadu 2026)
+- [Aave governance: aktualizace cenových feedů sUSDe a USDe](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) a [orákulum rizika Ethena USDe](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe oceněné jako USDT a cena na Binance z 10. října 2025 (načteno 15. listopadu 2026)
+- [Aave governance: post-mortem, nesoulad směnného kurzu wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (načteno 15. listopadu 2026)
+- [Aave governance: zmrazení rezerv po exploitu z 29. října 2026](https://governance.aave.com/t/25954), [přeskupení Aave V3 Core](https://governance.aave.com/t/26191) a [konsolidace E-Mode Ethena](https://governance.aave.com/t/26304) (načteno 15. listopadu 2026)
+- [Galaxy Research: proč narostla fronta na odstakování ETH](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) a [The Block: fronta na odchod validátorů](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): sazby za půjčku z července 2025 a sleva na stETH (načteno 15. listopadu 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor a bonus E-Mode (načteno 15. listopadu 2026)
+- [Dokumentace Aave: funkce swapu](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [poplatky za swap Aave V4](https://aave.com/docs/aave-v4/tools/swaps) a [nástroje Aave MCP](https://aave.com/docs/mcp/tools): repay with collateral a příkaz k páce ve V4 (načteno 15. listopadu 2026)
+- [Nápověda DeFi Saver: Boost a Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create a Close](https://help.defisaver.com/features/leveraged-create-and-close) a [poplatky](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (načteno 15. listopadu 2026)
+- [Dokumentace Contango: poplatky](https://docs.contango.xyz/basics/key-features/fees) a [FAQ](https://docs.contango.xyz/resources/faq) (načteno 15. listopadu 2026)
+- [Průvodci Fluid: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) a [Summer.fi](https://summer.fi) (načteno 15. listopadu 2026)
+- [Morpho API](https://api.morpho.org/graphql): uvedené trhy wstETH/WETH; [dokumentace Morpho: likvidace](https://docs.morpho.org/learn/concepts/liquidation) a [nápověda Morpho: funkce aplikace](https://help.morpho.org/en/collections/14730095-morpho-app-features) (načteno 15. listopadu 2026)
+
+_Vzdělávací obsah, nikoli finanční poradenství. Upozornění snižují riziko, likvidaci ale nezabrání._

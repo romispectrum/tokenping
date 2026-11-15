@@ -1,0 +1,162 @@
+export const meta = {
+  slug: "looping-tren-aave",
+  title: "Looping trên Aave: chiến lược, đòn bẩy và rủi ro thanh lý",
+  description:
+    "Aave looping hoạt động ra sao: đòn bẩy và hệ số sức khỏe ở từng bước, một loop sinh lời bao nhiêu hiện nay, điều gì gây thanh lý và cách gỡ loop.",
+  h1: "Aave looping: loop đòn bẩy hoạt động ra sao và khi nào bị thanh lý",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Looping trên Aave hoạt động thế nào, và khi nào một loop bị thanh lý?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Aave looping là gửi một tài sản, vay một tài sản có liên quan chặt chẽ dựa trên nó, đổi khoản vay đó ngược lại thành
+  tài sản đầu tiên rồi gửi tiếp, cho đến khi vị thế lớn gấp nhiều lần ban đầu. Một loop sinh lời bằng chênh lệch giữa
+  lợi suất của tài sản thế chấp và lãi suất vay, nhân với đòn bẩy, và thua lỗ theo cùng cách khi chênh lệch đó âm. Trong
+  E-Mode "ETH correlated" của Aave, một loop có thể đạt đòn bẩy 14,3 lần, khi hệ số sức khỏe là 1,02 và chỉ cần giá biến
+  động 2,1% là bị thanh lý. Vào ngày 15 tháng 11 năm 2026, một loop wstETH đòn bẩy mười lần sinh lời khoảng 4,4% mỗi năm
+  trên số ETH của chính nó, so với 2,3% nếu chỉ giữ wstETH mà không vay.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Kiểm tra lần cuối: ngày 15 tháng 11 năm 2026.** Lãi suất và tham số được đọc từ chuỗi vào ngày đó, và mỗi công cụ được
+đối chiếu với tài liệu riêng của nó. Tokenping, đơn vị xuất bản bài hướng dẫn này, là dịch vụ cảnh báo hệ số sức khỏe cho Aave và Morpho, nhắn tin cho bạn qua Signal, Telegram hoặc email; Tokenping không dựng hay gỡ loop.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Looping trên Aave là gì?
+
+Loop là một vị thế được dựng theo vòng tròn. Bạn gửi wstETH, vay WETH dựa trên nó, đổi WETH thành thêm wstETH rồi gửi tiếp. Làm thủ công thì phải qua nhiều vòng. Các công cụ làm trong một giao dịch bằng flash loan: chúng vay toàn bộ khoản nợ ngay từ đầu, mua tài sản thế chấp, gửi vào, rồi vay từ Aave để trả lại flash loan.
+
+Kết quả luôn có cùng hình dạng: một lượng lớn một tài sản làm tài sản thế chấp, một lượng nhỏ hơn đôi chút của một tài sản liên quan làm khoản nợ, và tiền của chính bạn là lát mỏng nằm giữa. Có ba loại phổ biến:
+
+- **Loop staking.** wstETH hoặc weETH làm tài sản thế chấp, WETH làm khoản nợ. Loop thu lợi suất staking trên toàn bộ vị thế và trả lãi suất vay WETH trên khoản nợ.
+- **Loop stablecoin.** sUSDe làm tài sản thế chấp, USDC hoặc USDT làm khoản nợ. Loop thu lợi suất sUSDe của Ethena và trả lãi suất vay stablecoin.
+- **Loop Pendle PT.** Một principal token làm tài sản thế chấp, một stablecoin làm khoản nợ. Vào ngày 15 tháng 11 năm 2026, không thể mở loop nào như vậy trên Aave V3 Ethereum Core: cả 16 reserve PT ở đó đều đã đáo hạn, mới nhất là ngày 22 tháng 10 năm 2026.
+
+Loop sống trong [E-Mode](/vi/blog/e-mode-cua-aave), vì E-Mode cho bạn vay nhiều hơn hẳn dựa trên tài sản thế chấp biến động cùng chiều với khoản nợ. Ngoài E-Mode, wstETH có giới hạn tỷ lệ cho vay trên giá trị (LTV) là 79%; trong danh mục "ETH correlated" là 93%.
+
+## Một loop có đòn bẩy và hệ số sức khỏe bao nhiêu?
+
+Đòn bẩy là quy mô tài sản thế chấp chia cho tiền của chính bạn. Hai công thức cho ra mọi thứ còn lại, trong đó LTV là mức bạn được vay tối đa và LT là ngưỡng thanh lý:
+
+- Đòn bẩy cao nhất = 1 ÷ (1 − LTV).
+- Hệ số sức khỏe = LT × đòn bẩy ÷ (đòn bẩy − 1).
+
+Bảng này là máy tính looping cho danh mục "ETH correlated" của Aave trên Ethereum Core (LTV 93%, LT 95%, đọc ngày 15 tháng 11 năm 2026). Cột lợi suất dùng lãi suất của ngày đó: stETH APR của Lido là 2,265% và lãi suất vay WETH là 2,031%, chưa tính phí.
+
+| Đòn bẩy         | Nợ tính theo tỷ lệ của tài sản thế chấp | Hệ số sức khỏe | Mức giảm của tài sản thế chấp so với khoản nợ gây thanh lý | Lợi suất trên số ETH của bạn |
+| --------------- | --------------------------------------- | -------------- | ---------------------------------------------------------- | ---------------------------- |
+| 1 (không loop)  | 0%                                      | Không có       | Không có                                                   | 2,27%                        |
+| 2               | 50%                                     | 1,90           | 47,4%                                                      | 2,50%                        |
+| 3               | 66,7%                                   | 1,43           | 29,8%                                                      | 2,73%                        |
+| 5               | 80%                                     | 1,19           | 15,8%                                                      | 3,20%                        |
+| 8               | 87,5%                                   | 1,09           | 7,9%                                                       | 3,90%                        |
+| 10              | 90%                                     | 1,06           | 5,3%                                                       | 4,37%                        |
+| 14,3 (giới hạn) | 93%                                     | 1,02           | 2,1%                                                       | 5,37%                        |
+
+Hãy đọc hai cột cuối cùng với nhau. Đi từ không loop lên đòn bẩy mười lần, lợi suất chưa tăng gấp đôi, mà để lại một vị thế chỉ cần biến động 5,3% là bị đóng. [Bài về hệ số sức khỏe Aave](/vi/blog/he-so-suc-khoe-aave) giải thích chính con số này, còn [hệ số sức khỏe an toàn là bao nhiêu](/vi/blog/he-so-suc-khoe-an-toan-tren-aave) có bảng khoảng đệm tương tự cho các khoản vay thông thường.
+
+Các danh mục khác cho giới hạn khác. Trên Arbitrum, danh mục "wstETH/WETH" cho LTV 94% với ngưỡng 96%, còn trên Base là 93% với 95%. Danh mục "sUSDe Stablecoins" trên Ethereum Core cho 90% với ngưỡng 92%, nên đòn bẩy tối đa là mười lần, với hệ số sức khỏe 1,02 ở giới hạn.
+
+## Một loop sinh lời bao nhiêu hiện nay?
+
+Lợi suất trên tiền của bạn = đòn bẩy × lợi suất tài sản thế chấp − (đòn bẩy − 1) × lãi suất vay.
+
+Với loop staking, hai mức lãi suất khá gần nhau vào ngày 15 tháng 11 năm 2026: nhận 2,265%, trả 2,031%. Vì vậy mỗi lần tăng thêm một đơn vị đòn bẩy chỉ cộng thêm khoảng chênh 0,23 điểm. Aave gần như không trả gì cho wstETH được gửi (0,0001%), nên lợi suất staking là toàn bộ những gì loop thu được.
+
+Loop stablecoin cho thấy tài sản được vay quan trọng đến mức nào. Ethena báo lợi suất sUSDe là 5,25%. Cùng ngày, vay USDT trên Ethereum Core tốn 4,27% và USDC là 5,49%.
+
+| Loop sUSDe ở đòn bẩy 5 lần | Lãi suất vay | Lợi suất trên tiền của bạn |
+| -------------------------- | ------------ | -------------------------- |
+| Không loop                 | Không có     | 5,25%                      |
+| Vay USDT                   | 4,27%        | 9,2%                       |
+| Vay USDC                   | 5,49%        | 4,3%                       |
+
+Khi vay USDC, loop sinh lời ít hơn việc giữ sUSDe mà không có nợ. Quy tắc rất đơn giản: khi lãi suất vay cao hơn lợi suất của tài sản thế chấp, mỗi lần tăng đòn bẩy đều khiến bạn tốn thêm. Cả hai mức lãi suất đều biến động, và [lãi suất vay của Aave có thể tăng vọt](/vi/blog/lai-suat-aave) trong vài giờ.
+
+## Điều gì khiến một loop thua lỗ hoặc bị thanh lý?
+
+Ba điều khác nhau, và chỉ điều thứ hai diễn ra nhanh.
+
+**Lãi suất vay vượt lên trên lợi suất.** Vào tháng 7 năm 2025, một đợt rút ETH lớn khỏi Aave đẩy lãi suất vay WETH từ mức thường thấy 2% đến 3% lên 18,03% ở điểm cao nhất được lấy mẫu, vào ngày 21 tháng 7 năm 2025. Ở mức đó, một loop staking đòn bẩy mười lần mất khoảng 0,4% số ETH của chính nó mỗi ngày. Một đợt lãi suất tăng vọt làm cạn loop từ lâu trước khi thanh lý nó: ở 18%, phải mất nhiều tháng thì riêng tiền lãi mới kéo hệ số sức khỏe 1,06 xuống 1.
+
+**Giá của tài sản thế chấp, theo cách Aave đọc, giảm so với khoản nợ.** Aave không định giá wstETH theo thị trường. Nó nhân tỷ giá của chính Lido với nguồn giá ETH/USD, kèm một mức trần cho tốc độ tăng của tỷ giá. Vì vậy một mức chiết khấu thị trường của stETH không làm hệ số sức khỏe của bạn thay đổi. Nhưng một lỗi trong thiết lập của oracle thì có. Ngày 10 tháng 3 năm 2026, một mức trần cấu hình sai khiến Aave đọc tỷ giá wstETH thấp hơn khoảng 2,85% trên Ethereum Core và Prime. Các vị thế có hệ số sức khỏe dưới 1,0288 bị thanh lý: khoảng 10.938 wstETH trên 34 tài khoản, không có nợ xấu, và bản phân tích sự cố cho biết kho bạc DAO sẽ bù khoản thiệt hại của người dùng. Một loop ở giới hạn vay nằm ở 1,02, tức là trong dải đó.
+
+Loop stablecoin có phiên bản riêng. Aave định giá USDe từ nguồn giá USDT/USD, không phải từ giá thị trường của USDe, và định giá sUSDe bằng tỷ giá vault của nó nhân với nguồn giá đó. Khi USDe giao dịch xuống thấp tới 0,65 $ trên Binance ngày 10 tháng 10 năm 2025, giá Aave dùng cho nó vẫn nằm trong khoảng 1,0003 $ đến 1,0057 $ ở các khối chúng tôi lấy mẫu. Một loop vay USDC vẫn phụ thuộc vào việc USDT giữ được giá so với USDC. [Mất neo stablecoin ảnh hưởng gì đến khoản vay Aave của bạn](/vi/blog/stablecoin-mat-neo-va-aave) nói về điều này.
+
+**Quản trị thay đổi luật chơi.** Sau vụ khai thác ví nóng của Binance ngày 29 tháng 10 năm 2026, Aave đã đóng băng 175 reserve V3. Khi một reserve bị đóng băng, không thể gửi thêm gì, nên cách duy nhất để nâng hệ số sức khỏe là trả nợ. Ngày 10 tháng 11 năm 2026, một đề xuất yêu cầu đóng băng rsETH, osETH, LBTC, tBTC và rETH trên Ethereum Core. Đến ngày 15 tháng 11 năm 2026 nó vẫn chưa được thực thi. [Vì sao rút hoặc vay trên Aave thất bại](/vi/blog/vi-sao-khong-rut-hoac-vay-duoc-tren-aave) liệt kê những gì việc đóng băng chặn lại.
+
+Khi hệ số sức khỏe thật sự xuống dưới 1, bên thanh lý được trả tối đa một nửa khoản nợ, hoặc toàn bộ khi hệ số sức khỏe bằng hoặc thấp hơn 0,95, hay khi một bên có giá trị dưới 2.000 $. Trong danh mục "ETH correlated", thưởng cho bên thanh lý là 1%. Trên một loop mười lần, 1% của một nửa khoản nợ tương đương khoảng 4,5% số tiền bạn bỏ vào. [Thanh lý trên Aave hoạt động thế nào](/vi/blog/co-che-thanh-ly-tren-aave) có đầy đủ các quy tắc.
+
+## Làm thế nào để gỡ một loop?
+
+Có hai lối thoát, và chi phí khác nhau.
+
+**Bán.** "Repay with collateral" (trả nợ bằng tài sản thế chấp) trong ứng dụng Aave, hoặc Repay hay Close của một công cụ, đổi tài sản thế chấp sang tài sản nợ theo giá thị trường. Cách này nhanh, và đó là lúc mức chiết khấu thị trường cuối cùng đến với bạn. Vào tháng 7 năm 2025, stETH trượt xuống thấp hơn ETH từ 0,3% đến 0,6%; trên một loop mười lần, đó là 3% đến 6% số tiền của bạn. Báo giá thấp nhất chúng tôi lấy mẫu trong pool stETH của Curve vào tháng 6 năm 2022 là 0,931 ETH cho mỗi stETH. Gỡ một loop mười lần ở mức giá đó sẽ tốn khoảng hai phần ba vốn của nó.
+
+**Rút (redeem).** Một lệnh rút của Lido trả đủ tỷ giá. Vào ngày 15 tháng 11 năm 2026, Lido ước tính khoảng 27,6 giờ cho tối đa 1.000 stETH và khoảng 4,2 ngày cho 50.000. Nhưng wstETH phải rời khỏi vị thế trước, điều mà một loop không làm được nếu không trả nợ, nên việc rút chỉ khả thi theo từng bước nhỏ hoặc với tiền từ nơi khác. Vào tháng 7 năm 2025, thời gian chờ để validator thoát đã vượt quá tám ngày.
+
+Vì vậy một loop dễ vào, và có thể tốn kém khi thoát đúng vào những ngày bạn muốn thoát.
+
+## Công cụ nào dựng một loop trong một giao dịch?
+
+| Công cụ            | Làm gì                                                                            | Ví                                          | Phí được nêu                                          |
+| ------------------ | --------------------------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- |
+| Ứng dụng Aave (V3) | Không có loop. Repay with collateral, đổi tài sản thế chấp và đổi nợ              | Ví của chính bạn                            | Không nêu                                             |
+| Aave V4            | Một lệnh đòn bẩy trong API; chưa bật trong Aave Pro vào ngày 15 tháng 11 năm 2026 | Ví của chính bạn                            | Hoán đổi: 0,15% hoặc 0,25%, cộng 0,05% cho flash loan |
+| DeFi Saver         | Leveraged Create, Boost, Repay và Close trên Aave V3, Aave V4 và Morpho           | Create và Close cần ví thông minh Safe      | 0,01%, 0,10% hoặc 0,25% của khoản hoán đổi, tùy cặp   |
+| Contango           | Loop một cú nhấp trên Aave, Morpho và các thị trường khác                         | Contango xử lý tài khoản; vị thế là một NFT | 0,05% hoặc 0,25% của mức thay đổi quy mô              |
+| Fluid Multiply     | Loop trên các vault riêng của Fluid, không phải Aave hay Morpho                   | Không nêu                                   | Không nêu                                             |
+| Ứng dụng Morpho    | Không thấy tính năng đòn bẩy                                                      | Ví của chính bạn                            | Không có                                              |
+| Summer.fi          | Đã vô hiệu hóa                                                                    | Không có                                    | Không có                                              |
+
+Một điểm thực tế: khi một công cụ giữ vị thế trong ví thông minh, hệ số sức khỏe thuộc về địa chỉ của ví đó, không phải ví bạn dùng để ký. Một công cụ theo dõi hay một cảnh báo phải theo dõi địa chỉ đang giữ khoản vay. [Lựa chọn thay thế DeFi Saver](/vi/blog/lua-chon-thay-the-defi-saver) so sánh các công cụ cũng có thể trả nợ hộ bạn.
+
+## Looping trên Morpho có khác không?
+
+Khác ở ba điểm.
+
+- **Một con số duy nhất.** Một thị trường Morpho có một giới hạn, LLTV, vừa là mức vay tối đa vừa là ranh giới bắt đầu thanh lý. Không có gì ngăn bạn mở vị thế ngay sát mức đó.
+- **Giới hạn cao hơn.** Thị trường wstETH/WETH lớn nhất trên Ethereum có LLTV 96,5% (51,1 triệu $ đang vay với lãi suất 2,20% vào ngày 15 tháng 11 năm 2026), và một thị trường khác có 94,5% (13,4 triệu $). Điều đó cho phép đòn bẩy 28,6 và 18,2 lần.
+- **Không có bước nửa chừng.** Bên thanh lý có thể trả toàn bộ khoản nợ trong một giao dịch. Mức thưởng suy ra từ LLTV: khoảng 1,06% ở 96,5% và 1,68% ở 94,5%.
+
+Các thị trường này cũng định giá wstETH theo tỷ giá của nó, không theo thị trường. Mỗi thị trường Morpho có oracle riêng, chọn khi thị trường được tạo, nên hãy kiểm tra nó trước khi loop. [Bài về hệ số sức khỏe Morpho](/vi/blog/he-so-suc-khoe-morpho) và [thanh lý trên Morpho hoạt động thế nào](/vi/blog/co-che-thanh-ly-tren-morpho) giải thích phần còn lại.
+
+## Cảnh báo có bảo vệ được một loop không?
+
+Tùy bạn chạy loop ở đâu.
+
+Một loop ở giới hạn vay nằm ở hệ số sức khỏe khoảng 1,02. Ở đó không cảnh báo nào giúp được: một lần cập nhật oracle có thể vượt qua 1 trước khi tin nhắn nào đến. Một loop có khoảng đệm thì khác. Ở đòn bẩy năm lần trong danh mục "ETH correlated", hệ số sức khỏe là 1,19, và những thứ bào mòn nó, như tiền lãi và chênh lệch lãi suất thay đổi chậm, mất vài ngày hoặc vài tuần.
+
+Tokenping đọc hệ số sức khỏe của bạn từ chuỗi mỗi 5 phút và, khi nó còn dưới ngưỡng của bạn, nhắn cho bạn mỗi 15 phút qua Signal, Telegram hoặc email.
+
+- **Trên Aave**, ngưỡng đi từ 1,1 đến 10. Mức đó phù hợp với một loop staking đòn bẩy tới khoảng bảy lần, khi hệ số sức khỏe vẫn trên 1,1.
+- **Trên Morpho**, ngưỡng có thể xuống đến 1,02, vì các vị thế LLTV cao nằm thấp hơn.
+
+1. Mở [bảng điều khiển Aave](/vi/aave) hoặc [bảng điều khiển Morpho](/vi/morpho) và kết nối ví đang giữ loop. Xem các vị thế của bạn không cần thanh toán.
+2. Thanh toán để dùng cảnh báo (<AlertPrice />, bằng USDC trên Arbitrum One) và đăng nhập bằng cách ký một thông điệp.
+3. Đặt ngưỡng cao hơn một chút so với mức bạn sẽ hành động, rồi nhấn **Gửi thử**.
+
+[Cách cài đặt cảnh báo hệ số sức khỏe](/vi/blog/cai-dat-canh-bao-he-so-suc-khoe-aave) trình bày từng bước. Cảnh báo chỉ báo cho bạn; nó không trả nợ. Nếu bạn muốn xem vị thế mà không cần cảnh báo, [các công cụ theo dõi hệ số sức khỏe Aave](/vi/blog/theo-doi-he-so-suc-khoe-aave) so sánh các tracker.
+
+## Nguồn
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) và [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) trên Ethereum, đọc tại khối 26419304, cùng các Pool trên [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) và [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): danh mục E-Mode, lãi suất vay, giá và ngày đáo hạn PT (truy cập ngày 15 tháng 11 năm 2026)
+- [Lido API: stETH APR](https://eth-api.lido.fi/v1/protocol/steth/apr/last) và [ước tính thời gian rút](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (truy cập ngày 15 tháng 11 năm 2026)
+- [Ethena API: lợi suất giao thức và staking](https://ethena.fi/api/yields/protocol-and-staking-yield) (truy cập ngày 15 tháng 11 năm 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): cách các bộ điều hợp giá tỷ giá có trần, stablecoin và PT hoạt động (truy cập ngày 15 tháng 11 năm 2026)
+- [Quản trị Aave: cập nhật nguồn giá sUSDe và USDe](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) và [oracle rủi ro Ethena USDe](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe được định giá như USDT, và giá Binance ngày 10 tháng 10 năm 2025 (truy cập ngày 15 tháng 11 năm 2026)
+- [Quản trị Aave: bản phân tích sự cố, lệch tỷ giá wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (truy cập ngày 15 tháng 11 năm 2026)
+- [Quản trị Aave: đóng băng reserve sau vụ khai thác ngày 29 tháng 10 năm 2026](https://governance.aave.com/t/25954), [tái định vị Aave V3 Core](https://governance.aave.com/t/26191) và [hợp nhất E-Mode Ethena](https://governance.aave.com/t/26304) (truy cập ngày 15 tháng 11 năm 2026)
+- [Galaxy Research: vì sao hàng chờ rút ETH staking phình to](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) và [The Block: hàng chờ thoát của validator](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): lãi suất vay tháng 7 năm 2025 và mức chiết khấu stETH (truy cập ngày 15 tháng 11 năm 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: hệ số đóng và mức thưởng E-Mode (truy cập ngày 15 tháng 11 năm 2026)
+- [Tài liệu Aave: tính năng hoán đổi](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [phí hoán đổi Aave V4](https://aave.com/docs/aave-v4/tools/swaps) và [công cụ Aave MCP](https://aave.com/docs/mcp/tools): repay with collateral và lệnh đòn bẩy của V4 (truy cập ngày 15 tháng 11 năm 2026)
+- [Trợ giúp DeFi Saver: Boost và Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create và Close](https://help.defisaver.com/features/leveraged-create-and-close) và [phí](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (truy cập ngày 15 tháng 11 năm 2026)
+- [Tài liệu Contango: phí](https://docs.contango.xyz/basics/key-features/fees) và [FAQ](https://docs.contango.xyz/resources/faq) (truy cập ngày 15 tháng 11 năm 2026)
+- [Hướng dẫn Fluid: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) và [Summer.fi](https://summer.fi) (truy cập ngày 15 tháng 11 năm 2026)
+- [Morpho API](https://api.morpho.org/graphql): các thị trường wstETH/WETH được liệt kê; [tài liệu Morpho: thanh lý](https://docs.morpho.org/learn/concepts/liquidation) và [trợ giúp Morpho: tính năng ứng dụng](https://help.morpho.org/en/collections/14730095-morpho-app-features) (truy cập ngày 15 tháng 11 năm 2026)
+
+_Nội dung mang tính giáo dục, không phải lời khuyên tài chính. Cảnh báo giúp giảm rủi ro, nhưng không ngăn được việc thanh lý._

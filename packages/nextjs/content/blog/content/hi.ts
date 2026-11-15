@@ -5,11 +5,13 @@ import AaveEMode from "~~/content/blog/hi/aave-e-mode-kya-hai.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/hi/aave-health-factor-alert-kaise-lagayen.mdx";
 import AaveHealthFactor from "~~/content/blog/hi/aave-health-factor-kya-hai.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/hi/aave-health-factor-kyon-gira.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/hi/aave-health-factor-monitor.mdx";
 import AaveInterestRates from "~~/content/blog/hi/aave-interest-rate-kaise-tay-hoti-hai.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/hi/aave-liquidation-alert-tools-tulna.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/hi/aave-liquidation-kaise-hoti-hai.mdx";
 import AaveLiquidationPrice from "~~/content/blog/hi/aave-liquidation-price-kaise-nikalein.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/hi/aave-liquidation-se-kaise-bachein.mdx";
+import AaveLooping from "~~/content/blog/hi/aave-looping-kya-hai.mdx";
 import AaveMarketWindDown from "~~/content/blog/hi/aave-market-band-hone-par.mdx";
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/hi/aave-par-withdraw-ya-borrow-kyon-fail-hota-hai.mdx";
 import ShortFiatWithAave from "~~/content/blog/hi/aave-se-fiat-short-kaise-karein.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "defi-saver-ke-vikalp": DefiSaverAlternatives,
   "telegram-par-liquidation-alert": LiquidationAlertTelegram,
   "morpho-liquidation-alert": MorphoLiquidationAlerts,
+  "aave-looping-kya-hai": AaveLooping,
+  "aave-health-factor-monitor": AaveHealthFactorMonitor,
 };

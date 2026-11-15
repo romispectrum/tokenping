@@ -2,6 +2,7 @@
 import AaveEMode from "~~/content/blog/sl/aave-e-mode-razlozen.mdx";
 import AaveHealthFactor from "~~/content/blog/sl/aave-health-factor-razlozen.mdx";
 import AaveLiquidationPrice from "~~/content/blog/sl/aave-likvidacijska-cena.mdx";
+import AaveLooping from "~~/content/blog/sl/aave-looping-razlozen.mdx";
 import AaveInterestRates from "~~/content/blog/sl/aave-obrestne-mere.mdx";
 import AaveAlertsDoNotDisturb from "~~/content/blog/sl/aave-opozorila-v-nacinu-ne-moti.mdx";
 import AaveV4VsV3 from "~~/content/blog/sl/aave-v4-vs-v3-razlike.mdx";
@@ -23,6 +24,7 @@ import LiquidationAlertTelegram from "~~/content/blog/sl/opozorilo-o-likvidaciji
 import AaveLiquidationAlertTools from "~~/content/blog/sl/orodja-za-aave-opozorila-o-likvidaciji.mdx";
 import CryptoBackedLoans from "~~/content/blog/sl/posojila-s-kripto-zavarovanjem.mdx";
 import ShortFiatWithAave from "~~/content/blog/sl/short-fiat-valute-z-aave.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/sl/spremljanje-aave-health-factorja.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/sl/tokenizirane-delnice-kot-zavarovanje.mdx";
 import SafeAaveHealthFactor from "~~/content/blog/sl/varen-aave-health-factor.mdx";
 import WrappedBitcoinAaveCollateral from "~~/content/blog/sl/wrapped-bitcoin-kot-zavarovanje-na-aave.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternative-za-defi-saver": DefiSaverAlternatives,
   "opozorilo-o-likvidaciji-telegram": LiquidationAlertTelegram,
   "morpho-opozorila-o-likvidaciji": MorphoLiquidationAlerts,
+  "aave-looping-razlozen": AaveLooping,
+  "spremljanje-aave-health-factorja": AaveHealthFactorMonitor,
 };

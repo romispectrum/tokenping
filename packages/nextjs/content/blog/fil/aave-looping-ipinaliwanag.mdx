@@ -1,0 +1,165 @@
+export const meta = {
+  slug: "aave-looping-ipinaliwanag",
+  title: "Aave looping ipinaliwanag: leverage at liquidation risk",
+  description:
+    "Paano gumagana ang Aave looping: leverage at health factor sa bawat hakbang, ang kinikita ng loop ngayon, ang nagpapa-liquidate dito at paano ito i-unwind.",
+  h1: "Aave looping: paano gumagana ang leveraged loop at kailan ito na-liquidate",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Paano gumagana ang looping sa Aave, at kailan na-liquidate ang isang loop?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Ang Aave looping ay ang pagdeposito ng isang asset, paghiram ng malapit na kaugnay na asset laban dito, pagpapalit
+  nito pabalik sa unang asset at pagdeposito ulit, hanggang ilang beses nang mas malaki ang posisyon kaysa sa simula.
+  Kinikita ng loop ang agwat ng yield ng collateral at ng borrow rate, na minumultiply ng leverage, at nalulugi sa
+  parehong paraan kapag naging negatibo ang agwat. Sa E-Mode na "ETH correlated" ng Aave, aabot ang loop sa 14.3 beses
+  na leverage, kung saan 1.02 ang health factor at 2.1% na galaw lang ang magdudulot ng liquidation. Noong Nobyembre 15,
+  2026, ang sampung beses na wstETH loop ay kumita ng mga 4.4% kada taon sa sarili nitong ETH, kumpara sa 2.3% sa
+  paghawak ng wstETH nang walang hiram.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Huling sinuri: Nobyembre 15, 2026.** Binasa mula sa chain sa petsang iyon ang mga rate at parameter, at sinuri ang
+bawat tool laban sa sarili nitong dokumentasyon. Ang Tokenping, na naglalathala ng gabay na ito, ay serbisyong
+nagpapadala ng alerto sa health factor para sa Aave at Morpho at nagmemensahe sa iyo sa Signal, Telegram o email;
+hindi ito gumagawa o nag-a-unwind ng mga loop.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Ano ang looping sa Aave?
+
+Ang loop ay isang posisyong binuo nang paikot. Magdedeposito ka ng wstETH, hihiram ng WETH laban dito, gagawing mas maraming wstETH ang WETH at idedeposito rin iyon. Kung mano-mano, maraming round ito. Ginagawa ito ng mga tool sa isang transaksyon gamit ang flash loan: hinihiram nila ang buong utang sa simula, binibili ang collateral, dine-deposito ito, saka humihiram sa Aave para bayaran ang flash loan.
+
+Pareho palagi ang hugis ng resulta: malaking halaga ng isang asset bilang collateral, bahagyang mas maliit na halaga ng kaugnay na asset bilang utang, at ang sarili mong pera bilang manipis na hiwa sa pagitan. Tatlo ang karaniwang uri:
+
+- **Mga staking loop.** wstETH o weETH ang collateral, WETH ang utang. Kinokolekta ng loop ang staking yield sa buong posisyon at binabayaran ang borrow rate ng WETH sa utang.
+- **Mga stablecoin loop.** sUSDe ang collateral, USDC o USDT ang utang. Kinokolekta ng loop ang yield ng sUSDe ng Ethena at binabayaran ang borrow rate ng stablecoin.
+- **Mga Pendle PT loop.** Principal token ang collateral, stablecoin ang utang. Noong Nobyembre 15, 2026, wala nang mabubuksan sa Aave V3 Ethereum Core: lahat ng 16 na PT reserve doon ay nag-mature na, ang pinakabago noong Oktubre 22, 2026.
+
+Nasa [E-Mode](/fil/blog/aave-e-mode-ipinaliwanag) ang mga loop, dahil hinahayaan ka ng E-Mode na humiram nang mas malaki laban sa collateral na gumagalaw kasabay ng utang. Sa labas ng E-Mode, 79% ang loan-to-value limit ng wstETH; sa loob ng kategoryang "ETH correlated", 93% ito.
+
+## Gaano karaming leverage at anong health factor ang mayroon ang isang loop?
+
+Ang leverage ay ang laki ng collateral na hinati sa sarili mong pera. Dalawang formula ang nagbibigay ng lahat ng iba pa, kung saan ang LTV ang limit na puwede mong hiramin at ang LT ang liquidation threshold:
+
+- Pinakamataas na leverage = 1 ÷ (1 − LTV).
+- Health factor = LT × leverage ÷ (leverage − 1).
+
+Ito ang table na magsisilbing looping calculator para sa kategoryang "ETH correlated" ng Aave sa Ethereum Core (LTV 93%, LT 95%, binasa noong Nobyembre 15, 2026). Ginagamit ng column ng yield ang mga rate ng araw na iyon: stETH APR ng Lido na 2.265% at borrow rate ng WETH na 2.031%, bago ang mga fee.
+
+| Leverage        | Utang bilang bahagi ng collateral | Health factor | Pagbaba ng collateral laban sa utang na magdudulot ng liquidation | Yield sa sarili mong ETH |
+| --------------- | --------------------------------- | ------------- | ----------------------------------------------------------------- | ------------------------ |
+| 1 (walang loop) | 0%                                | Wala          | Wala                                                              | 2.27%                    |
+| 2               | 50%                               | 1.90          | 47.4%                                                             | 2.50%                    |
+| 3               | 66.7%                             | 1.43          | 29.8%                                                             | 2.73%                    |
+| 5               | 80%                               | 1.19          | 15.8%                                                             | 3.20%                    |
+| 8               | 87.5%                             | 1.09          | 7.9%                                                              | 3.90%                    |
+| 10              | 90%                               | 1.06          | 5.3%                                                              | 4.37%                    |
+| 14.3 (limit)    | 93%                               | 1.02          | 2.1%                                                              | 5.37%                    |
+
+Basahin nang magkasama ang huling dalawang column. Mula sa walang loop hanggang sampung beses na leverage, hindi pa nadodoble ang yield, at ang naiiwan ay posisyong isinasara ng 5.3% na galaw. Ipinapaliwanag ng [gabay sa Aave health factor](/fil/blog/aave-health-factor-ipinaliwanag) ang mismong numero, at nasa [kung ano ang ligtas na health factor](/fil/blog/ligtas-na-aave-health-factor) ang parehong buffer table para sa mga ordinaryong loan.
+
+May iba pang limit ang ibang kategorya. Sa Arbitrum, pinapayagan ng kategoryang "wstETH/WETH" ang 94% na LTV na may 96% na threshold, at sa Base ay 93% na may 95%. Pinapayagan ng kategoryang "sUSDe Stablecoins" sa Ethereum Core ang 90% na may 92% na threshold, kaya sampung beses na leverage ang pinakamataas, na 1.02 ang health factor sa limit.
+
+## Magkano ang kinikita ng loop ngayon?
+
+Yield sa sarili mong pera = leverage × yield ng collateral − (leverage − 1) × borrow rate.
+
+Sa staking loop, magkalapit ang dalawang rate noong Nobyembre 15, 2026: 2.265% ang kinita, 2.031% ang binayaran. Kaya 0.23 puntos na agwat lang ang idinadagdag ng bawat dagdag na antas ng leverage. Halos walang ibinabayad ang Aave sa naka-deposito mismong wstETH (0.0001%), kaya ang staking yield ang tanging kinokolekta ng loop.
+
+Ipinapakita ng stablecoin loop kung gaano kahalaga ang hinihiram na asset. Nag-ulat ang Ethena ng yield ng sUSDe na 5.25%. Sa parehong araw, 4.27% ang gastos sa paghiram ng USDT sa Ethereum Core at 5.49% sa USDC.
+
+| sUSDe loop sa 5 beses na leverage | Borrow rate | Yield sa sarili mong pera |
+| --------------------------------- | ----------- | ------------------------- |
+| Walang loop                       | Wala        | 5.25%                     |
+| Humihiram ng USDT                 | 4.27%       | 9.2%                      |
+| Humihiram ng USDC                 | 5.49%       | 4.3%                      |
+
+Sa paghiram ng USDC, mas kaunti ang kinita ng loop kaysa sa paghawak ng sUSDe nang walang utang. Simple ang tuntunin: kapag mas mataas ang borrow rate kaysa sa yield ng collateral, may gastos ang bawat antas ng leverage. Variable ang parehong rate, at [puwedeng sumirit ang mga borrow rate ng Aave](/fil/blog/mga-interest-rate-sa-aave) sa loob ng ilang oras.
+
+## Ano ang nagpapalugi o nagpapa-liquidate sa isang loop?
+
+Tatlong magkakaibang bagay, at ang pangalawa lang ang mabilis gumalaw.
+
+**Tumaas ang borrow rate nang lampas sa yield.** Noong Hulyo 2025, itinulak ng malaking withdrawal ng ETH mula sa Aave ang borrow rate ng WETH mula sa karaniwang 2% hanggang 3% pataas sa 18.03% sa pinakamataas na na-sample na punto, noong Hulyo 21, 2025. Sa rate na iyon, ang sampung beses na staking loop ay nawawalan ng mga 0.4% ng sarili nitong ETH kada araw. Inuubos ng pagtaas ng rate ang loop bago pa ito ma-liquidate: sa 18%, aabutin ng ilang buwan para ibaba ng interes lang ang health factor na 1.06 hanggang 1.
+
+**Bumaba ang presyo ng collateral, ayon sa pagbasa ng Aave, laban sa utang.** Hindi pinepresyuhan ng Aave ang wstETH mula sa market. Minumultiply nito ang sariling exchange rate ng Lido sa ETH/USD feed, na may cap sa bilis ng pagtaas ng rate. Kaya hindi ginagalaw ng diskwento sa market ng stETH ang health factor mo. Ang error sa mga setting ng oracle, puwede. Noong Marso 10, 2026, isang maling na-configure na cap ang nagpabasa sa Aave ng rate ng wstETH na mga 2.85% na mas mababa sa Ethereum Core at Prime. Na-liquidate ang mga posisyong may health factor na mas mababa sa 1.0288: mga 10,938 wstETH sa 34 account, walang bad debt, at sinabi ng post-mortem na sasagutin ng DAO treasury ang pagkalugi ng mga user. Nasa loob ng saklaw na iyon ang loop sa borrow limit, na nasa 1.02.
+
+May sariling bersyon ang mga stablecoin loop. Pinepresyuhan ng Aave ang USDe mula sa USDT/USD feed, hindi mula sa presyo ng USDe sa market, at ang sUSDe bilang vault rate nito na minumultiply sa feed na iyon. Nang bumaba ang USDe hanggang $0.65 sa Binance noong Oktubre 10, 2025, nanatili sa pagitan ng $1.0003 at $1.0057 ang presyo nito sa Aave sa mga block na na-sample namin. Umaasa pa rin ang loop na humihiram ng USDC na mananatili ang USDT laban sa USDC. Tinatalakay ito ng [kung ano ang ginagawa ng stablecoin depeg sa Aave loan mo](/fil/blog/stablecoin-depeg-sa-aave).
+
+**Binabago ng governance ang mga patakaran.** Pagkatapos ng exploit sa hot wallet ng Binance noong Oktubre 29, 2026, nag-freeze ang Aave ng 175 V3 reserve. Habang naka-freeze ang isang reserve, walang bagong madedeposito, kaya ang bayad sa utang na lang ang paraan para itaas ang health factor. Noong Nobyembre 10, 2026, humiling ang isang panukala na i-freeze ang rsETH, osETH, LBTC, tBTC at rETH sa Ethereum Core. Hindi pa ito naisasagawa noong Nobyembre 15, 2026. Inililista ng [bakit pumapalya ang withdraw o borrow sa Aave](/fil/blog/bakit-pumapalya-ang-withdraw-o-borrow-sa-aave) ang hinaharang ng freeze.
+
+Kapag tumawid na sa 1 ang health factor, puwedeng bayaran ng liquidator ang hanggang kalahati ng utang, o ang kabuuan nito kapag nasa 0.95 o mas mababa ang health factor o kapag may panig na mas mababa sa $2,000 ang halaga. Sa kategoryang "ETH correlated", 1% ang bonus ng liquidator. Sa sampung beses na loop, ang 1% ng kalahati ng utang ay mga 4.5% ng perang inilagay mo. Nasa [paano gumagana ang liquidation sa Aave](/fil/blog/paano-gumagana-ang-liquidation-sa-aave) ang buong patakaran.
+
+## Paano mo i-a-unwind ang isang loop?
+
+May dalawang labasan, at magkaiba ang gastos.
+
+**Pagbebenta.** Ang "Repay with collateral" (magbayad gamit ang collateral) sa Aave app, o ang Repay o Close ng isang tool, ay nagpapalit ng collateral sa debt asset sa presyo ng market. Mabilis ito, at dito na umaabot sa iyo ang diskwento sa market. Noong Hulyo 2025, bumaba ang stETH nang 0.3% hanggang 0.6% sa ilalim ng ETH; sa sampung beses na loop, 3% hanggang 6% iyon ng sarili mong pera. Ang pinakamababang quote na na-sample namin sa Curve stETH pool noong Hunyo 2022 ay 0.931 ETH kada stETH. Ang pag-unwind ng sampung beses na loop sa presyong iyon ay gagamit ng mga dalawang-katlo ng equity nito.
+
+**Pag-redeem.** Binabayaran ng withdrawal sa Lido ang buong exchange rate. Noong Nobyembre 15, 2026, tinantiya ng Lido ang mga 27.6 oras para sa hanggang 1,000 stETH at mga 4.2 araw para sa 50,000. Pero kailangan munang lumabas ang wstETH sa posisyon, na hindi magagawa ng loop nang hindi nagbabayad ng utang, kaya gumagana ang pag-redeem sa maliliit na hakbang o gamit ang ibang pondo. Noong Hulyo 2025, lumampas sa walong araw ang paghihintay sa validator exit.
+
+Kaya madaling pasukin ang isang loop at puwedeng magastos itong labasan sa mismong mga araw na gusto mo nang lumabas.
+
+## Aling mga tool ang bumubuo ng loop sa isang transaksyon?
+
+| Tool           | Ano ang ginagawa                                                             | Wallet                                                 | Fee na nakasaad                                         |
+| -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------- |
+| Aave app (V3)  | Walang loop. Repay with collateral, collateral swap at debt swap             | Sarili mong wallet                                     | Hindi nakasaad                                          |
+| Aave V4        | Leverage order sa API; hindi pa naka-on sa Aave Pro noong Nobyembre 15, 2026 | Sarili mong wallet                                     | Mga swap: 0.15% o 0.25%, dagdag ang 0.05% sa flash loan |
+| DeFi Saver     | Leveraged Create, Boost, Repay at Close sa Aave V3, Aave V4 at Morpho        | Kailangan ng Safe smart wallet para sa Create at Close | 0.01%, 0.10% o 0.25% ng swap, ayon sa pares             |
+| Contango       | Mga one-click loop sa Aave, Morpho at iba pang market                        | Contango ang humahawak ng account; NFT ang posisyon    | 0.05% o 0.25% ng pagbabago sa laki                      |
+| Fluid Multiply | Mga loop sa sariling mga vault ng Fluid, hindi sa Aave o Morpho              | Hindi nakasaad                                         | Hindi nakasaad                                          |
+| Morpho app     | Walang nakitang leverage feature                                             | Sarili mong wallet                                     | Wala                                                    |
+| Summer.fi      | Naka-deactivate                                                              | Wala                                                   | Wala                                                    |
+
+Isang praktikal na punto: kapag nasa smart wallet ang posisyon, ang health factor ay pag-aari ng address ng wallet na iyon, hindi ng wallet na ginagamit mong pumirma. Dapat bantayan ng tracker o alerto ang address na may hawak ng loan. Ikinukumpara ng [mga alternatibo sa DeFi Saver](/fil/blog/mga-alternatibo-sa-defi-saver) ang mga tool na puwede ring magbayad para sa iyo.
+
+## Iba ba ang looping sa Morpho?
+
+Sa tatlong paraan.
+
+- **Isang numero.** Iisa ang limit ng isang Morpho market, ang LLTV, na parehong pinakamalaking puwede mong hiramin at ang linyang pagsisimulan ng liquidation. Walang pumipigil sa iyong magbukas ng posisyon mismo sa limit na iyon.
+- **Mas matataas na limit.** Ang pinakamalaking wstETH/WETH market sa Ethereum ay may LLTV na 96.5% ($51.1M ang hiniram sa 2.20% noong Nobyembre 15, 2026), at may isa pang 94.5% ($13.4M). Pinapayagan nito ang 28.6 at 18.2 beses na leverage.
+- **Walang kalahating hakbang.** Puwedeng bayaran ng liquidator ang buong utang sa isang transaksyon. Nagmumula sa LLTV ang bonus: mga 1.06% sa 96.5% at 1.68% sa 94.5%.
+
+Pinepresyuhan din ng mga market na ito ang wstETH mula sa exchange rate nito, hindi mula sa market. May sariling oracle ang bawat Morpho market, na pinili noong ginawa ang market, kaya tingnan ito bago mag-loop. Ipinapaliwanag ng [gabay sa Morpho health factor](/fil/blog/morpho-health-factor-ipinaliwanag) at ng [paano gumagana ang liquidation sa Morpho](/fil/blog/paano-gumagana-ang-liquidation-sa-morpho) ang iba pa.
+
+## Mapoprotektahan ba ng alerto ang isang loop?
+
+Depende kung saan mo ito pinapatakbo.
+
+Ang loop na nasa borrow limit ay nasa health factor na mga 1.02. Walang alertong makakatulong doon: puwedeng tumawid sa 1 ang isang update ng oracle bago pa dumating ang anumang mensahe. Iba ang loop na may margin. Sa limang beses na leverage sa kategoryang "ETH correlated", 1.19 ang health factor, at ilang araw o linggo ang kailangan ng mga bagay na bumabawas dito, ang interes at ang dahan-dahang nagbabagong agwat ng rate.
+
+Binabasa ng Tokenping ang health factor mo mula sa chain kada 5 minuto at, habang nasa ilalim ito ng threshold mo, minemensahe ka kada 15 minuto sa Signal, Telegram o email.
+
+- **Sa Aave**, mula 1.1 hanggang 10 ang threshold. Bagay ito sa staking loop na hanggang mga pitong beses na leverage, kung saan nasa itaas pa ng 1.1 ang health factor.
+- **Sa Morpho**, bumababa hanggang 1.02 ang threshold, dahil mas mababa ang posisyon ng mga posisyong may mataas na LLTV.
+
+1. Buksan ang [Aave dashboard](/fil/aave) o ang [Morpho dashboard](/fil/morpho) at ikonekta ang wallet na may hawak ng loop. Hindi kailangang magbayad para tingnan ang mga posisyon mo.
+2. Bayaran ang access sa alerto (<AlertPrice />, sa USDC sa Arbitrum One) at mag-sign in sa pamamagitan ng pagpirma ng mensahe.
+3. I-set ang threshold nang bahagya sa itaas ng antas kung saan ka kikilos, at pindutin ang **Magpadala ng test**.
+
+Sinasaklaw ng [paano mag-set ng health factor alert](/fil/blog/paano-mag-set-ng-aave-health-factor-alert) ang bawat hakbang. Nagsasabi lang ang alerto; hindi ito nagbabayad ng utang. Kung gusto mong makita ang posisyon nang walang alerto, ikinukumpara ng [mga Aave health factor monitor](/fil/blog/aave-health-factor-monitor) ang mga tracker.
+
+## Mga sanggunian
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) at [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) sa Ethereum, binasa sa block 26419304, kasama ang mga Pool sa [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) at [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): mga kategorya ng E-Mode, borrow rate, presyo at maturity ng PT (na-access noong Nobyembre 15, 2026)
+- [Lido API: stETH APR](https://eth-api.lido.fi/v1/protocol/steth/apr/last) at [tantiya ng oras ng withdrawal](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (na-access noong Nobyembre 15, 2026)
+- [Ethena API: protocol and staking yield](https://ethena.fi/api/yields/protocol-and-staking-yield) (na-access noong Nobyembre 15, 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): paano gumagana ang capped exchange-rate, stablecoin at PT price adapter (na-access noong Nobyembre 15, 2026)
+- [Aave governance: sUSDe and USDe price feed update](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) at [Ethena USDe risk oracle](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): ang USDe na pinepresyuhan bilang USDT, at ang presyo sa Binance noong Oktubre 10, 2025 (na-access noong Nobyembre 15, 2026)
+- [Aave governance: post-mortem, exchange rate misalignment on wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (na-access noong Nobyembre 15, 2026)
+- [Aave governance: reserve freeze after the 29 Oct 2026 exploit](https://governance.aave.com/t/25954), [repositioning Aave V3 Core](https://governance.aave.com/t/26191) at [Ethena E-Mode consolidation](https://governance.aave.com/t/26304) (na-access noong Nobyembre 15, 2026)
+- [Galaxy Research: why the ETH unstaking queue swelled](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) at [The Block: validator exit queue](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): mga borrow rate noong Hulyo 2025 at ang diskwento ng stETH (na-access noong Nobyembre 15, 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor at bonus ng E-Mode (na-access noong Nobyembre 15, 2026)
+- [Aave docs: swap features](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [Aave V4 swap fees](https://aave.com/docs/aave-v4/tools/swaps) at [Aave MCP tools](https://aave.com/docs/mcp/tools): repay with collateral at ang leverage order ng V4 (na-access noong Nobyembre 15, 2026)
+- [DeFi Saver help: Boost and Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create and Close](https://help.defisaver.com/features/leveraged-create-and-close) at [fees](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (na-access noong Nobyembre 15, 2026)
+- [Contango docs: fees](https://docs.contango.xyz/basics/key-features/fees) at [FAQ](https://docs.contango.xyz/resources/faq) (na-access noong Nobyembre 15, 2026)
+- [Fluid guides: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) at [Summer.fi](https://summer.fi) (na-access noong Nobyembre 15, 2026)
+- [Morpho API](https://api.morpho.org/graphql): mga nakalistang wstETH/WETH market; [Morpho docs: liquidation](https://docs.morpho.org/learn/concepts/liquidation) at [Morpho help: app features](https://help.morpho.org/en/collections/14730095-morpho-app-features) (na-access noong Nobyembre 15, 2026)
+
+_Pang-edukasyong nilalaman, hindi payong pinansyal. Binabawasan ng mga alerto ang panganib, pero hindi nito napipigilan ang liquidation._

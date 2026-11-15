@@ -1,0 +1,163 @@
+export const meta = {
+  slug: "aave-looping",
+  title: "Aave looping: strategy, leverage and liquidation risk",
+  description:
+    "How Aave looping works: the leverage and health factor at each step, what a loop earns today, what gets it liquidated, and how to unwind one.",
+  h1: "Aave looping: how a leveraged loop works and when it is liquidated",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "How does looping on Aave work, and when does a loop get liquidated?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Aave looping means supplying an asset, borrowing a closely related one against it, swapping that back into the first
+  asset and supplying it again, until the position is several times its starting size. A loop earns the gap between the
+  collateral's yield and the borrow rate, multiplied by the leverage, and loses the same way when the gap turns
+  negative. In Aave's "ETH correlated" E-Mode a loop can reach 14.3 times leverage, where the health factor is 1.02 and
+  a 2.1% move ends in liquidation. On 15 Nov 2026 a ten-times wstETH loop earned about 4.4% a year on its own ETH,
+  against 2.3% for holding wstETH without borrowing.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Last checked: 15 Nov 2026.** Rates and parameters were read from the chain on that date, and each tool was checked
+against its own documentation. Tokenping, which publishes this guide, is a health factor alert service for Aave and
+Morpho that messages you on Signal, Telegram or email; it does not build or unwind loops.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## What is looping on Aave?
+
+A loop is one position built in a circle. You supply wstETH, borrow WETH against it, turn the WETH into more wstETH and supply that too. Done by hand this takes many rounds. Tools do it in one transaction with a flash loan: they borrow the whole debt up front, buy the collateral, supply it, then borrow from Aave to pay the flash loan back.
+
+The result is always the same shape: a large amount of one asset as collateral, a slightly smaller amount of a related asset as debt, and your own money as the thin slice between them. Three kinds are common:
+
+- **Staking loops.** wstETH or weETH as collateral, WETH as debt. The loop collects the staking yield on the whole position and pays the WETH borrow rate on the debt.
+- **Stablecoin loops.** sUSDe as collateral, USDC or USDT as debt. The loop collects Ethena's sUSDe yield and pays the stablecoin borrow rate.
+- **Pendle PT loops.** A principal token as collateral, a stablecoin as debt. On 15 Nov 2026 none can be opened on Aave V3 Ethereum Core: all 16 PT reserves there had matured, the newest on 22 Oct 2026.
+
+Loops live in [E-Mode](/blog/aave-e-mode), because E-Mode lets you borrow far more against collateral that moves with the debt. Outside E-Mode wstETH has a loan-to-value limit of 79%; inside the "ETH correlated" category it is 93%.
+
+## How much leverage and what health factor does a loop have?
+
+Leverage is the size of the collateral divided by your own money. Two formulas give everything else, where LTV is the limit you may borrow up to and LT is the liquidation threshold:
+
+- Highest leverage = 1 ÷ (1 − LTV).
+- Health factor = LT × leverage ÷ (leverage − 1).
+
+This table is the looping calculator for Aave's "ETH correlated" category on Ethereum Core (LTV 93%, LT 95%, read on 15 Nov 2026). The yield column uses that day's rates: Lido's stETH APR of 2.265% and a WETH borrow rate of 2.031%, before fees.
+
+| Leverage     | Debt as a share of collateral | Health factor | Fall in collateral against debt that liquidates | Yield on your own ETH |
+| ------------ | ----------------------------- | ------------- | ----------------------------------------------- | --------------------- |
+| 1 (no loop)  | 0%                            | None          | None                                            | 2.27%                 |
+| 2            | 50%                           | 1.90          | 47.4%                                           | 2.50%                 |
+| 3            | 66.7%                         | 1.43          | 29.8%                                           | 2.73%                 |
+| 5            | 80%                           | 1.19          | 15.8%                                           | 3.20%                 |
+| 8            | 87.5%                         | 1.09          | 7.9%                                            | 3.90%                 |
+| 10           | 90%                           | 1.06          | 5.3%                                            | 4.37%                 |
+| 14.3 (limit) | 93%                           | 1.02          | 2.1%                                            | 5.37%                 |
+
+Read the last two columns together. Going from no loop to ten times leverage less than doubles the yield, and leaves a position that a 5.3% move closes. The [Aave health factor guide](/blog/aave-health-factor) explains the number itself, and [what a safe health factor is](/blog/safe-aave-health-factor) has the same buffer table for ordinary loans.
+
+Other categories give other limits. On Arbitrum the "wstETH/WETH" category allows 94% LTV with a 96% threshold, and on Base 93% with 95%. The "sUSDe Stablecoins" category on Ethereum Core allows 90% with a 92% threshold, so ten times leverage at most, with a health factor of 1.02 at the limit.
+
+## What does a loop earn today?
+
+Yield on your own money = leverage × collateral yield − (leverage − 1) × borrow rate.
+
+For the staking loop the two rates were close on 15 Nov 2026: 2.265% earned, 2.031% paid. Each extra turn of leverage therefore adds only the 0.23-point gap. Aave pays almost nothing on supplied wstETH itself (0.0001%), so the staking yield is all the loop collects.
+
+The stablecoin loop shows how much the borrowed asset matters. Ethena reported an sUSDe yield of 5.25%. On the same day USDT cost 4.27% to borrow on Ethereum Core and USDC 5.49%.
+
+| sUSDe loop at 5 times leverage | Borrow rate | Yield on your own money |
+| ------------------------------ | ----------- | ----------------------- |
+| No loop                        | None        | 5.25%                   |
+| Borrowing USDT                 | 4.27%       | 9.2%                    |
+| Borrowing USDC                 | 5.49%       | 4.3%                    |
+
+Borrowing USDC, the loop earned less than holding sUSDe without any debt. The rule is simple: when the borrow rate is above the collateral's yield, every turn of leverage costs you. Both rates are variable, and [Aave's borrow rates can spike](/blog/aave-interest-rates) within hours.
+
+## What makes a loop lose money or get liquidated?
+
+Three different things, and only the second moves quickly.
+
+**The borrow rate rises above the yield.** In July 2025 a large withdrawal of ETH from Aave pushed the WETH borrow rate from its usual 2% to 3% up to 18.03% at its highest sampled point, on 21 Jul 2025. At that rate a ten-times staking loop loses about 0.4% of its own ETH per day. A rate spike drains a loop long before it liquidates one: at 18% it would take months for interest alone to bring a health factor of 1.06 down to 1.
+
+**The collateral's price, as Aave reads it, falls against the debt.** Aave does not price wstETH from the market. It multiplies Lido's own exchange rate by the ETH/USD feed, with a cap on how fast the rate may grow. So a market discount on stETH does not move your health factor. An error in the oracle's settings can. On 10 Mar 2026 a misconfigured cap made Aave read the wstETH rate about 2.85% too low on Ethereum Core and Prime. Positions with a health factor below 1.0288 were liquidated: about 10,938 wstETH across 34 accounts, with no bad debt, and the post-mortem said the DAO treasury would cover the users' loss. A loop at the borrow limit sat at 1.02, inside that band.
+
+Stablecoin loops have their own version. Aave prices USDe from the USDT/USD feed, not from USDe's market price, and sUSDe as its vault rate times that feed. When USDe traded as low as $0.65 on Binance on 10 Oct 2025, Aave's price for it stayed between $1.0003 and $1.0057 in the blocks we sampled. A loop that borrows USDC still depends on USDT holding against USDC. [What a stablecoin depeg does to your Aave loan](/blog/stablecoin-depeg-aave) covers this.
+
+**Governance changes the rules.** After the Binance hot wallet exploit of 29 Oct 2026 Aave froze 175 V3 reserves. While a reserve is frozen nothing new can be supplied, so the only way to raise a health factor is to repay. On 10 Nov 2026 a proposal asked to freeze rsETH, osETH, LBTC, tBTC and rETH on Ethereum Core. It had not been executed on 15 Nov 2026. [Why an Aave withdrawal or borrow fails](/blog/why-aave-withdraw-or-borrow-fails) lists what a freeze blocks.
+
+When the health factor does cross 1, a liquidator may repay up to half of the debt, or all of it once the health factor is at or below 0.95 or either side is worth less than $2,000. In the "ETH correlated" category the liquidator's bonus is 1%. On a ten-times loop, 1% of half the debt is about 4.5% of the money you put in. [How Aave liquidation works](/blog/how-aave-liquidation-works) has the full rules.
+
+## How do you unwind a loop?
+
+There are two exits, and they cost differently.
+
+**Selling.** "Repay with collateral" in the Aave app, or a tool's Repay or Close, swaps collateral into the debt asset at the market price. This is fast, and it is where a market discount finally reaches you. In July 2025 stETH slipped 0.3% to 0.6% below ETH; on a ten-times loop that is 3% to 6% of your own money. The lowest quote we sampled in the Curve stETH pool in June 2022 was 0.931 ETH per stETH. Unwinding a ten-times loop at that price would have used about two thirds of its equity.
+
+**Redeeming.** A Lido withdrawal pays the full exchange rate. On 15 Nov 2026 Lido estimated about 27.6 hours for up to 1,000 stETH and about 4.2 days for 50,000. But the wstETH has to leave the position first, which a loop cannot do without repaying debt, so redeeming works in small steps or with other funds. In July 2025 the validator exit wait passed eight days.
+
+A loop is therefore easy to enter and can be expensive to leave in the same days that make you want to leave.
+
+## Which tools build a loop in one transaction?
+
+| Tool           | What it does                                                            | Wallet                                               | Fee stated                                        |
+| -------------- | ----------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------- |
+| Aave app (V3)  | No loop. Repay with collateral, collateral swap and debt swap           | Your own wallet                                      | Not stated                                        |
+| Aave V4        | A leverage order in the API; not switched on in Aave Pro on 15 Nov 2026 | Your own wallet                                      | Swaps: 0.15% or 0.25%, plus 0.05% on a flash loan |
+| DeFi Saver     | Leveraged Create, Boost, Repay and Close on Aave V3, Aave V4 and Morpho | Create and Close need a Safe smart wallet            | 0.01%, 0.10% or 0.25% of the swap, by pair        |
+| Contango       | One-click loops on Aave, Morpho and other markets                       | Contango handles the account; the position is an NFT | 0.05% or 0.25% of the change in size              |
+| Fluid Multiply | Loops on Fluid's own vaults, not on Aave or Morpho                      | Not stated                                           | Not stated                                        |
+| Morpho app     | No leverage feature found                                               | Your own wallet                                      | None                                              |
+| Summer.fi      | Deactivated                                                             | None                                                 | None                                              |
+
+One practical point: when a tool keeps the position in a smart wallet, the health factor belongs to that wallet's address, not to the wallet you sign with. A tracker or an alert has to watch the address that holds the loan. [DeFi Saver alternatives](/blog/defi-saver-alternatives) compares the tools that can also repay for you.
+
+## Is looping on Morpho different?
+
+In three ways.
+
+- **One number.** A Morpho market has a single limit, the LLTV, which is both the most you can borrow and the line where liquidation starts. Nothing stops you opening a position right at it.
+- **Higher limits.** The largest wstETH/WETH market on Ethereum has an LLTV of 96.5% ($51.1M borrowed at 2.20% on 15 Nov 2026), and another has 94.5% ($13.4M). That allows 28.6 and 18.2 times leverage.
+- **No half step.** A liquidator can repay the whole debt in one transaction. The bonus follows from the LLTV: about 1.06% at 96.5% and 1.68% at 94.5%.
+
+These markets also price wstETH from its exchange rate, not from the market. Each Morpho market has its own oracle, chosen when the market was created, so check it before you loop. [The Morpho health factor guide](/blog/morpho-health-factor) and [how Morpho liquidation works](/blog/how-morpho-liquidation-works) explain the rest.
+
+## Can an alert protect a loop?
+
+It depends on where you run it.
+
+A loop at the borrow limit sits at a health factor of about 1.02. No alert helps there: one oracle update can cross 1 before any message arrives. A loop with a margin is different. At five times leverage in the "ETH correlated" category the health factor is 1.19, and the things that erode it, interest and a slowly changing rate gap, take days or weeks.
+
+Tokenping reads your health factor from the chain every 5 minutes and, while it is below your threshold, messages you every 15 minutes on Signal, Telegram or email.
+
+- **On Aave** the threshold goes from 1.1 to 10. That fits a staking loop of up to about seven times leverage, where the health factor is still above 1.1.
+- **On Morpho** the threshold goes down to 1.02, because high-LLTV positions sit lower.
+
+1. Open the [Aave dashboard](/aave) or the [Morpho dashboard](/morpho) and connect the wallet that holds the loop. Looking at your positions needs no payment.
+2. Pay for alert access (<AlertPrice />, in USDC on Arbitrum One) and sign in by signing a message.
+3. Set the threshold a little above the level where you would act, and press **Send test**.
+
+[How to set up a health factor alert](/blog/aave-health-factor-alert-setup) covers every step. An alert tells you; it does not repay. If you want to see the position without alerts, [Aave health factor monitors](/blog/aave-health-factor-monitor) compares the trackers.
+
+## Sources
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) and [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) on Ethereum, read at block 26419304, with the Pools on [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) and [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): E-Mode categories, borrow rates, prices and PT maturities (fetched 15 Nov 2026)
+- [Lido API: stETH APR](https://eth-api.lido.fi/v1/protocol/steth/apr/last) and [withdrawal time estimate](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (fetched 15 Nov 2026)
+- [Ethena API: protocol and staking yield](https://ethena.fi/api/yields/protocol-and-staking-yield) (fetched 15 Nov 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): how the capped exchange-rate, stablecoin and PT price adapters work (fetched 15 Nov 2026)
+- [Aave governance: sUSDe and USDe price feed update](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) and [Ethena USDe risk oracle](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe priced as USDT, and the 10 Oct 2025 Binance price (fetched 15 Nov 2026)
+- [Aave governance: post-mortem, exchange rate misalignment on wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (fetched 15 Nov 2026)
+- [Aave governance: reserve freeze after the 29 Oct 2026 exploit](https://governance.aave.com/t/25954), [repositioning Aave V3 Core](https://governance.aave.com/t/26191) and [Ethena E-Mode consolidation](https://governance.aave.com/t/26304) (fetched 15 Nov 2026)
+- [Galaxy Research: why the ETH unstaking queue swelled](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) and [The Block: validator exit queue](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): July 2025 borrow rates and the stETH discount (fetched 15 Nov 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor and E-Mode bonus (fetched 15 Nov 2026)
+- [Aave docs: swap features](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [Aave V4 swap fees](https://aave.com/docs/aave-v4/tools/swaps) and [Aave MCP tools](https://aave.com/docs/mcp/tools): repay with collateral and the V4 leverage order (fetched 15 Nov 2026)
+- [DeFi Saver help: Boost and Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create and Close](https://help.defisaver.com/features/leveraged-create-and-close) and [fees](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (fetched 15 Nov 2026)
+- [Contango docs: fees](https://docs.contango.xyz/basics/key-features/fees) and [FAQ](https://docs.contango.xyz/resources/faq) (fetched 15 Nov 2026)
+- [Fluid guides: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) and [Summer.fi](https://summer.fi) (fetched 15 Nov 2026)
+- [Morpho API](https://api.morpho.org/graphql): listed wstETH/WETH markets; [Morpho docs: liquidation](https://docs.morpho.org/learn/concepts/liquidation) and [Morpho help: app features](https://help.morpho.org/en/collections/14730095-morpho-app-features) (fetched 15 Nov 2026)
+
+_Educational content, not financial advice. Alerts reduce risk; they do not prevent liquidation._

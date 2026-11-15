@@ -1,0 +1,164 @@
+export const meta = {
+  slug: "aave-looping-magyarazat",
+  title: "Aave looping: stratégia, tőkeáttétel és likvidálási kockázat",
+  description:
+    "Hogyan működik az Aave looping: a tőkeáttétel és a health factor lépésenként, mit hoz ma egy loop, mitől likvidálják, és hogyan bontható vissza.",
+  h1: "Aave looping: hogyan működik a tőkeáttételes loop, és mikor likvidálják",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Hogyan működik a looping az Aave-n, és mikor likvidálják a loopot?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Az Aave looping azt jelenti, hogy betétbe teszel egy eszközt, hitelt veszel fel egy szorosan kapcsolódó eszközben, azt
+  visszacseréled az első eszközre, és újra betétbe teszed, amíg a pozíció a kiinduló méret többszöröse nem lesz. A loop
+  a fedezet hozama és a hitelkamat közötti különbséget keresi, megszorozva a tőkeáttétellel, és ugyanígy veszít, ha a
+  különbség negatívra fordul. Az Aave „ETH correlated” E-Mode-jában egy loop 14,3-szoros tőkeáttételig mehet, ahol a
+  health factor 1,02, és egy 2,1%-os mozgás likvidáláshoz vezet. Egy tízszeres wstETH-loop 2026. november 15-én évi
+  4,4%-ot hozott a saját ETH-jén, szemben a hitelfelvétel nélkül tartott wstETH 2,3%-ával.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Utolsó ellenőrzés: 2026. november 15.** A kamatokat és a paramétereket aznap olvastuk ki a láncról, az egyes
+eszközöket pedig a saját dokumentációjukkal vetettük össze. A Tokenping, amely ezt az útmutatót közzéteszi, egy health
+factor-riasztási szolgáltatás Aave- és Morpho-hitelekhez, amely Signalon, Telegramon vagy e-mailben üzen neked; nem
+épít és nem old fel loopokat.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Mi az a looping az Aave-n?
+
+A loop egy körbe épített pozíció. Betétbe teszel wstETH-t, WETH-t veszel fel ellene hitelbe, a WETH-ből több wstETH-t csinálsz, és azt is betétbe teszed. Kézzel ez sok kört jelent. Az eszközök egyetlen tranzakcióban, flash loannal csinálják: előre felveszik a teljes adósságot, megveszik a fedezetet, betétbe teszik, majd az Aave-tól felvett hitelből fizetik vissza a flash loant.
+
+Az eredmény mindig ugyanolyan alakú: sok az egyik eszközből fedezetként, valamivel kevesebb egy kapcsolódó eszközből adósságként, és a saját pénzed a vékony szelet közöttük. Háromféle gyakori:
+
+- **Staking loopok.** wstETH vagy weETH fedezetként, WETH adósságként. A loop a teljes pozíción begyűjti a stakinghozamot, az adósság után pedig a WETH hitelkamatát fizeti.
+- **Stablecoin loopok.** sUSDe fedezetként, USDC vagy USDT adósságként. A loop begyűjti az Ethena sUSDe-hozamát, és fizeti a stablecoin hitelkamatát.
+- **Pendle PT loopok.** Egy principal token fedezetként, egy stablecoin adósságként. 2026. november 15-én az Aave V3 Ethereum Core-on egyet sem lehetett nyitni: az ottani mind a 16 PT-tartalék lejárt, a legújabb 2026. október 22-én.
+
+A loopok az [E-Mode-ban](/hu/blog/aave-e-mode-magyarazat) élnek, mert az E-Mode sokkal többet engedélyez felvenni olyan fedezet ellen, amely együtt mozog az adóssággal. Az E-Mode-on kívül a wstETH hitelfedezeti értéke (LTV) 79%, az „ETH correlated” kategóriában 93%.
+
+## Mekkora tőkeáttétele és health factorja van egy loopnak?
+
+A tőkeáttétel a fedezet mérete osztva a saját pénzeddel. Két képlet megad mindent, ahol az LTV az a határ, ameddig hitelt vehetsz fel, az LT pedig a likvidálási küszöb:
+
+- Legnagyobb tőkeáttétel = 1 ÷ (1 − LTV).
+- Health factor = LT × tőkeáttétel ÷ (tőkeáttétel − 1).
+
+Ez a táblázat a looping kalkulátora az Aave „ETH correlated” kategóriájához az Ethereum Core-on (LTV 93%, LT 95%, kiolvasva 2026. november 15-én). A hozamoszlop az aznapi kamatokat használja: a Lido stETH APR-ja 2,265%, a WETH hitelkamata 2,031%, díjak nélkül.
+
+| Tőkeáttétel    | Az adósság a fedezet hányada | Health factor | A fedezet értékének az adóssághoz mért esése, amely likvidál | Hozam a saját ETH-den |
+| -------------- | ---------------------------- | ------------- | ------------------------------------------------------------ | --------------------- |
+| 1 (nincs loop) | 0%                           | Nincs         | Nincs                                                        | 2,27%                 |
+| 2              | 50%                          | 1,90          | 47,4%                                                        | 2,50%                 |
+| 3              | 66,7%                        | 1,43          | 29,8%                                                        | 2,73%                 |
+| 5              | 80%                          | 1,19          | 15,8%                                                        | 3,20%                 |
+| 8              | 87,5%                        | 1,09          | 7,9%                                                         | 3,90%                 |
+| 10             | 90%                          | 1,06          | 5,3%                                                         | 4,37%                 |
+| 14,3 (határ)   | 93%                          | 1,02          | 2,1%                                                         | 5,37%                 |
+
+Az utolsó két oszlopot együtt olvasd. A loop nélküli állapotról a tízszeres tőkeáttételre váltva a hozam nem éri el a duplájára, és olyan pozíció marad, amelyet egy 5,3%-os mozgás lezár. Az [Aave health factor útmutatója](/hu/blog/aave-health-factor-magyarazat) magát a számot magyarázza, [a biztonságos health factor](/hu/blog/biztonsagos-aave-health-factor) írása pedig ugyanezt a tartaléktáblát adja a hagyományos hitelekhez.
+
+Más kategóriák más határokat adnak. Az Arbitrumon a „wstETH/WETH” kategória 94%-os LTV-t enged 96%-os küszöbbel, a Base-en 93%-ot 95%-kal. Az Ethereum Core „sUSDe Stablecoins” kategóriája 90%-ot enged 92%-os küszöbbel, tehát legfeljebb tízszeres tőkeáttételt, a határon 1,02-es health factorral.
+
+## Mit hoz ma egy loop?
+
+Hozam a saját pénzeden = tőkeáttétel × a fedezet hozama − (tőkeáttétel − 1) × hitelkamat.
+
+A staking loopnál a két kamat 2026. november 15-én közel volt egymáshoz: 2,265% a hozam, 2,031% a fizetett kamat. A tőkeáttétel minden további fordulója ezért csak a 0,23 pontos különbséget adja hozzá. Az Aave szinte semmit nem fizet a betétbe tett wstETH-ra (0,0001%), így a loop csak a stakinghozamot gyűjti be.
+
+A stablecoin loop megmutatja, mennyit számít a felvett eszköz. Az Ethena 5,25%-os sUSDe-hozamot közölt. Ugyanaznap az USDT felvétele 4,27%-ba, az USDC-é 5,49%-ba került az Ethereum Core-on.
+
+| sUSDe loop ötszörös tőkeáttétellel | Hitelkamat | Hozam a saját pénzeden |
+| ---------------------------------- | ---------- | ---------------------- |
+| Nincs loop                         | Nincs      | 5,25%                  |
+| USDT felvétele                     | 4,27%      | 9,2%                   |
+| USDC felvétele                     | 5,49%      | 4,3%                   |
+
+USDC felvételével a loop kevesebbet hozott, mint az sUSDe adósság nélküli tartása. A szabály egyszerű: ha a hitelkamat a fedezet hozama fölött van, a tőkeáttétel minden fordulója pénzbe kerül. Mindkét kamat változó, és [az Aave hitelkamatai órák alatt megugorhatnak](/hu/blog/aave-kamatok).
+
+## Mitől veszít pénzt vagy kerül likvidálásra egy loop?
+
+Három különböző dologtól, és csak a második mozog gyorsan.
+
+**A hitelkamat a hozam fölé emelkedik.** 2025 júliusában az ETH nagy kivonása az Aave-ból a WETH hitelkamatát a szokásos 2-3%-ról 18,03%-ra lökte a legmagasabb mintavételezett ponton, 2025. július 21-én. Ilyen kamatnál egy tízszeres staking loop a saját ETH-jének mintegy 0,4%-át veszíti naponta. A kamatugrás jóval előbb kimeríti a loopot, mint hogy likvidálná: 18%-nál hónapokig tartana, mire a kamat önmagában az 1,06-os health factort 1-re viszi le.
+
+**A fedezet ára, ahogy az Aave olvassa, esik az adóssághoz képest.** Az Aave nem a piacról árazza a wstETH-t. A Lido saját árfolyamát szorozza az ETH/USD feeddel, és korlátozza, milyen gyorsan nőhet az árfolyam. A stETH piaci diszkontja tehát nem mozdítja a health factorodat. Az orákulum beállításainak hibája igen. Egy rosszul beállított korlát miatt az Aave 2026. március 10-én az Ethereum Core-on és a Prime-on mintegy 2,85%-kal alacsonyabbnak olvasta a wstETH árfolyamát. Az 1,0288 alatti health factorú pozíciókat likvidálták: mintegy 10 938 wstETH-t 34 számlán, rossz adósság nélkül, és a post-mortem szerint a DAO kincstára fedezi a felhasználók veszteségét. A határon álló loop 1,02-n volt, ebben a sávban.
+
+A stablecoin loopoknak megvan a maguk változata. Az Aave az USDe-t az USDT/USD feedből árazza, nem az USDe piaci áráról, az sUSDe-t pedig a vault árfolyamának és e feednek a szorzataként. Amikor az USDe a Binance-en 2025. október 10-én 0,65 $-ig esett, az Aave ára a mintavételezett blokkokban 1,0003 $ és 1,0057 $ között maradt. Az USDC-t felvevő loop mégis attól függ, hogy az USDT tartja-e magát az USDC-hez képest. [Mit tesz egy stablecoin depeg az Aave-hitelelleddel](/hu/blog/stablecoin-depeg-az-aave-on) ezt tárgyalja.
+
+**A governance megváltoztatja a szabályokat.** A Binance forró tárcáját érő 2026. október 29-i támadás után az Aave 175 V3-tartalékot fagyasztott be. Amíg egy tartalék be van fagyasztva, semmi újat nem lehet betétbe tenni, így a health factor emelésének egyetlen módja a visszafizetés. 2026. november 10-én egy javaslat az rsETH, az osETH, az LBTC, a tBTC és az rETH befagyasztását kérte az Ethereum Core-on. 2026. november 15-én még nem hajtották végre. [Miért nem sikerül az Aave-kivétel vagy -hitelfelvétel](/hu/blog/miert-nem-sikerul-a-kivetel-vagy-hitelfelvetel-aave) felsorolja, mit blokkol egy befagyasztás.
+
+Amikor a health factor tényleg 1 alá megy, egy likvidátor az adósság legfeljebb felét fizetheti vissza, vagy az egészet, ha a health factor 0,95 vagy az alatt van, vagy ha bármelyik oldal értéke 2000 $ alatt van. Az „ETH correlated” kategóriában a likvidátor bónusza 1%. Egy tízszeres loopnál az adósság felének 1%-a a befektetett pénzed mintegy 4,5%-a. [Hogyan működik az Aave-likvidálás](/hu/blog/hogyan-mukodik-a-likvidalas-az-aave-on) tartalmazza a teljes szabályrendszert.
+
+## Hogyan bonthatsz vissza egy loopot?
+
+Két kijárat van, és különbözően kerülnek.
+
+**Eladás.** Az Aave alkalmazás „Repay with collateral” (visszafizetés fedezetből) funkciója, vagy egy eszköz Repay vagy Close művelete a fedezetet piaci áron cseréli az adósság eszközére. Ez gyors, és itt ér el végül a piaci diszkont. 2025 júliusában a stETH 0,3-0,6%-kal csúszott az ETH alá; egy tízszeres loopnál ez a saját pénzed 3-6%-a. A Curve stETH-poolban 2022 júniusában a legalacsonyabb általunk mintavételezett ár 0,931 ETH volt stETH-nként. Egy tízszeres loop ezen az áron való visszabontása a saját tőkéje mintegy kétharmadát elvitte volna.
+
+**Beváltás.** A Lido-kivétel a teljes árfolyamot fizeti. A Lido 2026. november 15-én legfeljebb 1000 stETH-ra mintegy 27,6 órát, 50 000-re mintegy 4,2 napot becsült. De a wstETH-nak előbb ki kell kerülnie a pozícióból, amit a loop az adósság visszafizetése nélkül nem tud, ezért a beváltás kis lépésekben vagy más forrásból működik. 2025 júliusában a validátorkilépési várakozás nyolc napon túlment.
+
+A loopot tehát könnyű megnyitni, és drága lehet kilépni belőle pont azokon a napokon, amikor ki akarnál lépni.
+
+## Mely eszközök építenek loopot egyetlen tranzakcióban?
+
+| Eszköz               | Mit csinál                                                                                  | Tárca                                          | Megadott díj                                            |
+| -------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------- |
+| Aave alkalmazás (V3) | Nincs loop. Repay with collateral, fedezetcsere és adósságcsere                             | A saját tárcád                                 | Nincs megadva                                           |
+| Aave V4              | Tőkeáttételi megbízás az API-ban; az Aave Pro-ban 2026. november 15-én nem volt bekapcsolva | A saját tárcád                                 | Cserék: 0,15% vagy 0,25%, flash loannál plusz 0,05%     |
+| DeFi Saver           | Leveraged Create, Boost, Repay és Close az Aave V3-on, az Aave V4-en és a Morphón           | A Create és a Close Safe okostárcát igényel    | A csere 0,01%, 0,10% vagy 0,25%-a, párosítástól függően |
+| Contango             | Egykattintásos loopok az Aave-n, a Morphón és más piacokon                                  | A Contango kezeli a számlát; a pozíció egy NFT | A méretváltozás 0,05%-a vagy 0,25%-a                    |
+| Fluid Multiply       | Loopok a Fluid saját vaultjain, nem az Aave-n vagy a Morphón                                | Nincs megadva                                  | Nincs megadva                                           |
+| Morpho alkalmazás    | Tőkeáttételi funkciót nem találtunk                                                         | A saját tárcád                                 | Nincs                                                   |
+| Summer.fi            | Leállt                                                                                      | Nincs                                          | Nincs                                                   |
+
+Egy gyakorlati pont: ha egy eszköz okostárcában tartja a pozíciót, a health factor a tárca címéhez tartozik, nem ahhoz a tárcához, amellyel aláírsz. A követőnek vagy a riasztásnak a hitelt tartó címet kell figyelnie. A [DeFi Saver alternatívák](/hu/blog/defi-saver-alternativak) azokat az eszközöket hasonlítja össze, amelyek helyetted vissza is tudnak fizetni.
+
+## Más a looping a Morphón?
+
+Három dologban.
+
+- **Egyetlen szám.** A Morpho-piacnak egyetlen határa van, az LLTV, amely egyszerre a legtöbb felvehető hitel és a likvidálás kezdete. Semmi nem akadályoz, hogy közvetlenül ezen a határon nyiss pozíciót.
+- **Magasabb határok.** Az Ethereumon a legnagyobb wstETH/WETH piac LLTV-je 96,5% (51,1 millió $ felvéve 2,20%-on 2026. november 15-én), egy másiké 94,5% (13,4 millió $). Ez 28,6-szoros, illetve 18,2-szeres tőkeáttételt tesz lehetővé.
+- **Nincs fél lépés.** Egy likvidátor az egész adósságot visszafizetheti egyetlen tranzakcióban. A bónusz az LLTV-ből következik: 96,5%-nál mintegy 1,06%, 94,5%-nál 1,68%.
+
+Ezek a piacok a wstETH-t is az árfolyamából árazzák, nem a piacról. Minden Morpho-piacnak saját orákuluma van, amelyet a piac létrehozásakor választottak, ezért loopolás előtt nézd meg. [A Morpho health factor útmutatója](/hu/blog/morpho-health-factor-magyarazat) és [a Morpho-likvidálás működése](/hu/blog/hogyan-mukodik-a-likvidalas-a-morphon) a többit magyarázza.
+
+## Megvédhet egy riasztás egy loopot?
+
+Attól függ, hol futtatod.
+
+A hitelhatáron álló loop 1,02 körüli health factoron ül. Itt semmilyen riasztás nem segít: egyetlen orákulumfrissítés átviheti 1 alá, mielőtt bármilyen üzenet megérkezne. A tartalékkal rendelkező loop más. Az „ETH correlated” kategóriában ötszörös tőkeáttételnél a health factor 1,19, és ami erodálja, a kamat és a lassan változó kamatkülönbség, napokat vagy heteket vesz igénybe.
+
+A Tokenping 5 percenként kiolvassa a health factorodat a láncról, és amíg az a küszöbértéked alatt van, 15 percenként üzen Signalon, Telegramon vagy e-mailben.
+
+- **Az Aave-on** a küszöbérték 1,1-től 10-ig állítható. Ez egy legfeljebb mintegy hétszeres tőkeáttételű staking loophoz illik, ahol a health factor még 1,1 fölött van.
+- **A Morphón** a küszöbérték 1,02-ig lemehet, mert a magas LLTV-jű pozíciók alacsonyabban ülnek.
+
+1. Nyisd meg az [Aave irányítópultját](/hu/aave) vagy a [Morpho irányítópultját](/hu/morpho), és csatlakoztasd a loopot tartó tárcát. A pozícióid megtekintése nem kér fizetést.
+2. Fizess a riasztási hozzáférésért (<AlertPrice />, USDC-ben az Arbitrum One-on), és jelentkezz be egy üzenet aláírásával.
+3. Állítsd a küszöbértéket kicsit afölé a szint fölé, ahol cselekednél, és nyomd meg a **Teszt küldése** gombot.
+
+[A health factor-riasztás beállítása](/hu/blog/aave-health-factor-riasztas-beallitasa) minden lépést végigvesz. A riasztás szól, de nem fizet vissza. Ha riasztás nélkül szeretnéd látni a pozíciót, [az Aave health factor figyelők](/hu/blog/aave-health-factor-figyeles) a követőket hasonlítja össze.
+
+## Források
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) és [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) az Ethereumon, a 26419304. blokknál kiolvasva, a [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) és az [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD) Poolokkal: E-Mode kategóriák, hitelkamatok, árak és PT-lejáratok (megtekintve: 2026. november 15.)
+- [Lido API: stETH APR](https://eth-api.lido.fi/v1/protocol/steth/apr/last) és [kivételi idő becslése](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (megtekintve: 2026. november 15.)
+- [Ethena API: protokoll- és stakinghozam](https://ethena.fi/api/yields/protocol-and-staking-yield) (megtekintve: 2026. november 15.)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): hogyan működnek a korlátozott árfolyam-, stablecoin- és PT-ár-adapterek (megtekintve: 2026. november 15.)
+- [Aave governance: sUSDe és USDe árfeed-frissítés](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) és [Ethena USDe risk oracle](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): az USDe USDT-ként árazva, és a 2025. október 10-i Binance-ár (megtekintve: 2026. november 15.)
+- [Aave governance: post-mortem a wstETH árfolyam-eltéréséről](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (megtekintve: 2026. november 15.)
+- [Aave governance: tartalékbefagyasztás a 2026. október 29-i támadás után](https://governance.aave.com/t/25954), [az Aave V3 Core újrapozicionálása](https://governance.aave.com/t/26191) és [az Ethena E-Mode összevonása](https://governance.aave.com/t/26304) (megtekintve: 2026. november 15.)
+- [Galaxy Research: miért duzzadt meg az ETH unstaking sora](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) és [The Block: validátorkilépési sor](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): a 2025. júliusi hitelkamatok és a stETH-diszkont (megtekintve: 2026. november 15.)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: close factor és E-Mode bónusz (megtekintve: 2026. november 15.)
+- [Aave docs: swap features](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [Aave V4 swap fees](https://aave.com/docs/aave-v4/tools/swaps) és [Aave MCP tools](https://aave.com/docs/mcp/tools): repay with collateral és az V4 tőkeáttételi megbízása (megtekintve: 2026. november 15.)
+- [DeFi Saver help: Boost and Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create and Close](https://help.defisaver.com/features/leveraged-create-and-close) és [fees](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (megtekintve: 2026. november 15.)
+- [Contango docs: fees](https://docs.contango.xyz/basics/key-features/fees) és [FAQ](https://docs.contango.xyz/resources/faq) (megtekintve: 2026. november 15.)
+- [Fluid guides: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) és [Summer.fi](https://summer.fi) (megtekintve: 2026. november 15.)
+- [Morpho API](https://api.morpho.org/graphql): a listázott wstETH/WETH piacok; [Morpho docs: liquidation](https://docs.morpho.org/learn/concepts/liquidation) és [Morpho help: app features](https://help.morpho.org/en/collections/14730095-morpho-app-features) (megtekintve: 2026. november 15.)
+
+_Oktatási tartalom, nem pénzügyi tanácsadás. A riasztások csökkentik a kockázatot, de nem akadályozzák meg a likvidálást._

@@ -1,0 +1,142 @@
+export const meta = {
+  slug: "aave-health-factor-monitor",
+  title: "Aave health factor monitor: position trackers compared",
+  description:
+    "Which trackers show your Aave health factor: the Aave app, DeBank, Rabby, DeFi Saver and two extensions. Plus how to read it from the contract yourself.",
+  h1: "Aave health factor monitor: which trackers show the number, and how to read it yourself",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Which tools show my Aave health factor, and how do I read it myself?",
+  readingMinutes: 8,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  The simplest Aave health factor monitor is the Aave app: its "Watch Wallet" mode shows the health factor of any
+  address without connecting a wallet. DeBank shows the same number as "Health Rate" for Aave V3 and V4, DeFi Saver adds
+  a liquidation price, and two browser extensions keep the number on your toolbar. A tracker only helps while you look
+  at it. Aave's help pages tell borrowers to monitor the health factor regularly and describe no message from Aave when
+  it falls.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Last checked: 15 Nov 2026.** Each tool was checked on that date against its own site, help pages, store listing or
+public source code, and the contract reads were made the same day. Tokenping, which publishes this guide, is a health
+factor alert service for Aave and Morpho that messages you on Signal, Telegram or email; its dashboard is one of the
+trackers compared.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-health-factor-monitor.md */}
+
+## Which Aave health factor monitor fits you?
+
+An Aave position tracker reads the same contract every time, so the tools differ in what they add around the number, not in the number.
+
+- **You want to check any address without connecting a wallet:** the Aave app's "Watch Wallet", DeBank's address search, or DeFi Explore.
+- **You hold loans on Aave V3 and Aave V4:** DeBank lists both in one profile. The Aave app shows one market at a time.
+- **You want a liquidation price:** DeFi Saver shows one when the position has a single collateral, and DeFi Simulator calculates one for any address.
+- **You want the number in view while you work:** the Aave Monitor or Aave DeFi Watcher extension puts it on the browser toolbar.
+- **You want to be told, not to look:** that is an alert, not a monitor. [Aave liquidation alert tools](/blog/aave-liquidation-alert-tools) compares those.
+
+The [Aave health factor guide](/blog/aave-health-factor) explains the number itself, and [what a safe health factor is](/blog/safe-aave-health-factor) covers where to keep it.
+
+## How do the Aave position trackers compare?
+
+Every cell comes from the tool's own pages or code on 15 Nov 2026. "Not stated" means its pages do not say.
+
+| Tool              | Health factor shown as              | Liquidation price                 | Aave V4                | Any address without a wallet | Where it runs               | Warning when risk rises                        |
+| ----------------- | ----------------------------------- | --------------------------------- | ---------------------- | ---------------------------- | --------------------------- | ---------------------------------------------- |
+| Aave app          | "Health factor", one market a time  | Not shown                         | Listed in the selector | Yes, "Watch Wallet"          | Web                         | Not stated                                     |
+| Aave Pro          | "Health Factor", one per market     | Not stated                        | Yes (V4 only)          | Not stated                   | Web                         | Not stated                                     |
+| DeBank            | "Health Rate"                       | Not shown                         | Yes                    | Yes, address search          | Web, iOS                    | Not stated                                     |
+| Rabby wallet      | "Health Rate", red below 1.1        | Not shown                         | Not stated             | Not stated                   | Browser extension, mobile   | Colour only                                    |
+| DeFi Saver        | "Health Ratio" or "Safety Ratio"    | Yes, with a single collateral     | Yes                    | "Track" inside the app       | Web, Telegram bot           | Yes: in-app, Telegram, email or Blockscan chat |
+| DeFi Explore      | "Health Ratio"                      | Price simulator                   | Yes, Ethereum only     | Yes                          | Web                         | Not stated                                     |
+| DeFi Simulator    | Health factor                       | Yes, calculated                   | Yes, on Ethereum       | Yes                          | Web                         | Not stated                                     |
+| Aave Monitor      | Health factor on the toolbar badge  | Not stated                        | Not stated             | Yes                          | Chrome or Firefox extension | Badge colour only                              |
+| Aave DeFi Watcher | Health factor on the toolbar badge  | Shows the fall left, as a percent | Yes, Main Spoke only   | Yes                          | Chrome extension            | Desktop notifications                          |
+| Zerion            | Not stated                          | Not stated                        | Not stated             | Yes, watch-only              | Web, mobile, extension      | Alerts on position changes                     |
+| Tokenping         | Health factor, every market at once | Not shown                         | Yes                    | No, connect the wallet       | Web                         | Yes: Signal, Telegram or email (paid)          |
+
+Notes on the rows:
+
+- **Aave app.** The dashboard's "Risk details" also shows your current loan-to-value against the liquidation threshold. A watched address is kept in your browser, and in that mode you cannot send transactions.
+- **Rabby.** These details come from Rabby's public source code, not from its help pages: orange below 1.2 and red below 1.1 in the extension, and the mobile home screen shows the health factor when it is below 3.
+- **DeFi Saver.** You choose which ratio the dashboard shows. Its Notify feature covers Ethereum, Arbitrum, Base and Optimism.
+- **The extensions.** Aave Monitor had 156 users in the Chrome Web Store and was last updated on 24 Feb 2026. Aave DeFi Watcher had 16 users, was last updated on 27 Jul 2026, checks every 5 minutes by default and states no charge.
+- **Zerion.** Its tracker lists lending positions and debts on 67 chains. Its pages do not mention a health factor, and its developer documentation says its data has no direct equivalent of one.
+- **Zapper** closed its services on 3 Aug 2026, so it is not in the table.
+
+## Why do two trackers show different health factors?
+
+Usually for one of four reasons.
+
+**They read different markets.** A health factor belongs to one market. An Aave V3 market on Ethereum and one on Arbitrum keep separate positions, and in Aave V4 every Spoke has its own. The Aave app shows the market you selected; a profile page lists them all. [Aave V4 against V3](/blog/aave-v4-vs-v3) explains Spokes.
+
+**They read at different times.** The number moves with every price update and with interest. In our check the contract returned 1.8589 for one borrower and the Aave app showed 1.86 half an hour later. Later that day the contract returned 1.7901 for the same address and DeBank showed 1.79.
+
+**They use different names.** "Health Rate" on DeBank and Rabby and "Health Ratio" on DeFi Saver are the health factor. DeFi Saver's "Safety Ratio" and "Collateral Ratio" are other measures, written as percentages, and Instadapp shows a debt-to-collateral ratio.
+
+**They read different addresses.** If a tool holds your loan in a smart wallet, the health factor belongs to that wallet's address. This is common with [leveraged loops](/blog/aave-looping).
+
+A liquidation price has a further limit. Aave's own FAQ says that for a position with several assets it is not a single point but a curve of combinations, which is why DeFi Saver hides it when you have more than one collateral. [The Aave liquidation price guide](/blog/aave-liquidation-price) shows how to work it out.
+
+## How do you read the health factor from the contract yourself?
+
+Every tracker above gets the number from one function, and you can call it without a wallet.
+
+1. Open the Aave V3 Pool of your market in a block explorer. On Ethereum Core it is `0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`.
+2. The Pool is a proxy, so open the contract's proxy read view. Etherscan calls it "Read as Proxy".
+3. Find `getUserAccountData`, paste the wallet address and run the query.
+4. Take the last value, `healthFactor`, and divide it by 10^18.
+
+The function returns six values:
+
+| Value                         | What it is                                | How to read it                       |
+| ----------------------------- | ----------------------------------------- | ------------------------------------ |
+| `totalCollateralBase`         | All collateral, in the market's base unit | USD with 8 decimals on Ethereum Core |
+| `totalDebtBase`               | All debt                                  | USD with 8 decimals on Ethereum Core |
+| `availableBorrowsBase`        | What you could still borrow               | USD with 8 decimals on Ethereum Core |
+| `currentLiquidationThreshold` | Average liquidation threshold             | Basis points: 8425 means 84.25%      |
+| `ltv`                         | Average loan-to-value limit               | Basis points: 8100 means 81%         |
+| `healthFactor`                | The health factor                         | 18 decimals                          |
+
+A real read at Ethereum block 26419304 on 15 Nov 2026 returned 15082937009993, 6836594170415, 5380584807679, 8425, 8100 and 1858895602705067152. That is $150,829.37 of collateral, $68,365.94 of debt and a health factor of 1.8589. The check by hand agrees: 150,829.37 × 0.8425 ÷ 68,365.94 = 1.8587, the small gap being the threshold rounded to whole basis points.
+
+An address with no debt returns the largest number the field can hold, not zero.
+
+## What about Aave V4 and Morpho?
+
+**Aave V4.** Each Spoke contract has a function with the same name, `getUserAccountData`, which returns a different set of values: a risk premium, the average collateral factor, the health factor with 18 decimals, the collateral value, the debt value and two counts. You call it once per Spoke. The Main Spoke on Ethereum is `0x94e7A5dCbE816e498b89aB752661904E2F56c485`. A read there on 15 Nov 2026 returned 1703240239157764943, a health factor of 1.7032, and DeBank showed 1.71 for the same address later that day.
+
+**Morpho.** There is no single function. Morpho's documentation gives the pieces: `position` for your collateral and borrow shares, `market` for the totals that turn shares into debt, `idToMarketParams` for the LLTV and the oracle, and `price` on that oracle. The health factor is the collateral value times the LLTV, divided by the debt. Among the trackers, DeFi Saver shows a "Collateral Ratio" for Morpho, and Zerion lists the supplied and borrowed sides. [The Morpho health factor guide](/blog/morpho-health-factor) has the formula with an example.
+
+Tokenping's [Morpho dashboard](/morpho) calculates the health factor of each Morpho borrow position from the chain, and its [Aave dashboard](/aave) reads every Aave V3 market and V4 Spoke for the connected wallet.
+
+## Is a monitor enough, or do you need an alert?
+
+A monitor answers "what is my health factor now?". It does not answer "will I know when it changes?".
+
+Aave's help pages say regular monitoring is essential, and they describe no notification from Aave. Among the trackers above, three go further. Aave DeFi Watcher sends desktop notifications from the browser when risk increases. DeFi Saver's Notify sends a message when a ratio you set is reached. Tokenping checks every 5 minutes and, while the health factor is below your threshold, messages you every 15 minutes on Signal, Telegram or email.
+
+Looking is enough when your health factor is high and you check often. A position that can reach 1 within a day or a night is a case for an alert. With Tokenping, opening the [Aave dashboard](/aave) and connecting a wallet shows your positions and needs no payment; it cannot watch an address you do not connect. Alerts are paid (<AlertPrice />, in USDC on Arbitrum One). [How to set up a health factor alert](/blog/aave-health-factor-alert-setup) covers the steps. An alert tells you; it does not repay.
+
+## Sources
+
+- [Aave help: liquidations](https://aave.com/help/borrowing/liquidations), [borrowing](https://aave.com/help/borrowing/borrow-tokens) and [FAQ](https://aave.com/faq): monitoring advice and the liquidation price curve (fetched 15 Nov 2026)
+- [Aave app](https://app.aave.com/dashboard/) and [aave/interface](https://github.com/aave/interface): dashboard, "Risk details" and the read-only "Watch Wallet" mode (fetched 15 Nov 2026)
+- [Aave Pro](https://aave.com/pro): one health factor per market (fetched 15 Nov 2026)
+- [DeBank](https://debank.com/) and [DeBank API models](https://docs.cloud.debank.com/en/readme/api-models/portfolioitemobject): "Health Rate" is the health factor (fetched 15 Nov 2026)
+- [Rabby extension](https://github.com/RabbyHub/Rabby) and [Rabby mobile](https://github.com/RabbyHub/rabby-mobile) source code: "Health Rate" and its colours (fetched 15 Nov 2026)
+- [DeFi Saver help: health, safety and collateral ratio](https://help.defisaver.com/features/defi-saver-dashboard/health-safety-and-collateral-ratio.md), [liquidation price](https://help.defisaver.com/general/troubleshooting/i-cant-see-the-liquidation-price-for-my-position.md), [Notify](https://help.defisaver.com/features/notify.md), [tracking an address](https://help.defisaver.com/features/simulation-mode/can-i-simulate-my-own-account.md) and [Instadapp comparison](https://help.defisaver.com/instadapp/dashboard-comparison.md) (fetched 15 Nov 2026)
+- [DeFi Explore](https://defiexplore.com/aavev3) and its [Aave V4 help page](https://help.defisaver.com/features/defi-explore/aave-v4-defi-explore.md) (fetched 15 Nov 2026)
+- [DeFi Simulator](https://defisim.xyz/): liquidation price calculator for any address (fetched 15 Nov 2026)
+- [Aave Monitor](https://chromewebstore.google.com/detail/aave-monitor/ccifbkellmfcbdngdnjimmfkclagbdii), its [forum thread](https://governance.aave.com/t/aave-monitor-browser-extension/21223) and [Aave DeFi Watcher](https://chromewebstore.google.com/detail/aave-defi-watcher/cpglkdkkmocpbbndolclhdmghjdcngdj) in the Chrome Web Store, with [aavewatcher.com](https://aavewatcher.com/) (fetched 15 Nov 2026)
+- [Zerion: DeFi portfolio tracker](https://zerion.io/defi-portfolio-tracker), [migration from DeBank](https://developers.zerion.io/migrate-from-debank.md) and [migration from Zapper](https://developers.zerion.io/migrate-from-zapper.md) (fetched 15 Nov 2026)
+- [Aave docs: Pool](https://aave.com/docs/aave-v3/smart-contracts/pool) and [addresses](https://aave.com/docs/reference/addresses): `getUserAccountData` and the Pool and Spoke addresses (fetched 15 Nov 2026)
+- [GenericLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/GenericLogic.sol), aave-dao/aave-v3-origin: 18 decimals and the value with no debt (fetched 15 Nov 2026)
+- [Etherscan: what is a proxy contract](https://info.etherscan.com/what-is-proxy-contract/) and the [Pool on Blockscout](https://eth.blockscout.com/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2?tab=read_proxy): the proxy read view (fetched 15 Nov 2026)
+- [Aave V3 Pool, Ethereum Core](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2): `getUserAccountData` at blocks 26419304 and 26421187 (fetched 15 Nov 2026)
+- [Aave docs: V4 positions](https://aave.com/docs/aave-v4/positions) and [ISpoke.sol](https://github.com/aave/aave-v4/blob/main/src/spoke/interfaces/ISpoke.sol), aave/aave-v4: one health factor per Spoke (fetched 15 Nov 2026)
+- [Morpho docs: LTV and health factor](https://docs.morpho.org/developers/blue/concepts/ltv/) and [reading data](https://docs.morpho.org/developers/blue/tutorials/get-data/) (fetched 15 Nov 2026)
+
+_Educational content, not financial advice. Alerts reduce risk; they do not prevent liquidation._

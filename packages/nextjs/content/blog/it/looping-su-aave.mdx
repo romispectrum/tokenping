@@ -1,0 +1,164 @@
+export const meta = {
+  slug: "looping-su-aave",
+  title: "Looping su Aave: leva, rendimento e rischio di liquidazione",
+  description:
+    "Come funziona il looping su Aave: leva e fattore di salute a ogni passo, quanto rende oggi, che cosa causa la liquidazione e come chiudere un loop.",
+  h1: "Looping su Aave: come funziona un loop con leva e quando viene liquidato",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Come funziona il looping su Aave e quando un loop viene liquidato?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Il looping su Aave consiste nel depositare un asset, prendere in prestito un asset strettamente collegato contro di
+  esso, riconvertirlo nel primo asset e depositarlo di nuovo, finché la posizione è diverse volte più grande di quella
+  iniziale. Un loop guadagna la differenza tra il rendimento del collaterale e il tasso di prestito, moltiplicata per la
+  leva, e perde allo stesso modo quando la differenza diventa negativa. Nella E-Mode "ETH correlated" di Aave un loop
+  può arrivare a una leva di 14,3 volte, dove il fattore di salute è 1,02 e un movimento del 2,1% porta alla
+  liquidazione. Il 15 novembre 2026 un loop wstETH con leva 10 rendeva circa il 4,4% annuo sul tuo ETH, contro il 2,3%
+  di chi tiene wstETH senza prendere in prestito.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Ultimo controllo: 15 novembre 2026.** Tassi e parametri sono stati letti dalla blockchain in quella data, e ogni
+strumento è stato ricontrollato sulla sua documentazione. Tokenping, che pubblica questa guida, è un servizio di avvisi
+sul fattore di salute per Aave e Morpho che ti scrive su Signal, Telegram o via email; non costruisce né chiude loop.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Che cos'è il looping su Aave?
+
+Un loop è una posizione costruita in cerchio. Depositi wstETH, prendi in prestito WETH contro di esso, trasformi il WETH in altro wstETH e depositi anche quello. A mano servono molti giri. Gli strumenti lo fanno in una sola transazione con un flash loan: prendono in prestito subito l'intero debito, comprano il collaterale, lo depositano, poi si indebitano con Aave per restituire il flash loan.
+
+Il risultato ha sempre la stessa forma: una grande quantità di un asset come collaterale, una quantità poco più piccola di un asset collegato come debito, e il tuo denaro come sottile fetta in mezzo. Ne esistono tre tipi comuni:
+
+- **Loop di staking.** wstETH o weETH come collaterale, WETH come debito. Il loop incassa il rendimento dello staking su tutta la posizione e paga il tasso di prestito del WETH sul debito.
+- **Loop di stablecoin.** sUSDe come collaterale, USDC o USDT come debito. Il loop incassa il rendimento di sUSDe di Ethena e paga il tasso di prestito della stablecoin.
+- **Loop Pendle PT.** Un principal token come collaterale, una stablecoin come debito. Il 15 novembre 2026 nessuno si poteva aprire su Aave V3 Ethereum Core: tutte le 16 riserve PT erano scadute, l'ultima il 22 ottobre 2026.
+
+I loop vivono nella [E-Mode](/it/blog/e-mode-aave), perché la E-Mode permette di prendere in prestito molto di più contro un collaterale che si muove insieme al debito. Fuori dalla E-Mode wstETH ha un limite di loan-to-value del 79%; dentro la categoria "ETH correlated" è del 93%.
+
+## Quanta leva e quale fattore di salute ha un loop?
+
+La leva è il valore del collaterale diviso per il tuo denaro. Due formule danno tutto il resto, dove LTV è il limite fino al quale puoi prendere in prestito e LT è la soglia di liquidazione:
+
+- Leva massima = 1 ÷ (1 − LTV).
+- Fattore di salute = LT × leva ÷ (leva − 1).
+
+Questa tabella è il calcolatore di looping per la categoria "ETH correlated" di Aave su Ethereum Core (LTV 93%, LT 95%, letti il 15 novembre 2026). La colonna del rendimento usa i tassi di quel giorno: l'APR di stETH di Lido del 2,265% e un tasso di prestito del WETH del 2,031%, prima delle commissioni.
+
+| Leva            | Debito in quota del collaterale | Fattore di salute | Calo del collaterale rispetto al debito che porta alla liquidazione | Rendimento sul tuo ETH |
+| --------------- | ------------------------------- | ----------------- | ------------------------------------------------------------------- | ---------------------- |
+| 1 (nessun loop) | 0%                              | Nessuno           | Nessuno                                                             | 2,27%                  |
+| 2               | 50%                             | 1,90              | 47,4%                                                               | 2,50%                  |
+| 3               | 66,7%                           | 1,43              | 29,8%                                                               | 2,73%                  |
+| 5               | 80%                             | 1,19              | 15,8%                                                               | 3,20%                  |
+| 8               | 87,5%                           | 1,09              | 7,9%                                                                | 3,90%                  |
+| 10              | 90%                             | 1,06              | 5,3%                                                                | 4,37%                  |
+| 14,3 (limite)   | 93%                             | 1,02              | 2,1%                                                                | 5,37%                  |
+
+Leggi insieme le ultime due colonne. Passare da nessun loop a una leva di 10 fa meno che raddoppiare il rendimento, e lascia una posizione che un movimento del 5,3% chiude. La [guida al fattore di salute di Aave](/it/blog/fattore-di-salute-aave) spiega il numero in sé, e [qual è un fattore di salute sicuro](/it/blog/fattore-di-salute-aave-sicuro) ha la stessa tabella dei margini per i prestiti normali.
+
+Altre categorie danno altri limiti. Su Arbitrum la categoria "wstETH/WETH" permette un LTV del 94% con una soglia del 96%, e su Base 93% con 95%. La categoria "sUSDe Stablecoins" su Ethereum Core permette il 90% con una soglia del 92%, quindi al massimo leva 10, con un fattore di salute di 1,02 al limite.
+
+## Quanto rende un loop oggi?
+
+Rendimento sul tuo denaro = leva × rendimento del collaterale − (leva − 1) × tasso di prestito.
+
+Per il loop di staking i due tassi erano vicini il 15 novembre 2026: 2,265% incassato, 2,031% pagato. Ogni giro di leva in più aggiunge quindi solo i 0,23 punti di differenza. Aave non paga quasi nulla sul wstETH depositato (0,0001%), perciò il rendimento dello staking è tutto ciò che il loop incassa.
+
+Il loop di stablecoin mostra quanto conta l'asset preso in prestito. Ethena dichiarava un rendimento di sUSDe del 5,25%. Nello stesso giorno prendere in prestito USDT costava il 4,27% su Ethereum Core e USDC il 5,49%.
+
+| Loop sUSDe con leva 5 | Tasso di prestito | Rendimento sul tuo denaro |
+| --------------------- | ----------------- | ------------------------- |
+| Nessun loop           | Nessuno           | 5,25%                     |
+| Prestito in USDT      | 4,27%             | 9,2%                      |
+| Prestito in USDC      | 5,49%             | 4,3%                      |
+
+Prendendo in prestito USDC, il loop rendeva meno che tenere sUSDe senza alcun debito. La regola è semplice: quando il tasso di prestito supera il rendimento del collaterale, ogni giro di leva ti costa. Entrambi i tassi sono variabili, e [i tassi di prestito di Aave possono impennarsi](/it/blog/tassi-di-interesse-aave) nel giro di poche ore.
+
+## Che cosa fa perdere denaro a un loop o lo fa liquidare?
+
+Tre cose diverse, e solo la seconda si muove in fretta.
+
+**Il tasso di prestito sale sopra il rendimento.** A luglio 2025 un grosso prelievo di ETH da Aave spinse il tasso di prestito del WETH dal solito 2% o 3% fino al 18,03% nel punto campionato più alto, il 21 luglio 2025. A quel tasso un loop di staking con leva 10 perde circa lo 0,4% del suo ETH al giorno. Un picco dei tassi svuota un loop molto prima di liquidarlo: al 18% ci vorrebbero mesi di soli interessi per portare un fattore di salute di 1,06 a 1.
+
+**Il prezzo del collaterale, come lo legge Aave, scende rispetto al debito.** Aave non prezza il wstETH dal mercato. Moltiplica il tasso di cambio di Lido per il feed ETH/USD, con un tetto alla velocità con cui il tasso può crescere. Quindi uno sconto di mercato su stETH non muove il tuo fattore di salute. Un errore nelle impostazioni dell'oracolo sì. Il 10 marzo 2026 un tetto configurato male fece leggere ad Aave il tasso del wstETH circa il 2,85% troppo basso su Ethereum Core e Prime. Le posizioni con un fattore di salute sotto 1,0288 furono liquidate: circa 10.938 wstETH su 34 account, senza debito inesigibile, e il post-mortem disse che la tesoreria della DAO avrebbe coperto la perdita degli utenti. Un loop al limite di prestito stava a 1,02, dentro quella fascia.
+
+I loop di stablecoin hanno una loro versione. Aave prezza USDe dal feed USDT/USD, non dal prezzo di mercato di USDe, e sUSDe come il suo tasso del vault per quel feed. Quando USDe è sceso fino a 0,65 $ su Binance il 10 ottobre 2025, il prezzo di Aave è rimasto tra 1,0003 $ e 1,0057 $ nei blocchi che abbiamo campionato. Un loop che prende in prestito USDC dipende comunque dalla tenuta di USDT rispetto a USDC. [Che cosa fa un depeg di stablecoin al tuo prestito su Aave](/it/blog/depeg-stablecoin-aave) tratta questo caso.
+
+**La governance cambia le regole.** Dopo l'exploit dell'hot wallet di Binance del 29 ottobre 2026 Aave ha congelato 175 riserve V3. Finché una riserva è congelata non si può depositare nulla di nuovo, quindi l'unico modo per alzare un fattore di salute è rimborsare. Il 10 novembre 2026 una proposta chiedeva di congelare rsETH, osETH, LBTC, tBTC e rETH su Ethereum Core. Il 15 novembre 2026 non era stata eseguita. [Perché un prelievo o un prestito su Aave fallisce](/it/blog/perche-prelievo-o-prestito-aave-fallisce) elenca che cosa blocca un congelamento.
+
+Quando il fattore di salute scende davvero sotto 1, un liquidatore può rimborsare fino alla metà del debito, o tutto il debito se il fattore di salute è pari o inferiore a 0,95 o se uno dei due lati vale meno di 2.000 $. Nella categoria "ETH correlated" il bonus del liquidatore è dell'1%. Su un loop con leva 10, l'1% della metà del debito è circa il 4,5% del denaro che hai messo. [Come funziona la liquidazione su Aave](/it/blog/come-funziona-la-liquidazione-su-aave) ha tutte le regole.
+
+## Come si chiude un loop?
+
+Ci sono due uscite, e costano in modo diverso.
+
+**Vendere.** "Repay with collateral" (rimborsa con il collaterale) nell'app di Aave, oppure Repay o Close di uno strumento, converte il collaterale nell'asset di debito al prezzo di mercato. È veloce, ed è qui che uno sconto di mercato arriva finalmente fino a te. A luglio 2025 stETH è scivolato dallo 0,3% allo 0,6% sotto ETH; su un loop con leva 10 sono dal 3% al 6% del tuo denaro. La quotazione più bassa che abbiamo campionato nel pool stETH di Curve a giugno 2022 era 0,931 ETH per stETH. Chiudere un loop con leva 10 a quel prezzo avrebbe consumato circa due terzi del suo capitale.
+
+**Riscattare.** Un prelievo da Lido paga il tasso di cambio pieno. Il 15 novembre 2026 Lido stimava circa 27,6 ore per un massimo di 1.000 stETH e circa 4,2 giorni per 50.000. Ma il wstETH deve prima uscire dalla posizione, cosa che un loop non può fare senza rimborsare debito, quindi il riscatto funziona a piccoli passi o con altri fondi. A luglio 2025 l'attesa per l'uscita dei validatori ha superato gli otto giorni.
+
+Un loop è quindi facile da aprire e può essere costoso da lasciare, proprio nei giorni in cui vorresti uscire.
+
+## Quali strumenti costruiscono un loop in una sola transazione?
+
+| Strumento      | Che cosa fa                                                            | Wallet                                             | Commissione dichiarata                                  |
+| -------------- | ---------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------- |
+| App Aave (V3)  | Nessun loop. Repay with collateral, collateral swap e debt swap        | Il tuo wallet                                      | Non indicata                                            |
+| Aave V4        | Un ordine di leva nell'API; non attivo in Aave Pro il 15 novembre 2026 | Il tuo wallet                                      | Swap: 0,15% o 0,25%, più 0,05% su un flash loan         |
+| DeFi Saver     | Leveraged Create, Boost, Repay e Close su Aave V3, Aave V4 e Morpho    | Create e Close richiedono uno smart wallet Safe    | 0,01%, 0,10% o 0,25% dello swap, a seconda della coppia |
+| Contango       | Loop con un clic su Aave, Morpho e altri mercati                       | Contango gestisce l'account; la posizione è un NFT | 0,05% o 0,25% della variazione di dimensione            |
+| Fluid Multiply | Loop sui vault di Fluid, non su Aave o Morpho                          | Non indicato                                       | Non indicata                                            |
+| App Morpho     | Nessuna funzione di leva trovata                                       | Il tuo wallet                                      | Nessuna                                                 |
+| Summer.fi      | Disattivato                                                            | Nessuno                                            | Nessuna                                                 |
+
+Un punto pratico: quando uno strumento tiene la posizione in uno smart wallet, il fattore di salute appartiene all'indirizzo di quel wallet, non al wallet con cui firmi. Un tracker o un avviso deve guardare l'indirizzo che detiene il prestito. [Le alternative a DeFi Saver](/it/blog/alternative-a-defi-saver) confrontano gli strumenti che possono anche rimborsare per te.
+
+## Il looping su Morpho è diverso?
+
+In tre modi.
+
+- **Un solo numero.** Un mercato Morpho ha un unico limite, l'LLTV, che è sia il massimo che puoi prendere in prestito sia la linea da cui parte la liquidazione. Niente ti impedisce di aprire una posizione proprio su di esso.
+- **Limiti più alti.** Il più grande mercato wstETH/WETH su Ethereum ha un LLTV del 96,5% (51,1 milioni di $ presi in prestito al 2,20% il 15 novembre 2026), e un altro del 94,5% (13,4 milioni di $). Questo permette una leva di 28,6 e 18,2 volte.
+- **Nessun passo intermedio.** Un liquidatore può rimborsare l'intero debito in una sola transazione. Il bonus deriva dall'LLTV: circa l'1,06% al 96,5% e l'1,68% al 94,5%.
+
+Anche questi mercati prezzano il wstETH dal suo tasso di cambio, non dal mercato. Ogni mercato Morpho ha il suo oracolo, scelto alla creazione del mercato, quindi controllalo prima di fare un loop. [La guida al fattore di salute di Morpho](/it/blog/fattore-di-salute-morpho) e [come funziona la liquidazione su Morpho](/it/blog/come-funziona-la-liquidazione-su-morpho) spiegano il resto.
+
+## Un avviso può proteggere un loop?
+
+Dipende da dove lo fai girare.
+
+Un loop al limite di prestito sta a un fattore di salute di circa 1,02. Lì nessun avviso aiuta: un solo aggiornamento dell'oracolo può superare 1 prima che arrivi un messaggio. Un loop con un margine è diverso. Con leva 5 nella categoria "ETH correlated" il fattore di salute è 1,19, e ciò che lo erode, gli interessi e una differenza di tassi che cambia lentamente, richiede giorni o settimane.
+
+Tokenping legge il tuo fattore di salute dalla blockchain ogni 5 minuti e, finché è sotto la tua soglia, ti scrive ogni 15 minuti su Signal, Telegram o via email.
+
+- **Su Aave** la soglia va da 1,1 a 10. Va bene per un loop di staking fino a circa leva 7, dove il fattore di salute è ancora sopra 1,1.
+- **Su Morpho** la soglia scende fino a 1,02, perché le posizioni con LLTV alto stanno più in basso.
+
+1. Apri la [dashboard Aave](/it/aave) o la [dashboard Morpho](/it/morpho) e collega il wallet che detiene il loop. Guardare le tue posizioni non richiede alcun pagamento.
+2. Paga l'accesso agli avvisi (<AlertPrice />, in USDC su Arbitrum One) e accedi firmando un messaggio.
+3. Imposta la soglia un po' sopra il livello a cui vorresti agire e premi **Invia test**.
+
+[Come configurare un avviso sul fattore di salute](/it/blog/configurare-avvisi-fattore-di-salute-aave) copre ogni passo. Un avviso ti informa; non rimborsa. Se vuoi vedere la posizione senza avvisi, [i monitor del fattore di salute di Aave](/it/blog/monitorare-fattore-di-salute-aave) confrontano i tracker.
+
+## Fonti
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) e [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) su Ethereum, letti al blocco 26419304, con i Pool su [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) e [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): categorie E-Mode, tassi di prestito, prezzi e scadenze dei PT (consultato il 15 novembre 2026)
+- [API di Lido: APR di stETH](https://eth-api.lido.fi/v1/protocol/steth/apr/last) e [stima dei tempi di prelievo](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (consultato il 15 novembre 2026)
+- [API di Ethena: rendimento del protocollo e dello staking](https://ethena.fi/api/yields/protocol-and-staking-yield) (consultato il 15 novembre 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): come funzionano gli adattatori di prezzo con tetto, per stablecoin e per PT (consultato il 15 novembre 2026)
+- [Governance di Aave: aggiornamento del price feed di sUSDe e USDe](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) e [oracolo di rischio Ethena USDe](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe prezzato come USDT, e il prezzo di Binance del 10 ottobre 2025 (consultato il 15 novembre 2026)
+- [Governance di Aave: post-mortem, disallineamento del tasso di cambio di wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (consultato il 15 novembre 2026)
+- [Governance di Aave: congelamento delle riserve dopo l'exploit del 29 ottobre 2026](https://governance.aave.com/t/25954), [riposizionamento di Aave V3 Core](https://governance.aave.com/t/26191) e [consolidamento della E-Mode di Ethena](https://governance.aave.com/t/26304) (consultato il 15 novembre 2026)
+- [Galaxy Research: perché la coda di unstaking di ETH è cresciuta](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) e [The Block: coda di uscita dei validatori](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): tassi di prestito di luglio 2025 e sconto di stETH (consultato il 15 novembre 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: fattore di chiusura e bonus E-Mode (consultato il 15 novembre 2026)
+- [Documentazione di Aave: funzioni di swap](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [commissioni di swap di Aave V4](https://aave.com/docs/aave-v4/tools/swaps) e [strumenti MCP di Aave](https://aave.com/docs/mcp/tools): rimborso con il collaterale e ordine di leva di V4 (consultato il 15 novembre 2026)
+- [Assistenza DeFi Saver: Boost e Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create e Close](https://help.defisaver.com/features/leveraged-create-and-close) e [commissioni](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (consultato il 15 novembre 2026)
+- [Documentazione di Contango: commissioni](https://docs.contango.xyz/basics/key-features/fees) e [FAQ](https://docs.contango.xyz/resources/faq) (consultato il 15 novembre 2026)
+- [Guide Fluid: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) e [Summer.fi](https://summer.fi) (consultato il 15 novembre 2026)
+- [API di Morpho](https://api.morpho.org/graphql): mercati wstETH/WETH elencati; [documentazione di Morpho: liquidazione](https://docs.morpho.org/learn/concepts/liquidation) e [assistenza Morpho: funzioni dell'app](https://help.morpho.org/en/collections/14730095-morpho-app-features) (consultato il 15 novembre 2026)
+
+_Contenuto informativo, non è una consulenza finanziaria. Gli avvisi riducono il rischio, ma non impediscono la liquidazione._

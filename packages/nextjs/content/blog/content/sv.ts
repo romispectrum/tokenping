@@ -3,11 +3,13 @@ import AaveEMode from "~~/content/blog/sv/aave-e-mode-forklarad.mdx";
 import AaveHealthFactor from "~~/content/blog/sv/aave-health-factor-forklarad.mdx";
 import AaveAlertsDoNotDisturb from "~~/content/blog/sv/aave-larm-i-stor-ej-lage.mdx";
 import AaveLiquidationPrice from "~~/content/blog/sv/aave-likvidationspris.mdx";
+import AaveLooping from "~~/content/blog/sv/aave-looping-forklarad.mdx";
 import AaveInterestRates from "~~/content/blog/sv/aave-rantor.mdx";
 import AaveV4VsV3 from "~~/content/blog/sv/aave-v4-vs-v3-skillnader.mdx";
 import AaveVsMorpho from "~~/content/blog/sv/aave-vs-morpho-jamforelse.mdx";
 import DefiSaverAlternatives from "~~/content/blog/sv/alternativ-till-defi-saver.mdx";
 import IsDefiLendingSafe from "~~/content/blog/sv/ar-defi-utlaning-saker.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/sv/bevaka-aave-health-factor.mdx";
 import ShortFiatWithAave from "~~/content/blog/sv/blanka-fiatvaluta-med-aave.mdx";
 import CryptoBackedLoans from "~~/content/blog/sv/lan-med-krypto-som-sakerhet.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/sv/likvidationslarm-telegram.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternativ-till-defi-saver": DefiSaverAlternatives,
   "likvidationslarm-telegram": LiquidationAlertTelegram,
   "morpho-likvidationslarm": MorphoLiquidationAlerts,
+  "aave-looping-forklarad": AaveLooping,
+  "bevaka-aave-health-factor": AaveHealthFactorMonitor,
 };

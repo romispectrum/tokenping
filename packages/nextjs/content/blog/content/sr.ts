@@ -3,6 +3,7 @@ import AaveEMode from "~~/content/blog/sr/aave-e-mode-objasnjen.mdx";
 import AaveHealthFactor from "~~/content/blog/sr/aave-health-factor-objasnjen.mdx";
 import AaveInterestRates from "~~/content/blog/sr/aave-kamatne-stope.mdx";
 import AaveLiquidationPrice from "~~/content/blog/sr/aave-likvidaciona-cena.mdx";
+import AaveLooping from "~~/content/blog/sr/aave-looping-objasnjen.mdx";
 import AaveAlertsDoNotDisturb from "~~/content/blog/sr/aave-upozorenja-u-rezimu-ne-uznemiravaj.mdx";
 import AaveV4VsV3 from "~~/content/blog/sr/aave-v4-vs-v3-razlike.mdx";
 import AaveVsMorpho from "~~/content/blog/sr/aave-vs-morpho-poredjenje.mdx";
@@ -22,6 +23,7 @@ import MorphoMidnightFixedRateLoans from "~~/content/blog/sr/morpho-midnight-zaj
 import MorphoPreLiquidation from "~~/content/blog/sr/morpho-predlikvidacija.mdx";
 import MorphoLiquidationAlerts from "~~/content/blog/sr/morpho-upozorenja-o-likvidaciji.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/sr/podesavanje-aave-health-factor-upozorenja.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/sr/pracenje-aave-health-factora.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/sr/privatna-aave-upozorenja-o-likvidaciji.mdx";
 import ShortFiatWithAave from "~~/content/blog/sr/sortovanje-fiat-valute-uz-aave.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/sr/tokenizovane-akcije-kao-kolateral.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternative-za-defi-saver": DefiSaverAlternatives,
   "upozorenje-o-likvidaciji-telegram": LiquidationAlertTelegram,
   "morpho-upozorenja-o-likvidaciji": MorphoLiquidationAlerts,
+  "aave-looping-objasnjen": AaveLooping,
+  "pracenje-aave-health-factora": AaveHealthFactorMonitor,
 };

@@ -22,11 +22,13 @@ import MorphoHealthFactor from "~~/content/blog/vi/he-so-suc-khoe-morpho.mdx";
 import AaveMarketWindDown from "~~/content/blog/vi/khi-aave-dong-cua-thi-truong.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/vi/khoan-vay-lai-suat-co-dinh-morpho-midnight.mdx";
 import AaveInterestRates from "~~/content/blog/vi/lai-suat-aave.mdx";
+import AaveLooping from "~~/content/blog/vi/looping-tren-aave.mdx";
 import DefiSaverAlternatives from "~~/content/blog/vi/lua-chon-thay-the-defi-saver.mdx";
 import ShortFiatWithAave from "~~/content/blog/vi/short-tien-phap-dinh-bang-khoan-vay-aave.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/vi/so-sanh-cong-cu-canh-bao-thanh-ly-aave.mdx";
 import StablecoinDepegAave from "~~/content/blog/vi/stablecoin-mat-neo-va-aave.mdx";
 import MorphoPreLiquidation from "~~/content/blog/vi/thanh-ly-truoc-tren-morpho.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/vi/theo-doi-he-so-suc-khoe-aave.mdx";
 import CryptoBackedLoans from "~~/content/blog/vi/vay-the-chap-bang-tien-ma-hoa.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/vi/vi-sao-he-so-suc-khoe-aave-giam.mdx";
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/vi/vi-sao-khong-rut-hoac-vay-duoc-tren-aave.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "lua-chon-thay-the-defi-saver": DefiSaverAlternatives,
   "canh-bao-thanh-ly-telegram": LiquidationAlertTelegram,
   "canh-bao-thanh-ly-morpho": MorphoLiquidationAlerts,
+  "looping-tren-aave": AaveLooping,
+  "theo-doi-he-so-suc-khoe-aave": AaveHealthFactorMonitor,
 };

@@ -45,6 +45,8 @@ const GENERAL_SLUGS = [
   "defi-saver-alternatives",
   "liquidation-alert-telegram",
   "morpho-liquidation-alerts",
+  "aave-looping",
+  "aave-health-factor-monitor",
 ];
 const EXPECTED_SLUGS = [...AAVE_SLUGS, ...MORPHO_SLUGS, ...COMPARISON_SLUGS, ...GENERAL_SLUGS];
 

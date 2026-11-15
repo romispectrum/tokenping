@@ -2,6 +2,7 @@
 import AaveEMode from "~~/content/blog/nb/aave-e-mode-forklart.mdx";
 import AaveHealthFactor from "~~/content/blog/nb/aave-health-factor-forklart.mdx";
 import AaveLiquidationPrice from "~~/content/blog/nb/aave-likvidasjonspris.mdx";
+import AaveLooping from "~~/content/blog/nb/aave-looping-forklart.mdx";
 import AaveInterestRates from "~~/content/blog/nb/aave-renter.mdx";
 import AaveV4VsV3 from "~~/content/blog/nb/aave-v4-vs-v3-forskjeller.mdx";
 import AaveAlertsDoNotDisturb from "~~/content/blog/nb/aave-varsler-i-ikke-forstyrr.mdx";
@@ -19,6 +20,7 @@ import MorphoHealthFactor from "~~/content/blog/nb/morpho-health-factor-forklart
 import MorphoLiquidationAlerts from "~~/content/blog/nb/morpho-likvidasjonsvarsler.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/nb/morpho-midnight-lan-med-fast-rente.mdx";
 import AaveMarketWindDown from "~~/content/blog/nb/nar-aave-avvikler-et-marked.mdx";
+import AaveHealthFactorMonitor from "~~/content/blog/nb/overvak-aave-health-factor.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/nb/private-aave-likvidasjonsvarsler.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/nb/sett-opp-aave-health-factor-varsel.mdx";
 import ShortFiatWithAave from "~~/content/blog/nb/shorte-fiatvaluta-med-aave.mdx";
@@ -65,4 +67,6 @@ export const POST_CONTENT: PostContent = {
   "alternativer-til-defi-saver": DefiSaverAlternatives,
   "likvidasjonsvarsel-telegram": LiquidationAlertTelegram,
   "morpho-likvidasjonsvarsler": MorphoLiquidationAlerts,
+  "aave-looping-forklart": AaveLooping,
+  "overvak-aave-health-factor": AaveHealthFactorMonitor,
 };

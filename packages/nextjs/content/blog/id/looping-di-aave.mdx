@@ -1,0 +1,165 @@
+export const meta = {
+  slug: "looping-di-aave",
+  title: "Looping Aave: strategi, leverage, dan risiko likuidasi",
+  description:
+    "Cara kerja looping Aave: leverage dan faktor kesehatan di setiap langkah, hasil sebuah loop hari ini, penyebab likuidasi, dan cara membongkarnya.",
+  h1: "Looping Aave: cara kerja loop berleverage dan kapan loop dilikuidasi",
+  publishedAt: "2026-11-15",
+  primaryQuestion: "Bagaimana looping di Aave bekerja, dan kapan sebuah loop dilikuidasi?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-15",
+};
+
+<ShortAnswer>
+  Looping Aave berarti menyetor sebuah aset, meminjam aset lain yang berkaitan erat dengannya, menukarkannya kembali
+  menjadi aset pertama lalu menyetornya lagi, sampai posisi menjadi beberapa kali lipat ukuran awalnya. Loop
+  menghasilkan selisih antara imbal hasil jaminan dan suku bunga pinjaman, dikalikan leverage, dan merugi dengan cara
+  yang sama saat selisih itu berbalik negatif. Di E-Mode "ETH correlated" Aave, loop dapat mencapai leverage 14,3 kali,
+  dengan faktor kesehatan 1,02 sehingga pergerakan 2,1% berujung likuidasi. Pada 15 November 2026, loop wstETH sepuluh
+  kali menghasilkan sekitar 4,4% per tahun atas ETH milik sendiri, dibandingkan 2,3% jika wstETH hanya disimpan tanpa
+  meminjam.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Terakhir diperiksa: 15 November 2026.** Suku bunga dan parameter dibaca dari chain pada tanggal itu, dan setiap alat
+diperiksa pada dokumentasinya sendiri. Tokenping, yang menerbitkan panduan ini, adalah layanan peringatan faktor
+kesehatan untuk Aave dan Morpho yang mengirim pesan kepada Anda lewat Signal, Telegram, atau email; Tokenping tidak
+membuat atau membongkar loop.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/aave-looping.md */}
+
+## Apa itu looping di Aave?
+
+Loop adalah satu posisi yang dibangun melingkar. Anda menyetor wstETH, meminjam WETH dengan jaminan itu, mengubah WETH menjadi lebih banyak wstETH, lalu menyetornya juga. Jika dilakukan manual, ini butuh banyak putaran. Alat melakukannya dalam satu transaksi dengan flash loan: alat itu meminjam seluruh utang di awal, membeli jaminan, menyetornya, lalu meminjam dari Aave untuk melunasi flash loan.
+
+Hasilnya selalu berbentuk sama: sejumlah besar satu aset sebagai jaminan, sejumlah sedikit lebih kecil dari aset yang berkaitan sebagai utang, dan uang Anda sendiri sebagai irisan tipis di antaranya. Ada tiga jenis yang umum:
+
+- **Loop staking.** wstETH atau weETH sebagai jaminan, WETH sebagai utang. Loop menerima imbal hasil staking atas seluruh posisi dan membayar suku bunga pinjaman WETH atas utangnya.
+- **Loop stablecoin.** sUSDe sebagai jaminan, USDC atau USDT sebagai utang. Loop menerima imbal hasil sUSDe dari Ethena dan membayar suku bunga pinjaman stablecoin.
+- **Loop Pendle PT.** Sebuah principal token sebagai jaminan, stablecoin sebagai utang. Pada 15 November 2026 tidak ada yang bisa dibuka di Aave V3 Ethereum Core: seluruh 16 reserve PT di sana sudah jatuh tempo, yang terbaru pada 22 Oktober 2026.
+
+Loop berada di [E-Mode](/id/blog/e-mode-aave), karena E-Mode memungkinkan Anda meminjam jauh lebih banyak dengan jaminan yang bergerak bersama utangnya. Di luar E-Mode, wstETH punya batas rasio pinjaman terhadap nilai (LTV) 79%; di dalam kategori "ETH correlated" batasnya 93%.
+
+## Berapa leverage dan faktor kesehatan sebuah loop?
+
+Leverage adalah ukuran jaminan dibagi uang Anda sendiri. Dua rumus memberi semua angka lainnya, dengan LTV sebagai batas pinjaman maksimum dan LT sebagai ambang likuidasi:
+
+- Leverage tertinggi = 1 ÷ (1 − LTV).
+- Faktor kesehatan = LT × leverage ÷ (leverage − 1).
+
+Tabel ini adalah kalkulator looping untuk kategori "ETH correlated" Aave di Ethereum Core (LTV 93%, LT 95%, dibaca pada 15 November 2026). Kolom imbal hasil memakai suku bunga hari itu: APR stETH dari Lido 2,265% dan suku bunga pinjaman WETH 2,031%, sebelum biaya.
+
+| Leverage       | Utang sebagai bagian dari jaminan | Faktor kesehatan | Penurunan jaminan terhadap utang yang memicu likuidasi | Imbal hasil atas ETH milik sendiri |
+| -------------- | --------------------------------- | ---------------- | ------------------------------------------------------ | ---------------------------------- |
+| 1 (tanpa loop) | 0%                                | Tidak ada        | Tidak ada                                              | 2,27%                              |
+| 2              | 50%                               | 1,90             | 47,4%                                                  | 2,50%                              |
+| 3              | 66,7%                             | 1,43             | 29,8%                                                  | 2,73%                              |
+| 5              | 80%                               | 1,19             | 15,8%                                                  | 3,20%                              |
+| 8              | 87,5%                             | 1,09             | 7,9%                                                   | 3,90%                              |
+| 10             | 90%                               | 1,06             | 5,3%                                                   | 4,37%                              |
+| 14,3 (batas)   | 93%                               | 1,02             | 2,1%                                                   | 5,37%                              |
+
+Baca dua kolom terakhir bersama-sama. Dari tanpa loop sampai leverage sepuluh kali, imbal hasil kurang dari dua kali lipat, dan posisinya menjadi posisi yang ditutup oleh pergerakan 5,3%. [Panduan faktor kesehatan Aave](/id/blog/faktor-kesehatan-aave) menjelaskan angkanya sendiri, dan [berapa faktor kesehatan yang aman](/id/blog/faktor-kesehatan-aave-yang-aman) memuat tabel penyangga yang sama untuk pinjaman biasa.
+
+Kategori lain memberi batas lain. Di Arbitrum, kategori "wstETH/WETH" mengizinkan LTV 94% dengan ambang 96%, dan di Base 93% dengan 95%. Kategori "sUSDe Stablecoins" di Ethereum Core mengizinkan 90% dengan ambang 92%, jadi leverage paling tinggi sepuluh kali, dengan faktor kesehatan 1,02 di batasnya.
+
+## Berapa hasil sebuah loop hari ini?
+
+Imbal hasil atas uang Anda sendiri = leverage × imbal hasil jaminan − (leverage − 1) × suku bunga pinjaman.
+
+Untuk loop staking, kedua suku bunga berdekatan pada 15 November 2026: 2,265% diterima, 2,031% dibayar. Karena itu setiap tambahan leverage hanya menambah selisih 0,23 poin. Aave nyaris tidak membayar apa pun atas wstETH yang disetor (0,0001%), jadi imbal hasil staking adalah seluruh yang diterima loop.
+
+Loop stablecoin menunjukkan betapa pentingnya aset yang dipinjam. Ethena melaporkan imbal hasil sUSDe 5,25%. Pada hari yang sama meminjam USDT di Ethereum Core berbunga 4,27% dan USDC 5,49%.
+
+| Loop sUSDe pada leverage 5 kali | Suku bunga pinjaman | Imbal hasil atas uang Anda sendiri |
+| ------------------------------- | ------------------- | ---------------------------------- |
+| Tanpa loop                      | Tidak ada           | 5,25%                              |
+| Meminjam USDT                   | 4,27%               | 9,2%                               |
+| Meminjam USDC                   | 5,49%               | 4,3%                               |
+
+Dengan meminjam USDC, loop menghasilkan lebih sedikit daripada menyimpan sUSDe tanpa utang. Aturannya sederhana: ketika suku bunga pinjaman di atas imbal hasil jaminan, setiap putaran leverage merugikan Anda. Kedua suku bunga bersifat variabel, dan [suku bunga pinjaman Aave bisa melonjak](/id/blog/suku-bunga-aave) dalam hitungan jam.
+
+## Apa yang membuat loop merugi atau dilikuidasi?
+
+Tiga hal yang berbeda, dan hanya yang kedua yang bergerak cepat.
+
+**Suku bunga pinjaman naik di atas imbal hasil.** Pada Juli 2025, penarikan ETH besar-besaran dari Aave mendorong suku bunga pinjaman WETH dari biasanya 2% hingga 3% naik ke 18,03% pada titik sampel tertingginya, pada 21 Juli 2025. Pada suku bunga itu, loop staking sepuluh kali kehilangan sekitar 0,4% ETH miliknya sendiri per hari. Lonjakan suku bunga menguras loop jauh sebelum melikuidasinya: pada 18%, bunga saja butuh berbulan-bulan untuk menurunkan faktor kesehatan 1,06 menjadi 1.
+
+**Harga jaminan, seperti dibaca Aave, turun terhadap utang.** Aave tidak menentukan harga wstETH dari pasar. Aave mengalikan nilai tukar milik Lido sendiri dengan feed ETH/USD, dengan batas atas seberapa cepat nilai tukar boleh naik. Jadi diskon pasar pada stETH tidak menggerakkan faktor kesehatan Anda. Kesalahan pada pengaturan oracle bisa. Pada 10 Maret 2026, batas yang salah konfigurasi membuat Aave membaca nilai tukar wstETH sekitar 2,85% terlalu rendah di Ethereum Core dan Prime. Posisi dengan faktor kesehatan di bawah 1,0288 dilikuidasi: sekitar 10.938 wstETH di 34 akun, tanpa utang macet, dan post-mortem menyatakan kas DAO akan menutup kerugian pengguna. Loop di batas pinjaman berada di 1,02, di dalam rentang itu.
+
+Loop stablecoin punya versinya sendiri. Aave menentukan harga USDe dari feed USDT/USD, bukan dari harga pasar USDe, dan sUSDe sebagai nilai vault-nya dikalikan feed itu. Ketika USDe turun serendah US$0,65 di Binance pada 10 Oktober 2025, harga USDe di Aave tetap di antara US$1,0003 dan US$1,0057 pada blok-blok yang kami sampel. Loop yang meminjam USDC masih bergantung pada USDT yang bertahan terhadap USDC. [Apa yang dilakukan depeg stablecoin pada pinjaman Aave Anda](/id/blog/depeg-stablecoin-aave) membahas hal ini.
+
+**Tata kelola mengubah aturan.** Setelah eksploitasi dompet panas Binance pada 29 Oktober 2026, Aave membekukan 175 reserve V3. Selama sebuah reserve dibekukan, tidak ada yang bisa disetor, jadi satu-satunya cara menaikkan faktor kesehatan adalah melunasi. Pada 10 November 2026 sebuah proposal meminta pembekuan rsETH, osETH, LBTC, tBTC, dan rETH di Ethereum Core. Proposal itu belum dieksekusi pada 15 November 2026. [Mengapa penarikan atau pinjaman Aave gagal](/id/blog/mengapa-penarikan-atau-pinjaman-aave-gagal) mendaftar apa yang diblokir pembekuan.
+
+Ketika faktor kesehatan benar-benar melewati 1, likuidator boleh melunasi hingga setengah utang, atau seluruhnya jika faktor kesehatan sudah di 0,95 atau lebih rendah atau salah satu sisi bernilai kurang dari US$2.000. Di kategori "ETH correlated", bonus likuidator adalah 1%. Pada loop sepuluh kali, 1% dari setengah utang sekitar 4,5% dari uang yang Anda tanamkan. [Cara kerja likuidasi Aave](/id/blog/cara-kerja-likuidasi-aave) memuat aturan lengkapnya.
+
+## Bagaimana cara membongkar loop?
+
+Ada dua jalan keluar, dengan biaya yang berbeda.
+
+**Menjual.** "Repay with collateral" (lunasi dengan jaminan) di aplikasi Aave, atau Repay atau Close pada sebuah alat, menukar jaminan menjadi aset utang pada harga pasar. Ini cepat, dan di sinilah diskon pasar akhirnya sampai kepada Anda. Pada Juli 2025 stETH turun 0,3% hingga 0,6% di bawah ETH; pada loop sepuluh kali itu berarti 3% hingga 6% dari uang Anda sendiri. Kuotasi terendah yang kami sampel di pool Curve stETH pada Juni 2022 adalah 0,931 ETH per stETH. Membongkar loop sepuluh kali pada harga itu akan menghabiskan sekitar dua pertiga ekuitasnya.
+
+**Menebus.** Penarikan Lido membayar nilai tukar penuh. Pada 15 November 2026 Lido memperkirakan sekitar 27,6 jam untuk hingga 1.000 stETH dan sekitar 4,2 hari untuk 50.000. Tetapi wstETH harus keluar dari posisi lebih dulu, yang tidak bisa dilakukan loop tanpa melunasi utang, jadi penebusan berjalan dalam langkah kecil atau dengan dana lain. Pada Juli 2025 antrean keluar validator melewati delapan hari.
+
+Karena itu loop mudah dimasuki dan bisa mahal untuk ditinggalkan, tepat pada hari-hari ketika Anda ingin keluar.
+
+## Alat apa yang membangun loop dalam satu transaksi?
+
+| Alat           | Fungsinya                                                                    | Dompet                                           | Biaya yang disebutkan                                |
+| -------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------- |
+| Aave app (V3)  | Tanpa loop. Repay with collateral, collateral swap, dan debt swap            | Dompet Anda sendiri                              | Tidak disebutkan                                     |
+| Aave V4        | Perintah leverage di API; belum diaktifkan di Aave Pro pada 15 November 2026 | Dompet Anda sendiri                              | Swap: 0,15% atau 0,25%, plus 0,05% untuk flash loan  |
+| DeFi Saver     | Leveraged Create, Boost, Repay, dan Close di Aave V3, Aave V4, dan Morpho    | Create dan Close membutuhkan dompet pintar Safe  | 0,01%, 0,10%, atau 0,25% dari swap, menurut pasangan |
+| Contango       | Loop satu klik di Aave, Morpho, dan pasar lain                               | Contango mengelola akunnya; posisinya berupa NFT | 0,05% atau 0,25% dari perubahan ukuran               |
+| Fluid Multiply | Loop di vault milik Fluid sendiri, bukan di Aave atau Morpho                 | Tidak disebutkan                                 | Tidak disebutkan                                     |
+| Morpho app     | Tidak ditemukan fitur leverage                                               | Dompet Anda sendiri                              | Tidak ada                                            |
+| Summer.fi      | Dinonaktifkan                                                                | Tidak ada                                        | Tidak ada                                            |
+
+Satu hal praktis: ketika sebuah alat menyimpan posisi di dompet pintar, faktor kesehatan milik alamat dompet itu, bukan milik dompet yang Anda pakai untuk menandatangani. Tracker atau peringatan harus memantau alamat yang memegang pinjaman. [Alternatif DeFi Saver](/id/blog/alternatif-defi-saver) membandingkan alat yang juga dapat melunasi untuk Anda.
+
+## Apakah looping di Morpho berbeda?
+
+Dalam tiga hal.
+
+- **Satu angka.** Pasar Morpho punya satu batas, yaitu LLTV, yang sekaligus menjadi pinjaman maksimum dan garis awal likuidasi. Tidak ada yang mencegah Anda membuka posisi tepat di batas itu.
+- **Batas lebih tinggi.** Pasar wstETH/WETH terbesar di Ethereum punya LLTV 96,5% (US$51,1 juta dipinjam dengan bunga 2,20% pada 15 November 2026), dan satu lagi 94,5% (US$13,4 juta). Itu memungkinkan leverage 28,6 dan 18,2 kali.
+- **Tanpa setengah langkah.** Likuidator dapat melunasi seluruh utang dalam satu transaksi. Bonusnya mengikuti LLTV: sekitar 1,06% pada 96,5% dan 1,68% pada 94,5%.
+
+Pasar-pasar ini juga menentukan harga wstETH dari nilai tukarnya, bukan dari pasar. Setiap pasar Morpho punya oracle sendiri, dipilih saat pasar dibuat, jadi periksa sebelum Anda melakukan loop. [Panduan faktor kesehatan Morpho](/id/blog/faktor-kesehatan-morpho) dan [cara kerja likuidasi Morpho](/id/blog/cara-kerja-likuidasi-morpho) menjelaskan sisanya.
+
+## Dapatkah peringatan melindungi sebuah loop?
+
+Tergantung di mana Anda menjalankannya.
+
+Loop di batas pinjaman berada di faktor kesehatan sekitar 1,02. Tidak ada peringatan yang membantu di sana: satu pembaruan oracle dapat melewati 1 sebelum pesan apa pun tiba. Loop dengan margin berbeda. Pada leverage lima kali di kategori "ETH correlated", faktor kesehatannya 1,19, dan hal-hal yang menggerusnya, yaitu bunga dan selisih suku bunga yang berubah perlahan, butuh hari atau minggu.
+
+Tokenping membaca faktor kesehatan Anda dari chain setiap 5 menit dan, selama berada di bawah ambang batas Anda, mengirim pesan setiap 15 menit lewat Signal, Telegram, atau email.
+
+- **Di Aave** ambang batasnya berkisar dari 1,1 sampai 10. Itu cocok untuk loop staking hingga sekitar leverage tujuh kali, yang faktor kesehatannya masih di atas 1,1.
+- **Di Morpho** ambang batasnya bisa turun sampai 1,02, karena posisi dengan LLTV tinggi berada lebih rendah.
+
+1. Buka [dasbor Aave](/id/aave) atau [dasbor Morpho](/id/morpho) dan hubungkan dompet yang memegang loop. Melihat posisi Anda tidak perlu membayar.
+2. Bayar akses peringatan (<AlertPrice />, dalam USDC di Arbitrum One) dan masuk dengan menandatangani sebuah pesan.
+3. Atur ambang batas sedikit di atas level tempat Anda akan bertindak, dan tekan **Kirim tes**.
+
+[Cara mengatur peringatan faktor kesehatan](/id/blog/cara-mengatur-peringatan-faktor-kesehatan-aave) membahas setiap langkah. Peringatan memberi tahu Anda; ia tidak melunasi. Jika Anda ingin melihat posisi tanpa peringatan, [pemantau faktor kesehatan Aave](/id/blog/pantau-faktor-kesehatan-aave) membandingkan tracker yang ada.
+
+## Sumber
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) dan [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) di Ethereum, dibaca pada blok 26419304, dengan Pool di [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) dan [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD): kategori E-Mode, suku bunga pinjaman, harga, dan tanggal jatuh tempo PT (diakses 15 November 2026)
+- [Lido API: APR stETH](https://eth-api.lido.fi/v1/protocol/steth/apr/last) dan [perkiraan waktu penarikan](https://wq-api.lido.fi/v2/request-time/calculate?amount=1000) (diakses 15 November 2026)
+- [Ethena API: imbal hasil protokol dan staking](https://ethena.fi/api/yields/protocol-and-staking-yield) (diakses 15 November 2026)
+- [aave-dao/aave-price-feeds](https://github.com/aave-dao/aave-price-feeds/blob/main/src/contracts/README.md): cara kerja adaptor harga nilai tukar berbatas, stablecoin, dan PT (diakses 15 November 2026)
+- [Tata kelola Aave: pembaruan price feed sUSDe dan USDe](https://governance.aave.com/t/arfc-susde-and-usde-price-feed-update/20495) dan [oracle risiko Ethena USDe](https://governance.aave.com/t/arfc-ethena-usde-risk-oracle-and-automated-freeze-guardian/23303): USDe dihargai sebagai USDT, dan harga Binance 10 Oktober 2025 (diakses 15 November 2026)
+- [Tata kelola Aave: post-mortem, ketidakselarasan nilai tukar pada wstETH](https://governance.aave.com/t/post-mortem-exchange-rate-misallignment-on-wsteth-core-and-prime-instances/24269) (diakses 15 November 2026)
+- [Tata kelola Aave: pembekuan reserve setelah eksploitasi 29 Oktober 2026](https://governance.aave.com/t/25954), [reposisi Aave V3 Core](https://governance.aave.com/t/26191) dan [konsolidasi E-Mode Ethena](https://governance.aave.com/t/26304) (diakses 15 November 2026)
+- [Galaxy Research: mengapa antrean unstaking ETH membengkak](https://www.galaxy.com/insights/research/why-eth-unstaking-queue-swelled) dan [The Block: antrean keluar validator](https://www.theblock.co/post/364436/ethereum-validator-exit-queue-reaches-highest-point-ever): suku bunga pinjaman Juli 2025 dan diskon stETH (diakses 15 November 2026)
+- [LiquidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/LiquidationLogic.sol), aave-dao/aave-v3-origin: faktor penutupan dan bonus E-Mode (diakses 15 November 2026)
+- [Dokumentasi Aave: fitur swap](https://aave.com/docs/aave-v3/smart-contracts/swap-features), [biaya swap Aave V4](https://aave.com/docs/aave-v4/tools/swaps) dan [alat MCP Aave](https://aave.com/docs/mcp/tools): repay with collateral dan perintah leverage V4 (diakses 15 November 2026)
+- [Bantuan DeFi Saver: Boost dan Repay](https://help.defisaver.com/features/boost-and-repay), [Leveraged Create dan Close](https://help.defisaver.com/features/leveraged-create-and-close) dan [biaya](https://help.defisaver.com/general/what-is-defi-saver/defi-saver-fees) (diakses 15 November 2026)
+- [Dokumentasi Contango: biaya](https://docs.contango.xyz/basics/key-features/fees) dan [FAQ](https://docs.contango.xyz/resources/faq) (diakses 15 November 2026)
+- [Panduan Fluid: Multiply](https://fluid.guides.instadapp.io/user-guides/multiply-on-fluid) dan [Summer.fi](https://summer.fi) (diakses 15 November 2026)
+- [Morpho API](https://api.morpho.org/graphql): pasar wstETH/WETH yang terdaftar; [dokumentasi Morpho: likuidasi](https://docs.morpho.org/learn/concepts/liquidation) dan [bantuan Morpho: fitur aplikasi](https://help.morpho.org/en/collections/14730095-morpho-app-features) (diakses 15 November 2026)
+
+_Konten edukasi, bukan nasihat keuangan. Peringatan mengurangi risiko, tetapi tidak mencegah likuidasi._
