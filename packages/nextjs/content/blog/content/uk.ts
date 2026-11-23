@@ -32,6 +32,7 @@ import WrappedBitcoinAaveCollateral from "~~/content/blog/uk/wrapped-bitcoin-yak
 import HowAaveLiquidationWorks from "~~/content/blog/uk/yak-pratsiuie-likvidatsiia-na-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/uk/yak-pratsiuie-likvidatsiia-na-morpho.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/uk/yak-unyknuty-likvidatsii-na-aave.mdx";
+import HowToBorrowOnAave from "~~/content/blog/uk/yak-vziaty-pozyku-na-aave.mdx";
 import AaveMarketWindDown from "~~/content/blog/uk/zakryttia-rynku-aave.mdx";
 
 /** The body of every uk post, by its slug. Only the uk post pages load this. */
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-spovishchennia-pro-likvidatsiiu": MorphoLiquidationAlerts,
   "aave-looping-poiasnennia": AaveLooping,
   "monitorynh-aave-health-factor": AaveHealthFactorMonitor,
+  "yak-vziaty-pozyku-na-aave": HowToBorrowOnAave,
 };

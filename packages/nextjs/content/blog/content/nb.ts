@@ -26,6 +26,7 @@ import AaveHealthFactorAlertSetup from "~~/content/blog/nb/sett-opp-aave-health-
 import ShortFiatWithAave from "~~/content/blog/nb/shorte-fiatvaluta-med-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/nb/slik-fungerer-likvidasjon-pa-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/nb/slik-fungerer-likvidasjon-pa-morpho.mdx";
+import HowToBorrowOnAave from "~~/content/blog/nb/slik-laner-du-pa-aave.mdx";
 import StablecoinDepegAave from "~~/content/blog/nb/stablecoin-depeg-pa-aave.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/nb/tokeniserte-aksjer-som-sikkerhet.mdx";
 import SafeAaveHealthFactor from "~~/content/blog/nb/trygg-aave-health-factor.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-likvidasjonsvarsler": MorphoLiquidationAlerts,
   "aave-looping-forklart": AaveLooping,
   "overvak-aave-health-factor": AaveHealthFactorMonitor,
+  "slik-laner-du-pa-aave": HowToBorrowOnAave,
 };

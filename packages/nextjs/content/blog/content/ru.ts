@@ -12,6 +12,7 @@ import AaveLiquidationAlertTools from "~~/content/blog/ru/instrumenty-opoveshche
 import AvoidAaveLiquidation from "~~/content/blog/ru/kak-izbezhat-likvidatsii-na-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/ru/kak-rabotaet-likvidatsiya-na-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/ru/kak-rabotaet-likvidatsiya-na-morpho.mdx";
+import HowToBorrowOnAave from "~~/content/blog/ru/kak-vzyat-zaym-na-aave.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/ru/komu-nuzhny-opoveshcheniya-health-factor.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/ru/likvidirovali-na-aave-ili-morpho-chto-delat.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/ru/monitoring-aave-health-factor.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-uvedomleniya-o-likvidatsii": MorphoLiquidationAlerts,
   "aave-looping-obyasnenie": AaveLooping,
   "monitoring-aave-health-factor": AaveHealthFactorMonitor,
+  "kak-vzyat-zaym-na-aave": HowToBorrowOnAave,
 };

@@ -12,6 +12,7 @@ import AaveMarketWindDown from "~~/content/blog/es/cierre-de-mercados-aave.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/es/como-evitar-la-liquidacion-en-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/es/como-funciona-la-liquidacion-en-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/es/como-funciona-la-liquidacion-en-morpho.mdx";
+import HowToBorrowOnAave from "~~/content/blog/es/como-pedir-prestado-en-aave.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/es/configurar-alertas-factor-de-salud-aave.mdx";
 import StablecoinDepegAave from "~~/content/blog/es/depeg-de-stablecoin-y-aave.mdx";
 import AaveEMode from "~~/content/blog/es/e-mode-de-aave.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "alertas-de-liquidacion-morpho": MorphoLiquidationAlerts,
   "looping-en-aave": AaveLooping,
   "monitor-factor-de-salud-aave": AaveHealthFactorMonitor,
+  "como-pedir-prestado-en-aave": HowToBorrowOnAave,
 };

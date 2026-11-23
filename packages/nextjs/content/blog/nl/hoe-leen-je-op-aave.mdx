@@ -1,0 +1,134 @@
+export const meta = {
+  slug: "hoe-leen-je-op-aave",
+  title: "Hoe leen je op Aave: stappenplan voor je eerste lening",
+  description:
+    "Hoe leen je op Aave in zes stappen: wat je kunt storten en lenen, wat een eerste lening aan gas en rente kost en hoe je aflost.",
+  h1: "Hoe leen je op Aave: stap voor stap, met wat een eerste lening kost",
+  publishedAt: "2026-11-23",
+  primaryQuestion: "Hoe leen ik op Aave, en wat kost een eerste lening?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-23",
+};
+
+<ShortAnswer>
+  Om te lenen op Aave verbind je een wallet op app.aave.com, stort je een asset zoals ETH of WBTC als onderpand en leen
+  je ertegen tot de loan-to-value-limiet, die voor WETH op Ethereum 81% is. Er is geen kredietcheck, geen looptijd en
+  geen aflossingsschema: de lening blijft open zolang de health factor boven 1 ligt. Op 23 november 2026 kostte lenen
+  van USDC op Ethereum 3,73% per jaar tegen een variabele rente, en de transacties van een eerste lening kostten
+  ongeveer $0,78 aan gas bij de mediane kosten van die dag. Stablecoins geven voorlopig geen leencapaciteit: USDC en
+  USDT hebben een loan-to-value van 0.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Laatst gecontroleerd: 23 november 2026.** Limieten, rentes en gaskosten zijn op die datum van de chain gelezen. De
+stappen volgen de helppagina's van Aave, en de knopnamen komen uit de openbare broncode van de Aave-app van dezelfde
+dag. Tokenping, dat deze gids publiceert, is een health factor-alertdienst voor Aave en Morpho die je een bericht stuurt
+via Signal, Telegram of e-mail; het leent niet uit en beheert geen geld.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/how-to-borrow-on-aave.md */}
+
+## Wat heb je nodig om op Aave te lenen?
+
+Drie dingen: een wallet, een asset om als onderpand te storten en een beetje van het gastoken van het netwerk (ETH op Ethereum, Arbitrum en Base).
+
+Een Aave-lening is overgecollateraliseerd. Je stort meer waarde dan je leent, en dat onderpand komt in de plaats van de kredietscore waar een bank naar zou vragen. De FAQ van Aave noemt het protocol permissionless, dus iedereen mag het gebruiken. [Leningen met crypto als onderpand](/nl/blog/leningen-met-crypto-als-onderpand) legt uit waarom mensen zo lenen in plaats van te verkopen.
+
+In de contracten staat geen minimumbedrag: een storting of een lening moet alleen groter dan nul zijn. Kleine leningen hebben een addertje. Is het onderpand of de schuld minder dan $2.000 waard, dan mag een liquidatie de hele schuld in één keer aflossen.
+
+Je kiest ook een markt. Elk netwerk heeft een eigen Aave V3-markt met eigen limieten, rentes en health factor, en de gaskosten verschillen een factor tien of meer (zie de kosten hieronder).
+
+## Wat kun je vandaag storten en lenen op Aave?
+
+Dit zijn de belangrijkste assets op drie Aave V3-markten, gelezen op 23 november 2026. Het percentage achter een onderpand is de loan-to-value (LTV), het deel van de waarde dat je mag lenen.
+
+| Markt         | Onderpand dat leencapaciteit geeft        | Stablecoins die je kunt lenen, met de variabele rente per jaar |
+| ------------- | ----------------------------------------- | -------------------------------------------------------------- |
+| Ethereum Core | WETH 81%, wstETH 79%, WBTC 81%, cbBTC 81% | USDC 3,73%, USDT 3,95%, GHO 4,50%                              |
+| Arbitrum      | WETH 81%, wstETH 75%, WBTC 78%            | USDC 5,49%, USDT0 3,51%, GHO 6,58%                             |
+| Base          | WETH 81%, wstETH 75%, cbBTC 81%           | USDC 5,42%, GHO 7,01%                                          |
+
+Twee dingen in deze tabel zijn ongewoon en kunnen veranderen.
+
+- **Stablecoins zijn voorlopig geen onderpand.** Na de exploit van 29 okt 2026 zette Aave de LTV van USDC, USDT en USDT0 op 0. Je kunt ze nog steeds storten om rente te verdienen en je kunt ze lenen, maar ze geven geen leencapaciteit. De risicodienstverlener van Aave schreef op 2 nov 2026 dat herstel de volgende stap was die hij zou overwegen, zonder datum. Op 23 november 2026 stonden ze nog op 0.
+- **Veel kleinere assets zijn bevroren.** Op Ethereum Core waren 36 van de 68 reserves bevroren, wat nieuwe stortingen en nieuwe leningen ervan blokkeert. Geen van de assets in de tabel is bevroren. [Waarom opnemen of lenen op Aave mislukt](/nl/blog/waarom-opnemen-of-lenen-op-aave-mislukt) somt op wat een bevriezing blokkeert.
+
+wstETH kun je alleen lenen binnen [E-Mode](/nl/blog/aave-e-mode-uitgelegd), en GHO kun je lenen maar nooit als onderpand gebruiken. Wil je lenen tegen Bitcoin, lees dan eerst [wrapped Bitcoin als onderpand op Aave](/nl/blog/wrapped-bitcoin-als-onderpand-op-aave).
+
+## Hoe leen je op Aave, stap voor stap?
+
+1. **Verbinden.** Open app.aave.com, druk op "Connect Wallet" en kies je wallet. Kies het netwerk onder "Select market".
+2. **Onderpand storten.** Zoek de asset in "Assets to supply" en druk op "Supply". Een token heeft eerst jouw goedkeuring nodig, als transactie of, waar het token dat ondersteunt, als ondertekend bericht dat geen gas kost. ETH zelf heeft geen goedkeuring nodig. Vul het bedrag in, druk op de knop "Supply" en bevestig in de wallet.
+3. **Controleer de onderpandschakelaar.** De asset staat nu onder "Your supplies". De eerste keer dat je een asset stort die onderpand kan zijn, zet Aave die zelf aan als onderpand.
+4. **Open het leenvenster.** Zoek in "Assets to borrow" de asset die je wilt en druk op "Borrow". Het venster toont "Available to borrow" en je health factor voor en na de lening.
+5. **Kies het bedrag.** De knop Max biedt 99% van je limiet aan, niet alles. Komt de health factor door de lening onder 1,5, dan toont de app een waarschuwing en moet je "I acknowledge the risks involved." aanvinken voordat de knop werkt.
+6. **Bevestigen.** Druk op de knop "Borrow" en bevestig in de wallet. De tokens komen in je wallet en de rente begint op te lopen.
+
+## Hoeveel kun je lenen, en wat kost het?
+
+De limiet is de waarde van het onderpand maal de LTV. Liquidatie begint later, bij de liquidatiedrempel, die voor WETH op Ethereum 84% is. Het verschil tussen 81% en 84% is het enige wat een lening op de limiet van een liquidatie scheidt.
+
+Hier staat 1 WETH gestort op Ethereum Core tegen de prijs die de oracle van Aave op 23 november 2026 gaf, $1.781,15, met USDC lenen tegen 3,73% per jaar.
+
+| Lening         | Schuld        | Health factor | ETH-prijs die liquideert       | Rente voor één jaar tegen die rentevoet |
+| -------------- | ------------- | ------------- | ------------------------------ | --------------------------------------- |
+| Half de limiet | 721,40 USDC   | 2,07          | $858,77, een daling van 51,8%  | 26,92 USDC                              |
+| De limiet      | 1.442,81 USDC | 1,04          | $1.717,54, een daling van 3,6% | 53,85 USDC                              |
+
+De [gids over de Aave health factor](/nl/blog/aave-health-factor-uitgelegd) legt het getal in de derde kolom uit, en [de gids over de Aave-liquidatieprijs](/nl/blog/aave-liquidatieprijs) heeft een calculator voor je eigen cijfers.
+
+De kosten zijn deze:
+
+- **Rente.** De rente is alleen variabel en beweegt mee met hoeveel van de pool is geleend. De app toont haar samengesteld, dus 3,73% verschijnt als 3,80%. [De leenrentes van Aave kunnen pieken](/nl/blog/aave-rente) binnen uren.
+- **Protocolkosten.** De FAQ van Aave noemt alleen netwerkgas als kostenpost van het gebruik van het protocol. Het aandeel van Aave, de reserve factor, wordt van de rente afgehaald die leners betalen en komt er niet bovenop.
+- **Gas.** Een eerste lening met een token als onderpand is vijf transacties: goedkeuren, storten, lenen, en later goedkeuren en aflossen.
+
+| Netwerk  | Gas voor die vijf transacties                                                 |
+| -------- | ----------------------------------------------------------------------------- |
+| Ethereum | Ongeveer $0,78 bij de mediane kosten over 24 uur; ongeveer $4,85 bij 3,7 gwei |
+| Base     | Ongeveer $0,06                                                                |
+| Arbitrum | Ongeveer $0,03                                                                |
+
+## Bestaat er een Aave-lening zonder onderpand?
+
+Niet voor een gewone lener. De documentatie van Aave zegt dat posities altijd overgecollateraliseerd zijn. Twee functies worden soms beschreven als leningen zonder onderpand, en geen van beide is dat in de gewone zin.
+
+- **Flash loans** laten een smart contract zonder onderpand lenen als het het bedrag en een vergoeding van 0,05% terugbetaalt voordat dezelfde transactie eindigt. Anders wordt de hele transactie ongedaan gemaakt. De FAQ van Aave noemt ze een functie voor ontwikkelaars.
+- **Credit delegation** laat iemand die onderpand heeft gestort een ander adres toestaan ertegen te lenen. De lener zet niets in, maar de lening is toch gedekt, door het onderpand van de ander.
+
+## Hoe los je een Aave-lening af en krijg je je onderpand terug?
+
+Wanneer je maar wilt. De FAQ van Aave zegt dat er geen vaste termijn is om een lening terug te betalen, en dat je op elk moment een deel of alles kunt aflossen.
+
+Druk onder "Your borrows" op "Repay". Waar de markt het aanbiedt, laat "Repay with" je betalen met je walletsaldo of met je gestorte onderpand. Aflossen met onderpand wisselt het voor je om in één transactie en rekent een swapvergoeding van 0,15% of 0,25%.
+
+Kies je vanuit de wallet Max, dan lost dat de hele schuld af, inclusief de rente die opliep terwijl je klikte, zodat er niets achterblijft. Heeft je wallet minder dan de schuld, dan blijft er een kleine positie open. Is de schuld weg, druk dan onder "Your supplies" op "Withdraw" om het onderpand op te nemen.
+
+Aflossen werkt ook als een reserve bevroren is.
+
+## Wat verandert er als je leent op Aave V4?
+
+Aave V4 gebruik je via Aave Pro op pro.aave.com. Je stort in een Spoke en kunt alleen lenen tegen onderpand in diezelfde Spoke, dus elke Spoke waar je een lening hebt heeft een eigen health factor. Je leenrente bevat ook een risicopremie die afhangt van de kwaliteit van je onderpand. De risicodienstverlener van Aave schreef op 2 nov 2026 dat dezelfde stablecoins ook op V4 een onderpandfactor van 0 hebben. [Aave V4 tegenover V3](/nl/blog/aave-v4-vs-v3-verschillen) behandelt de verschillen.
+
+## Hoe voorkom je dat een eerste lening wordt geliquideerd?
+
+Leen minder dan de app toestaat. De helppagina van Aave zegt dat er geen universeel veilige health factor bestaat, en de FAQ noemt "boven 2" als voorbeeld van een ruime marge. De app zelf markeert een health factor onder 1,1 in rood en een van 3 of meer in groen. [Wat een veilige Aave health factor is](/nl/blog/veilige-aave-health-factor) loopt de getallen door voor elk soort onderpand.
+
+Drie dingen veranderen de health factor nadat je hebt geleend: de prijs van je onderpand, de rente die aan je schuld wordt toegevoegd en wijzigingen die de governance van Aave in de parameters aanbrengt. Bij 1 lost een liquidator een deel of alles van de schuld af en neemt onderpand ter waarde van dat bedrag plus een bonus, die voor WETH 5% is. [Hoe liquidatie op Aave werkt](/nl/blog/hoe-werkt-liquidatie-op-aave) geeft de details.
+
+De leengids van Aave eindigt met een stap "Monitor Health Factor", en de helppagina's beschrijven geen bericht van Aave als het getal daalt. Bepaal dus op de dag dat je leent hoe je het in de gaten houdt. [Aave health factor-monitors](/nl/blog/aave-health-factor-monitor) vergelijkt de trackers. Het [Aave-dashboard](/nl/aave) van Tokenping toont je health factor in elke markt zodra je de wallet verbindt, wat geen betaling vraagt, en de alerts (<AlertPrice />, in USDC op Arbitrum One) sturen je een bericht via Signal, Telegram of e-mail zolang de health factor onder de drempel ligt die je instelt. [Hoe je een health factor-alert instelt](/nl/blog/aave-health-factor-alert-instellen) behandelt de stappen. Een alert waarschuwt je; hij lost niet af.
+
+## Bronnen
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) en [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) op Ethereum op blok 26478577, met de Pools op [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD) op blok 526838710 en [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) op blok 61278104: limieten, rentes, bevroren reserves, prijzen en het gas dat recente transacties gebruikten (geraadpleegd op 23 november 2026)
+- [Aave help: tokens storten](https://aave.com/help/supplying/supply-tokens), [onderpandschakelaar](https://aave.com/help/supplying/toggle-collateral-status), [tokens lenen](https://aave.com/help/borrowing/borrow-tokens), [tokens aflossen](https://aave.com/help/borrowing/repay-tokens), [tokens opnemen](https://aave.com/help/supplying/withdraw-tokens) en [liquidaties](https://aave.com/help/borrowing/liquidations) (geraadpleegd op 23 november 2026)
+- [Aave FAQ](https://aave.com/faq): geen vaste aflossingstermijn, goedkeuringen, kosten, flash loans en het voorbeeld van de health factor (geraadpleegd op 23 november 2026)
+- [aave/interface](https://github.com/aave/interface): knop- en labelnamen, het Max-bedrag van 99%, de waarschuwing onder 1,5 en de kleuren van de health factor (geraadpleegd op 23 november 2026)
+- [ValidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/ValidationLogic.sol) en [SupplyLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/SupplyLogic.sol), aave-dao/aave-v3-origin: de controles bij een storting en een lening, en onderpand dat bij de eerste storting wordt aangezet (geraadpleegd op 23 november 2026)
+- [Aave docs: Pool](https://aave.com/docs/aave-v3/smart-contracts/pool), [V3-overzicht](https://aave.com/docs/aave-v3/overview), [Aave 101](https://aave.com/docs/aave-101) en [wrapped token gateway](https://aave.com/docs/aave-v3/smart-contracts/wrapped-token-gateway): alleen variabele rente, overgecollateraliseerde posities en ETH storten (geraadpleegd op 23 november 2026)
+- [Aave governance: reactie op de exploit van 29 okt 2026](https://governance.aave.com/t/25954): de bevriezing, het terugdraaien ervan en de stablecoins die op een LTV van 0 bleven (geraadpleegd op 23 november 2026)
+- [Aave docs: flash loans](https://aave.com/docs/aave-v3/guides/flash-loans) en [credit delegation](https://aave.com/docs/aave-v3/guides/credit-delegation) (geraadpleegd op 23 november 2026)
+- [Aave docs: swapfuncties](https://aave.com/docs/aave-v3/smart-contracts/swap-features): aflossen met onderpand en de swapvergoedingen ervan (geraadpleegd op 23 november 2026)
+- [Aave docs: V4](https://aave.com/docs/aave-v4), [V4-posities](https://aave.com/docs/aave-v4/positions) en [Aave Pro](https://aave.com/pro): Spokes, één health factor per Spoke en de risicopremie (geraadpleegd op 23 november 2026)
+
+_Educatieve inhoud, geen financieel advies. Alerts verkleinen het risico, maar voorkomen geen liquidatie._

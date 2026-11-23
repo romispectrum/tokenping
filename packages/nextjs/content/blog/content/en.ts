@@ -16,6 +16,7 @@ import CryptoBackedLoans from "~~/content/blog/crypto-backed-loans.mdx";
 import DefiSaverAlternatives from "~~/content/blog/defi-saver-alternatives.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/how-aave-liquidation-works.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/how-morpho-liquidation-works.mdx";
+import HowToBorrowOnAave from "~~/content/blog/how-to-borrow-on-aave.mdx";
 import IsDefiLendingSafe from "~~/content/blog/is-defi-lending-safe.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/liquidated-on-aave-or-morpho-what-now.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/liquidation-alert-telegram.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-liquidation-alerts": MorphoLiquidationAlerts,
   "aave-looping": AaveLooping,
   "aave-health-factor-monitor": AaveHealthFactorMonitor,
+  "how-to-borrow-on-aave": HowToBorrowOnAave,
 };

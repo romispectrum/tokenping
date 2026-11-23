@@ -106,6 +106,7 @@ export const RELATED_SLUGS: Record<string, readonly string[]> = {
   ],
   "crypto-backed-loans": [
     "aave-health-factor",
+    "how-to-borrow-on-aave",
     "short-fiat-with-aave",
     "how-aave-liquidation-works",
     "safe-aave-health-factor",
@@ -274,6 +275,13 @@ export const RELATED_SLUGS: Record<string, readonly string[]> = {
     "aave-liquidation-alert-tools",
     "aave-health-factor-alert-setup",
     "aave-looping",
+  ],
+  "how-to-borrow-on-aave": [
+    "aave-health-factor",
+    "safe-aave-health-factor",
+    "aave-interest-rates",
+    "aave-health-factor-alert-setup",
+    "crypto-backed-loans",
   ],
 };
 

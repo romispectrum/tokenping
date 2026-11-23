@@ -13,6 +13,7 @@ import AaveMarketWindDown from "~~/content/blog/de/aave-markt-abwicklung.mdx";
 import AaveV4VsV3 from "~~/content/blog/de/aave-v4-vs-v3-unterschiede.mdx";
 import AaveVsMorpho from "~~/content/blog/de/aave-vs-morpho-vergleich.mdx";
 import AaveInterestRates from "~~/content/blog/de/aave-zinssaetze.mdx";
+import HowToBorrowOnAave from "~~/content/blog/de/auf-aave-kredit-aufnehmen.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/de/auf-aave-oder-morpho-liquidiert-was-jetzt.mdx";
 import DefiSaverAlternatives from "~~/content/blog/de/defi-saver-alternativen.mdx";
 import ShortFiatWithAave from "~~/content/blog/de/fiat-short-mit-aave-kredit.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-liquidationswarnungen": MorphoLiquidationAlerts,
   "aave-looping-erklaert": AaveLooping,
   "aave-health-factor-ueberwachen": AaveHealthFactorMonitor,
+  "auf-aave-kredit-aufnehmen": HowToBorrowOnAave,
 };

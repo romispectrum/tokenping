@@ -1,0 +1,131 @@
+export const meta = {
+  slug: "sa-lanar-du-pa-aave",
+  title: "Så lånar du på Aave: en guide steg för steg",
+  description:
+    "Så lånar du på Aave i sex steg: vad du kan sätta in och låna i dag, vad ett första lån kostar i gas och ränta och hur du betalar tillbaka det.",
+  h1: "Så lånar du på Aave: steg för steg och vad ett första lån kostar",
+  publishedAt: "2026-11-23",
+  primaryQuestion: "Hur lånar jag på Aave, och vad kostar ett första lån?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-23",
+};
+
+<ShortAnswer>
+  Så lånar du på Aave: du ansluter en plånbok på app.aave.com, sätter in en tillgång som ETH eller WBTC som säkerhet och
+  lånar mot den upp till dess belåningsgrad (LTV), som är 81 % för WETH på Ethereum. Det finns ingen kreditprövning,
+  ingen lånetid och ingen betalningsplan: lånet förblir öppet så länge health factor ligger över 1. Den 23 november 2026
+  kostade det 3,73 % per år med rörlig ränta att låna USDC på Ethereum, och transaktionerna i ett första lån kostade
+  cirka 0,78 $ i gas med den dagens medianavgifter. Stablecoins ger tills vidare ingen belåningskraft: USDC och USDT har
+  en belåningsgrad på 0.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Senast kontrollerad: 23 november 2026.** Gränser, räntor och gaskostnader lästes från kedjan det datumet. Stegen följer Aaves hjälpsidor, och knappnamnen kommer från Aave-appens öppna källkod samma dag. Tokenping, som publicerar den här guiden, är en tjänst för health factor-larm för Aave och Morpho som skickar meddelanden till dig via Signal, Telegram eller e-post; den ger inga lån och förvarar inga medel.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/how-to-borrow-on-aave.md */}
+
+## Vad behöver du innan du lånar på Aave?
+
+Tre saker: en plånbok, en tillgång att sätta in som säkerhet och lite av nätverkets gastoken (ETH på Ethereum, Arbitrum och Base).
+
+Ett Aave-lån är översäkrat. Du sätter in mer värde än du lånar, och säkerheten ersätter den kreditscore som en bank skulle be om. Aaves FAQ kallar protokollet permissionless, alltså öppet för alla. [Lån med krypto som säkerhet](/sv/blog/lan-med-krypto-som-sakerhet) förklarar varför man lånar på det sättet i stället för att sälja.
+
+Det finns inget minimibelopp i kontrakten: en insättning eller ett lån måste bara vara större än noll. Små lån har en hake. När säkerheten eller skulden är värd mindre än 2 000 $ kan en likvidation betala tillbaka hela skulden på en gång.
+
+Du väljer också marknad. Varje nätverk har sin egen Aave V3-marknad med egna gränser, räntor och health factor, och gaskostnaden skiljer sig med en faktor tio eller mer (se kostnaderna nedan).
+
+## Vad kan du sätta in och låna på Aave i dag?
+
+Det här är de viktigaste tillgångarna på tre Aave V3-marknader, avlästa den 23 november 2026. Procenttalet efter en säkerhet är dess belåningsgrad (LTV), den andel av värdet du får låna.
+
+| Marknad       | Säkerhet som ger belåningskraft               | Stablecoins du kan låna, med rörlig ränta per år |
+| ------------- | --------------------------------------------- | ------------------------------------------------ |
+| Ethereum Core | WETH 81 %, wstETH 79 %, WBTC 81 %, cbBTC 81 % | USDC 3,73 %, USDT 3,95 %, GHO 4,50 %             |
+| Arbitrum      | WETH 81 %, wstETH 75 %, WBTC 78 %             | USDC 5,49 %, USDT0 3,51 %, GHO 6,58 %            |
+| Base          | WETH 81 %, wstETH 75 %, cbBTC 81 %            | USDC 5,42 %, GHO 7,01 %                          |
+
+Två saker i tabellen är ovanliga och kan ändras.
+
+- **Stablecoins är tills vidare inte säkerhet.** Efter attacken den 29 oktober 2026 satte Aave belåningsgraden för USDC, USDT och USDT0 till 0. Du kan fortfarande sätta in dem för att tjäna ränta och du kan låna dem, men de ger ingen belåningskraft. Aaves riskleverantör skrev den 2 november 2026 att ett återställande var nästa steg man skulle överväga, och angav inget datum. De låg fortfarande på 0 den 23 november 2026.
+- **Många mindre tillgångar är frysta.** På Ethereum Core var 36 av 68 reserver frysta, vilket blockerar ny insättning och nytt lån av dem. Ingen av tillgångarna i tabellen är fryst. [Varför ett uttag eller lån på Aave misslyckas](/sv/blog/varfor-uttag-eller-lan-pa-aave-misslyckas) listar vad en frysning blockerar.
+
+wstETH kan bara lånas inom [E-Mode](/sv/blog/aave-e-mode-forklarad), och GHO kan lånas men aldrig användas som säkerhet. Om du tänker låna mot Bitcoin, läs först [wrapped Bitcoin som säkerhet på Aave](/sv/blog/wrapped-bitcoin-som-sakerhet-pa-aave).
+
+## Hur lånar du på Aave, steg för steg?
+
+1. **Anslut.** Öppna app.aave.com, tryck på ”Connect Wallet” (anslut plånbok) och välj din plånbok. Välj nätverk under ”Select market”.
+2. **Sätt in säkerhet.** Under ”Assets to supply” hittar du tillgången och trycker på ”Supply”. En token kräver först ditt godkännande, som ges som en transaktion eller, där token stöder det, som ett signerat meddelande som inte kostar någon gas. ETH i sig kräver inget godkännande. Ange beloppet, tryck på knappen ”Supply” och bekräfta i plånboken.
+3. **Kontrollera säkerhetsreglaget.** Tillgången visas nu under ”Your supplies”. Första gången du sätter in en tillgång som kan vara säkerhet slår Aave på den som säkerhet av sig självt.
+4. **Öppna lånefönstret.** Under ”Assets to borrow” hittar du tillgången du vill ha och trycker på ”Borrow”. Fönstret visar ”Available to borrow” och din health factor före och efter.
+5. **Välj belopp.** Knappen Max erbjuder 99 % av din gräns, inte hela. Om lånet skulle lämna health factor under 1,5 visar appen en varning och du måste kryssa i ”I acknowledge the risks involved.” innan knappen fungerar.
+6. **Bekräfta.** Tryck på knappen ”Borrow” och bekräfta i plånboken. Tokenen kommer till din plånbok och räntan börjar löpa.
+
+## Hur mycket kan du låna, och vad kostar det?
+
+Gränsen är säkerhetens värde gånger dess belåningsgrad. Likvidationen börjar senare, vid likvidationströskeln, som är 84 % för WETH på Ethereum. Glappet mellan 81 % och 84 % är allt som skiljer ett lån vid gränsen från en likvidation.
+
+Här är 1 WETH insatt på Ethereum Core till det pris som Aaves orakel gav den 23 november 2026, 1 781,15 $, med lån i USDC till 3,73 % per år.
+
+| Lån                | Skuld         | Health factor | ETH-pris som likviderar       | Ränta under ett år till den räntan |
+| ------------------ | ------------- | ------------- | ----------------------------- | ---------------------------------- |
+| Hälften av gränsen | 721,40 USDC   | 2,07          | 858,77 $, ett fall på 51,8 %  | 26,92 USDC                         |
+| Gränsen            | 1 442,81 USDC | 1,04          | 1 717,54 $, ett fall på 3,6 % | 53,85 USDC                         |
+
+[Guiden om Aave health factor](/sv/blog/aave-health-factor-forklarad) förklarar talet i tredje kolumnen, och [guiden om Aaves likvidationspris](/sv/blog/aave-likvidationspris) har en räknare för dina egna siffror.
+
+Kostnaderna är dessa:
+
+- **Ränta.** Räntan är bara rörlig och följer hur stor del av poolen som är utlånad. Appen visar den med ränta på ränta, så 3,73 % visas som 3,80 %. [Aaves låneräntor kan rusa](/sv/blog/aave-rantor) inom några timmar.
+- **Protokollavgifter.** Aaves FAQ nämner bara nätverksgas som kostnad för att använda protokollet. Aaves andel, reservfaktorn, tas ur räntan som låntagarna betalar och läggs inte ovanpå.
+- **Gas.** Ett första lån med en token som säkerhet är fem transaktioner: godkänna, sätta in, låna och senare godkänna och betala tillbaka.
+
+| Nätverk  | Gas för de fem transaktionerna                                              |
+| -------- | --------------------------------------------------------------------------- |
+| Ethereum | Cirka 0,78 $ med medianavgifterna över 24 timmar; cirka 4,85 $ vid 3,7 gwei |
+| Base     | Cirka 0,06 $                                                                |
+| Arbitrum | Cirka 0,03 $                                                                |
+
+## Finns det ett Aave-lån utan säkerhet?
+
+Inte för en vanlig låntagare. Aaves dokumentation säger att positioner alltid är översäkrade. Två funktioner beskrivs ibland som lån utan säkerhet, och ingen av dem är det i vardaglig mening.
+
+- **Flash loans** låter ett smart kontrakt låna utan säkerhet om det betalar tillbaka beloppet och en avgift på 0,05 % innan samma transaktion slutar. Annars görs hela transaktionen ogjord. Aaves FAQ kallar dem en funktion för utvecklare.
+- **Credit delegation** låter någon som har satt in säkerhet tillåta en annan adress att låna mot den. Låntagaren ställer inget själv, men lånet har ändå en säkerhet, nämligen den andra personens.
+
+## Hur betalar du tillbaka ett Aave-lån och får tillbaka din säkerhet?
+
+När du vill. Aaves FAQ säger att det inte finns någon fast period för att betala tillbaka ett lån, och att du kan betala tillbaka en del eller hela när som helst.
+
+Tryck på ”Repay” under ”Your borrows”. Där marknaden erbjuder det låter ”Repay with” dig betala från ditt plånboksaldo eller med din insatta säkerhet. Att betala med säkerhet byter den åt dig i en enda transaktion och lägger på en bytesavgift på 0,15 % eller 0,25 %.
+
+Om du väljer Max från plånboken betalas hela skulden tillbaka, inklusive räntan som hann löpa medan du klickade, så ingenting blir kvar. Om plånboken innehåller mindre än skulden blir en liten position kvar. När skulden är borta trycker du på ”Withdraw” under ”Your supplies” för att ta ut säkerheten.
+
+Återbetalning fungerar även när en reserv är fryst.
+
+## Vad ändras om du lånar på Aave V4?
+
+Aave V4 används via Aave Pro på pro.aave.com. Du sätter in i en Spoke och kan bara låna mot säkerhet i samma Spoke, så varje Spoke där du har ett lån har sin egen health factor. Din låneränta innehåller också ett riskpåslag som beror på kvaliteten på din säkerhet. Aaves riskleverantör skrev den 2 november 2026 att samma stablecoins har en säkerhetsfaktor på 0 även på V4. [Aave V4 mot V3](/sv/blog/aave-v4-vs-v3-skillnader) går igenom skillnaderna.
+
+## Hur undviker du att ett första lån likvideras?
+
+Låna mindre än appen tillåter. Aaves hjälpsida säger att det inte finns någon allmängiltigt säker health factor, och dess FAQ ger ”över 2” som exempel på en bekväm marginal. Appen själv markerar en health factor under 1,1 med rött och 3 eller mer med grönt. [Vad en säker health factor är på Aave](/sv/blog/saker-aave-health-factor) går igenom siffrorna för varje slags säkerhet.
+
+Tre saker flyttar health factor efter att du har lånat: priset på din säkerhet, räntan som läggs på din skuld och ändringar som Aaves governance gör i parametrarna. När den når 1 betalar en likvidator tillbaka en del av eller hela skulden och tar säkerhet värd det beloppet plus en bonus, som är 5 % för WETH. [Så fungerar likvidation på Aave](/sv/blog/sa-fungerar-likvidation-pa-aave) har detaljerna.
+
+Aaves låneguide slutar med ett steg som heter ”Monitor Health Factor” (bevaka health factor), och dess hjälpsidor beskriver inget meddelande från Aave när talet faller. Bestäm därför samma dag som du lånar hur du ska bevaka det. [Aave health factor-bevakare](/sv/blog/bevaka-aave-health-factor) jämför trackers. Tokenpings [Aave-översikt](/sv/aave) visar din health factor på alla marknader när du ansluter plånboken, vilket inte kräver någon betalning, och dess larm (<AlertPrice />, i USDC på Arbitrum One) skickar meddelanden till dig via Signal, Telegram eller e-post så länge health factor ligger under tröskelvärdet du har satt. [Så ställer du in ett health factor-larm](/sv/blog/stall-in-aave-health-factor-larm) går igenom stegen. Ett larm berättar för dig; det betalar inte tillbaka.
+
+## Källor
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) och [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) på Ethereum vid block 26478577, med Pool på [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD) vid block 526838710 och [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) vid block 61278104: gränser, räntor, frysta reserver, priser och gasen som senaste transaktioner använde (hämtad 23 november 2026)
+- [Aave help: supply tokens](https://aave.com/help/supplying/supply-tokens), [collateral switch](https://aave.com/help/supplying/toggle-collateral-status), [borrow tokens](https://aave.com/help/borrowing/borrow-tokens), [repay tokens](https://aave.com/help/borrowing/repay-tokens), [withdraw tokens](https://aave.com/help/supplying/withdraw-tokens) och [liquidations](https://aave.com/help/borrowing/liquidations) (hämtad 23 november 2026)
+- [Aave FAQ](https://aave.com/faq): ingen fast återbetalningsperiod, godkännanden, kostnader, flash loans och exemplet med health factor (hämtad 23 november 2026)
+- [aave/interface](https://github.com/aave/interface): knapp- och etikettnamn, Max-beloppet på 99 %, varningen under 1,5 och health factor-färgerna (hämtad 23 november 2026)
+- [ValidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/ValidationLogic.sol) och [SupplyLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/SupplyLogic.sol), aave-dao/aave-v3-origin: kontrollerna vid en insättning och ett lån, och säkerhet som slås på vid första insättningen (hämtad 23 november 2026)
+- [Aave docs: Pool](https://aave.com/docs/aave-v3/smart-contracts/pool), [V3 overview](https://aave.com/docs/aave-v3/overview), [Aave 101](https://aave.com/docs/aave-101) och [wrapped token gateway](https://aave.com/docs/aave-v3/smart-contracts/wrapped-token-gateway): bara rörlig ränta, översäkrade positioner och insättning av ETH (hämtad 23 november 2026)
+- [Aave governance: response to the 29 Oct 2026 exploit](https://governance.aave.com/t/25954): frysningen, dess återställning och stablecoins som behölls på en belåningsgrad på 0 (hämtad 23 november 2026)
+- [Aave docs: flash loans](https://aave.com/docs/aave-v3/guides/flash-loans) och [credit delegation](https://aave.com/docs/aave-v3/guides/credit-delegation) (hämtad 23 november 2026)
+- [Aave docs: swap features](https://aave.com/docs/aave-v3/smart-contracts/swap-features): betala tillbaka med säkerhet och bytesavgifterna (hämtad 23 november 2026)
+- [Aave docs: V4](https://aave.com/docs/aave-v4), [V4 positions](https://aave.com/docs/aave-v4/positions) och [Aave Pro](https://aave.com/pro): Spokes, en health factor per Spoke och riskpåslaget (hämtad 23 november 2026)
+
+_Utbildningsinnehåll, inte finansiell rådgivning. Larm minskar risken men förhindrar inte likvidation._

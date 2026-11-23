@@ -15,6 +15,7 @@ import IsDefiLendingSafe from "~~/content/blog/hr/je-li-defi-pozajmljivanje-sigu
 import HowAaveLiquidationWorks from "~~/content/blog/hr/kako-funkcionira-likvidacija-na-aaveu.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/hr/kako-funkcionira-likvidacija-na-morphu.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/hr/kako-izbjeci-likvidaciju-na-aaveu.mdx";
+import HowToBorrowOnAave from "~~/content/blog/hr/kako-posuditi-na-aaveu.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/hr/kome-trebaju-health-factor-upozorenja.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/hr/likvidiran-na-aaveu-ili-morphu-sto-sada.mdx";
 import MorphoHealthFactor from "~~/content/blog/hr/morpho-health-factor-objasnjen.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-upozorenja-o-likvidaciji": MorphoLiquidationAlerts,
   "aave-looping-objasnjen": AaveLooping,
   "pracenje-aave-health-factora": AaveHealthFactorMonitor,
+  "kako-posuditi-na-aaveu": HowToBorrowOnAave,
 };

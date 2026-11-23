@@ -6,6 +6,7 @@ import DefiSaverAlternatives from "~~/content/blog/id/alternatif-defi-saver.mdx"
 import IsDefiLendingSafe from "~~/content/blog/id/apakah-pinjaman-defi-aman.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/id/cara-kerja-likuidasi-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/id/cara-kerja-likuidasi-morpho.mdx";
+import HowToBorrowOnAave from "~~/content/blog/id/cara-meminjam-di-aave.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/id/cara-mengatur-peringatan-faktor-kesehatan-aave.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/id/cara-menghindari-likuidasi-aave.mdx";
 import StablecoinDepegAave from "~~/content/blog/id/depeg-stablecoin-aave.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "peringatan-likuidasi-morpho": MorphoLiquidationAlerts,
   "looping-di-aave": AaveLooping,
   "pantau-faktor-kesehatan-aave": AaveHealthFactorMonitor,
+  "cara-meminjam-di-aave": HowToBorrowOnAave,
 };

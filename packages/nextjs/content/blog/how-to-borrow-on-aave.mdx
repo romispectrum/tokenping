@@ -1,0 +1,133 @@
+export const meta = {
+  slug: "how-to-borrow-on-aave",
+  title: "How to borrow on Aave: a step-by-step guide",
+  description:
+    "How to borrow on Aave in six steps: what you can supply and borrow today, what a first loan costs in gas and interest, and how to repay it.",
+  h1: "How to borrow on Aave: step by step, with what a first loan costs",
+  publishedAt: "2026-11-23",
+  primaryQuestion: "How do I borrow on Aave, and what does a first loan cost?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-23",
+};
+
+<ShortAnswer>
+  To borrow on Aave you connect a wallet at app.aave.com, supply an asset such as ETH or WBTC as collateral, and borrow
+  against it up to its loan-to-value limit, which is 81% for WETH on Ethereum. There is no credit check, no loan term
+  and no repayment schedule: the loan stays open while its health factor is above 1. On 23 Nov 2026 borrowing USDC on
+  Ethereum cost 3.73% a year at a variable rate, and the transactions of a first loan cost about $0.78 in gas at that
+  day's median fees. Stablecoins give no borrowing power for now: USDC and USDT have a loan-to-value of 0.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Last checked: 23 Nov 2026.** Limits, rates and gas costs were read from the chain on that date. The steps follow
+Aave's help pages, and the button names come from the Aave app's public source code of the same day. Tokenping, which
+publishes this guide, is a health factor alert service for Aave and Morpho that messages you on Signal, Telegram or
+email; it does not lend or hold funds.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/how-to-borrow-on-aave.md */}
+
+## What do you need before you borrow on Aave?
+
+Three things: a wallet, an asset to supply as collateral, and a little of the network's gas token (ETH on Ethereum, Arbitrum and Base).
+
+An Aave loan is overcollateralized. You supply more value than you borrow, and that collateral stands in for the credit score a bank would ask for. Aave's FAQ calls the protocol permissionless, meaning anyone can use it. [Crypto-backed loans](/blog/crypto-backed-loans) explains why people borrow this way instead of selling.
+
+There is no minimum amount in the contracts: a supply or a borrow only has to be more than zero. Small loans have one catch. When the collateral or the debt is worth less than $2,000, a liquidation may repay the whole debt at once.
+
+You also choose a market. Each network has its own Aave V3 market with its own limits, rates and health factor, and the gas cost differs by a factor of ten or more (see the costs below).
+
+## What can you supply and borrow on Aave today?
+
+These are the main assets on three Aave V3 markets, read on 23 Nov 2026. The percentage after a collateral is its loan-to-value (LTV), the share of its value you may borrow.
+
+| Market        | Collateral that gives borrowing power     | Stablecoins you can borrow, with the variable rate a year |
+| ------------- | ----------------------------------------- | --------------------------------------------------------- |
+| Ethereum Core | WETH 81%, wstETH 79%, WBTC 81%, cbBTC 81% | USDC 3.73%, USDT 3.95%, GHO 4.50%                         |
+| Arbitrum      | WETH 81%, wstETH 75%, WBTC 78%            | USDC 5.49%, USDT0 3.51%, GHO 6.58%                        |
+| Base          | WETH 81%, wstETH 75%, cbBTC 81%           | USDC 5.42%, GHO 7.01%                                     |
+
+Two things in this table are unusual and may change.
+
+- **Stablecoins are not collateral for now.** After the exploit of 29 Oct 2026 Aave set the LTV of USDC, USDT and USDT0 to 0. You can still supply them to earn interest and you can borrow them, but they add no borrowing power. Aave's risk service provider wrote on 2 Nov 2026 that restoring them was the next step it would consider, and gave no date. They were still at 0 on 23 Nov 2026.
+- **Many smaller assets are frozen.** On Ethereum Core 36 of 68 reserves were frozen, which blocks new supply and new borrowing of them. None of the assets in the table is frozen. [Why an Aave withdrawal or borrow fails](/blog/why-aave-withdraw-or-borrow-fails) lists what a freeze blocks.
+
+wstETH can only be borrowed inside [E-Mode](/blog/aave-e-mode), and GHO can be borrowed but never used as collateral. If you plan to borrow against Bitcoin, read [wrapped Bitcoin as Aave collateral](/blog/wrapped-bitcoin-aave-collateral) first.
+
+## How do you borrow on Aave, step by step?
+
+1. **Connect.** Open app.aave.com, press "Connect Wallet" and choose your wallet. Pick the network under "Select market".
+2. **Supply collateral.** In "Assets to supply" find the asset and press "Supply". A token needs your approval first, given as a transaction or, where the token supports it, as a signed message that costs no gas. ETH itself needs no approval. Enter the amount, press the "Supply" button and confirm in the wallet.
+3. **Check the collateral switch.** The asset now appears under "Your supplies". The first time you supply an asset that can be collateral, Aave switches it on as collateral by itself.
+4. **Open the borrow window.** In "Assets to borrow" find the asset you want and press "Borrow". The window shows "Available to borrow" and your health factor before and after.
+5. **Choose the amount.** The Max button offers 99% of your limit, not all of it. If the loan would leave the health factor below 1.5, the app shows a warning and you must tick "I acknowledge the risks involved." before the button works.
+6. **Confirm.** Press the "Borrow" button and confirm in the wallet. The tokens arrive in your wallet and interest starts to accrue.
+
+## How much can you borrow, and what does it cost?
+
+The limit is the collateral's value times its LTV. Liquidation starts later, at the liquidation threshold, which is 84% for WETH on Ethereum. The gap between 81% and 84% is all that separates a loan at the limit from a liquidation.
+
+Here is 1 WETH supplied on Ethereum Core at the price Aave's oracle gave on 23 Nov 2026, $1,781.15, borrowing USDC at 3.73% a year.
+
+| Borrow            | Debt          | Health factor | ETH price that liquidates | Interest for one year at that rate |
+| ----------------- | ------------- | ------------- | ------------------------- | ---------------------------------- |
+| Half of the limit | 721.40 USDC   | 2.07          | $858.77, a fall of 51.8%  | 26.92 USDC                         |
+| The limit         | 1,442.81 USDC | 1.04          | $1,717.54, a fall of 3.6% | 53.85 USDC                         |
+
+The [Aave health factor guide](/blog/aave-health-factor) explains the number in the third column, and [the Aave liquidation price guide](/blog/aave-liquidation-price) has a calculator for your own figures.
+
+The costs are these:
+
+- **Interest.** The rate is variable only, and it moves with how much of the pool is borrowed. The app shows it compounded, so 3.73% appears as 3.80%. [Aave's borrow rates can spike](/blog/aave-interest-rates) within hours.
+- **Protocol fees.** Aave's FAQ names only network gas as the cost of using the protocol. Aave's share, the reserve factor, is taken out of the interest that borrowers pay, not added on top.
+- **Gas.** A first loan with a token as collateral is five transactions: approve, supply, borrow, and later approve and repay.
+
+| Network  | Gas for those five transactions                                            |
+| -------- | -------------------------------------------------------------------------- |
+| Ethereum | About $0.78 at the median fees paid over 24 hours; about $4.85 at 3.7 gwei |
+| Base     | About $0.06                                                                |
+| Arbitrum | About $0.03                                                                |
+
+## Is there an Aave loan without collateral?
+
+Not for an ordinary borrower. Aave's documentation says positions are always overcollateralized. Two features are sometimes described as loans without collateral, and neither is one in the everyday sense.
+
+- **Flash loans** let a smart contract borrow without collateral if it returns the amount and a 0.05% fee before the same transaction ends. Otherwise the whole transaction is undone. Aave's FAQ calls them a feature for developers.
+- **Credit delegation** lets someone who has supplied collateral allow another address to borrow against it. The borrower posts nothing, but the loan is still backed, by the other person's collateral.
+
+## How do you repay an Aave loan and get your collateral back?
+
+Whenever you like. Aave's FAQ says there is no fixed period to pay back a loan, and you can repay part or all of it at any time.
+
+Under "Your borrows" press "Repay". Where the market offers it, "Repay with" lets you pay from your wallet balance or with your supplied collateral. Paying with collateral swaps it for you in one transaction and adds a swap fee of 0.15% or 0.25%.
+
+Choosing Max from the wallet repays the whole debt, including the interest that accrued while you were clicking, so nothing is left behind. If your wallet holds less than the debt, a small position stays open. Once the debt is gone, press "Withdraw" under "Your supplies" to take the collateral out.
+
+Repaying keeps working even when a reserve is frozen.
+
+## What changes if you borrow on Aave V4?
+
+Aave V4 is used through Aave Pro at pro.aave.com. You supply to a Spoke and can only borrow against collateral in that same Spoke, so each Spoke where you have a loan has its own health factor. Your borrow rate also includes a risk premium that depends on the quality of your collateral. Aave's risk service provider wrote on 2 Nov 2026 that the same stablecoins have a collateral factor of 0 on V4 as well. [Aave V4 against V3](/blog/aave-v4-vs-v3) covers the differences.
+
+## How do you keep a first loan from being liquidated?
+
+Borrow less than the app allows. Aave's help page says there is no universally safe health factor, and its FAQ gives "over 2" as an example of a comfortable margin. The app itself marks a health factor below 1.1 in red and one of 3 or more in green. [What a safe Aave health factor is](/blog/safe-aave-health-factor) goes through the numbers for each kind of collateral.
+
+Three things move the health factor after you borrow: the price of your collateral, the interest added to your debt, and changes Aave's governance makes to the parameters. When it reaches 1, a liquidator repays part or all of the debt and takes collateral worth that amount plus a bonus, which is 5% for WETH. [How Aave liquidation works](/blog/how-aave-liquidation-works) has the details.
+
+Aave's borrowing guide ends with a step called "Monitor Health Factor", and its help pages describe no message from Aave when the number falls. So decide on the day you borrow how you will watch it. [Aave health factor monitors](/blog/aave-health-factor-monitor) compares the trackers. Tokenping's [Aave dashboard](/aave) shows your health factor in every market once you connect the wallet, which needs no payment, and its alerts (<AlertPrice />, in USDC on Arbitrum One) message you on Signal, Telegram or email while the health factor is below the threshold you set. [How to set up a health factor alert](/blog/aave-health-factor-alert-setup) covers the steps. An alert tells you; it does not repay.
+
+## Sources
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) and [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) on Ethereum at block 26478577, with the Pools on [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD) at block 526838710 and [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) at block 61278104: limits, rates, frozen reserves, prices and the gas used by recent transactions (fetched 23 Nov 2026)
+- [Aave help: supply tokens](https://aave.com/help/supplying/supply-tokens), [collateral switch](https://aave.com/help/supplying/toggle-collateral-status), [borrow tokens](https://aave.com/help/borrowing/borrow-tokens), [repay tokens](https://aave.com/help/borrowing/repay-tokens), [withdraw tokens](https://aave.com/help/supplying/withdraw-tokens) and [liquidations](https://aave.com/help/borrowing/liquidations) (fetched 23 Nov 2026)
+- [Aave FAQ](https://aave.com/faq): no fixed repayment period, approvals, costs, flash loans and the health factor example (fetched 23 Nov 2026)
+- [aave/interface](https://github.com/aave/interface): button and label names, the 99% Max amount, the warning below 1.5 and the health factor colours (fetched 23 Nov 2026)
+- [ValidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/ValidationLogic.sol) and [SupplyLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/SupplyLogic.sol), aave-dao/aave-v3-origin: the checks on a supply and a borrow, and collateral switched on at the first supply (fetched 23 Nov 2026)
+- [Aave docs: Pool](https://aave.com/docs/aave-v3/smart-contracts/pool), [V3 overview](https://aave.com/docs/aave-v3/overview), [Aave 101](https://aave.com/docs/aave-101) and [wrapped token gateway](https://aave.com/docs/aave-v3/smart-contracts/wrapped-token-gateway): variable rate only, overcollateralized positions and supplying ETH (fetched 23 Nov 2026)
+- [Aave governance: response to the 29 Oct 2026 exploit](https://governance.aave.com/t/25954): the freeze, its rollback and the stablecoins kept at an LTV of 0 (fetched 23 Nov 2026)
+- [Aave docs: flash loans](https://aave.com/docs/aave-v3/guides/flash-loans) and [credit delegation](https://aave.com/docs/aave-v3/guides/credit-delegation) (fetched 23 Nov 2026)
+- [Aave docs: swap features](https://aave.com/docs/aave-v3/smart-contracts/swap-features): repay with collateral and its swap fees (fetched 23 Nov 2026)
+- [Aave docs: V4](https://aave.com/docs/aave-v4), [V4 positions](https://aave.com/docs/aave-v4/positions) and [Aave Pro](https://aave.com/pro): Spokes, one health factor per Spoke and the risk premium (fetched 23 Nov 2026)
+
+_Educational content, not financial advice. Alerts reduce risk; they do not prevent liquidation._

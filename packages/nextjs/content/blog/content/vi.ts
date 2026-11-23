@@ -6,6 +6,7 @@ import WhoNeedsHealthFactorAlerts from "~~/content/blog/vi/ai-can-canh-bao-he-so
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/vi/bi-thanh-ly-tren-aave-hoac-morpho-phai-lam-gi.mdx";
 import AaveLiquidationPrice from "~~/content/blog/vi/cach-tinh-gia-thanh-ly-aave.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/vi/cach-tranh-bi-thanh-ly-tren-aave.mdx";
+import HowToBorrowOnAave from "~~/content/blog/vi/cach-vay-tren-aave.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/vi/cai-dat-canh-bao-he-so-suc-khoe-aave.mdx";
 import AaveAlertsDoNotDisturb from "~~/content/blog/vi/canh-bao-aave-khi-bat-khong-lam-phien.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/vi/canh-bao-aave-va-quyen-rieng-tu.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "canh-bao-thanh-ly-morpho": MorphoLiquidationAlerts,
   "looping-tren-aave": AaveLooping,
   "theo-doi-he-so-suc-khoe-aave": AaveHealthFactorMonitor,
+  "cach-vay-tren-aave": HowToBorrowOnAave,
 };

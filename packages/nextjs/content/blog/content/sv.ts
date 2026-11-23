@@ -22,6 +22,7 @@ import AaveMarketWindDown from "~~/content/blog/sv/nar-aave-avvecklar-en-marknad
 import PrivateAaveLiquidationAlerts from "~~/content/blog/sv/privata-aave-likvidationslarm.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/sv/sa-fungerar-likvidation-pa-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/sv/sa-fungerar-likvidation-pa-morpho.mdx";
+import HowToBorrowOnAave from "~~/content/blog/sv/sa-lanar-du-pa-aave.mdx";
 import SafeAaveHealthFactor from "~~/content/blog/sv/saker-aave-health-factor.mdx";
 import StablecoinDepegAave from "~~/content/blog/sv/stablecoin-depeg-pa-aave.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/sv/stall-in-aave-health-factor-larm.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-likvidationslarm": MorphoLiquidationAlerts,
   "aave-looping-forklarad": AaveLooping,
   "bevaka-aave-health-factor": AaveHealthFactorMonitor,
+  "sa-lanar-du-pa-aave": HowToBorrowOnAave,
 };

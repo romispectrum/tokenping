@@ -26,6 +26,7 @@ import WhoNeedsHealthFactorAlerts from "~~/content/blog/el/poios-chreiazetai-eid
 import HowAaveLiquidationWorks from "~~/content/blog/el/pos-leitourgei-i-reustopoiisi-sto-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/el/pos-leitourgei-i-reustopoiisi-sto-morpho.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/el/pos-na-apofygete-ti-reustopoiisi-sto-aave.mdx";
+import HowToBorrowOnAave from "~~/content/blog/el/pos-na-daneisteite-sto-aave.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/el/reustopoiithika-sto-aave-i-morpho-ti-tora.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/el/rythmisi-eidopoiiseon-health-factor-aave.mdx";
 import ShortFiatWithAave from "~~/content/blog/el/short-se-fiat-me-to-aave.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-eidopoiiseis-reustopoiisis": MorphoLiquidationAlerts,
   "aave-looping-exigisi": AaveLooping,
   "parakolouthisi-aave-health-factor": AaveHealthFactorMonitor,
+  "pos-na-daneisteite-sto-aave": HowToBorrowOnAave,
 };

@@ -25,6 +25,7 @@ import HowAaveLiquidationWorks from "~~/content/blog/fil/paano-gumagana-ang-liqu
 import HowMorphoLiquidationWorks from "~~/content/blog/fil/paano-gumagana-ang-liquidation-sa-morpho.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/fil/paano-iwasan-ang-liquidation-sa-aave.mdx";
 import AaveLiquidationPrice from "~~/content/blog/fil/paano-kalkulahin-ang-aave-liquidation-price.mdx";
+import HowToBorrowOnAave from "~~/content/blog/fil/paano-mag-borrow-sa-aave.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/fil/paano-mag-set-ng-aave-health-factor-alert.mdx";
 import ShortFiatWithAave from "~~/content/blog/fil/pag-short-ng-fiat-gamit-ang-aave.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/fil/pribadong-aave-liquidation-alert.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-liquidation-alert": MorphoLiquidationAlerts,
   "aave-looping-ipinaliwanag": AaveLooping,
   "aave-health-factor-monitor": AaveHealthFactorMonitor,
+  "paano-mag-borrow-sa-aave": HowToBorrowOnAave,
 };

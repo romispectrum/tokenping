@@ -15,6 +15,7 @@ import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/pl/dlaczego-wyplata-lu
 import AaveEMode from "~~/content/blog/pl/e-mode-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/pl/jak-dziala-likwidacja-na-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/pl/jak-dziala-likwidacja-na-morpho.mdx";
+import HowToBorrowOnAave from "~~/content/blog/pl/jak-pozyczyc-na-aave.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/pl/jak-uniknac-likwidacji-na-aave.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/pl/komu-przydadza-sie-alerty-wspolczynnika-zdrowia.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/pl/likwidacja-na-aave-lub-morpho-co-teraz.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "alerty-likwidacji-morpho": MorphoLiquidationAlerts,
   "looping-na-aave": AaveLooping,
   "monitor-wspolczynnika-zdrowia-aave": AaveHealthFactorMonitor,
+  "jak-pozyczyc-na-aave": HowToBorrowOnAave,
 };

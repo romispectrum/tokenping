@@ -16,6 +16,7 @@ import AaveMarketWindDown from "~~/content/blog/sr/gasenje-aave-trzista.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/sr/kako-funkcionise-likvidacija-na-aaveu.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/sr/kako-funkcionise-likvidacija-na-morphu.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/sr/kako-izbeci-likvidaciju-na-aaveu.mdx";
+import HowToBorrowOnAave from "~~/content/blog/sr/kako-pozajmiti-na-aaveu.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/sr/kome-trebaju-health-factor-upozorenja.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/sr/likvidiran-na-aaveu-ili-morphu-sta-sada.mdx";
 import MorphoHealthFactor from "~~/content/blog/sr/morpho-health-factor-objasnjen.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-upozorenja-o-likvidaciji": MorphoLiquidationAlerts,
   "aave-looping-objasnjen": AaveLooping,
   "pracenje-aave-health-factora": AaveHealthFactorMonitor,
+  "kako-pozajmiti-na-aaveu": HowToBorrowOnAave,
 };

@@ -9,6 +9,7 @@ import StablecoinDepegAave from "~~/content/blog/cs/depeg-stablecoinu-a-aave.mdx
 import HowAaveLiquidationWorks from "~~/content/blog/cs/jak-funguje-likvidace-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/cs/jak-funguje-likvidace-morpho.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/cs/jak-se-vyhnout-likvidaci-aave.mdx";
+import HowToBorrowOnAave from "~~/content/blog/cs/jak-si-pujcit-na-aave.mdx";
 import IsDefiLendingSafe from "~~/content/blog/cs/je-defi-lending-bezpecny.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/cs/likvidace-na-aave-nebo-morpho-co-ted.mdx";
 import AaveLiquidationPrice from "~~/content/blog/cs/likvidacni-cena-aave.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "upozorneni-na-likvidaci-morpho": MorphoLiquidationAlerts,
   "looping-na-aave": AaveLooping,
   "sledovani-health-factoru-aave": AaveHealthFactorMonitor,
+  "jak-si-pujcit-na-aave": HowToBorrowOnAave,
 };

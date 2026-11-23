@@ -15,6 +15,7 @@ import DefiSaverAlternatives from "~~/content/blog/nl/defi-saver-alternatieven.m
 import ShortFiatWithAave from "~~/content/blog/nl/fiat-shorten-met-aave.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/nl/geliquideerd-op-aave-of-morpho-wat-nu.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/nl/getokeniseerde-aandelen-als-onderpand.mdx";
+import HowToBorrowOnAave from "~~/content/blog/nl/hoe-leen-je-op-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/nl/hoe-werkt-liquidatie-op-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/nl/hoe-werkt-liquidatie-op-morpho.mdx";
 import IsDefiLendingSafe from "~~/content/blog/nl/is-defi-lending-veilig.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-liquidatie-alerts": MorphoLiquidationAlerts,
   "aave-looping-uitgelegd": AaveLooping,
   "aave-health-factor-monitor": AaveHealthFactorMonitor,
+  "hoe-leen-je-op-aave": HowToBorrowOnAave,
 };

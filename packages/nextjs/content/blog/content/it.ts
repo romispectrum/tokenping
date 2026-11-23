@@ -13,6 +13,7 @@ import WrappedBitcoinAaveCollateral from "~~/content/blog/it/bitcoin-wrapped-com
 import AaveMarketWindDown from "~~/content/blog/it/chiusura-mercato-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/it/come-funziona-la-liquidazione-su-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/it/come-funziona-la-liquidazione-su-morpho.mdx";
+import HowToBorrowOnAave from "~~/content/blog/it/come-prendere-in-prestito-su-aave.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/it/configurare-avvisi-fattore-di-salute-aave.mdx";
 import StablecoinDepegAave from "~~/content/blog/it/depeg-stablecoin-aave.mdx";
 import AaveEMode from "~~/content/blog/it/e-mode-aave.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "avvisi-di-liquidazione-morpho": MorphoLiquidationAlerts,
   "looping-su-aave": AaveLooping,
   "monitorare-fattore-di-salute-aave": AaveHealthFactorMonitor,
+  "come-prendere-in-prestito-su-aave": HowToBorrowOnAave,
 };

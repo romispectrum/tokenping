@@ -13,6 +13,7 @@ import AaveHealthFactorAlertSetup from "~~/content/blog/ro/configurare-alerta-he
 import AvoidAaveLiquidation from "~~/content/blog/ro/cum-eviti-lichidarea-pe-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/ro/cum-functioneaza-lichidarea-pe-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/ro/cum-functioneaza-lichidarea-pe-morpho.mdx";
+import HowToBorrowOnAave from "~~/content/blog/ro/cum-te-imprumuti-pe-aave.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/ro/de-ce-a-scazut-health-factor-aave.mdx";
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/ro/de-ce-nu-poti-retrage-sau-imprumuta-pe-aave.mdx";
 import StablecoinDepegAave from "~~/content/blog/ro/depeg-stablecoin-pe-aave.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "alerte-de-lichidare-morpho": MorphoLiquidationAlerts,
   "looping-pe-aave": AaveLooping,
   "monitorizare-health-factor-aave": AaveHealthFactorMonitor,
+  "cum-te-imprumuti-pe-aave": HowToBorrowOnAave,
 };

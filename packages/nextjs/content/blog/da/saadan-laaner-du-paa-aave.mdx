@@ -1,0 +1,134 @@
+export const meta = {
+  slug: "saadan-laaner-du-paa-aave",
+  title: "Sådan låner du på Aave: trin for trin og hvad det koster",
+  description:
+    "Sådan låner du på Aave i seks trin: hvad du kan indsætte og låne i dag, hvad et første lån koster i gas og rente, og hvordan du tilbagebetaler det.",
+  h1: "Sådan låner du på Aave: trin for trin og hvad et første lån koster",
+  publishedAt: "2026-11-23",
+  primaryQuestion: "Hvordan låner jeg på Aave, og hvad koster et første lån?",
+  readingMinutes: 9,
+  figuresAsOf: "2026-11-23",
+};
+
+<ShortAnswer>
+  Sådan låner du på Aave: du forbinder en wallet på app.aave.com, indsætter et aktiv som ETH eller WBTC som sikkerhed og
+  låner mod det op til dets belåningsgrad (loan-to-value), som er 81 % for WETH på Ethereum. Der er ingen
+  kreditvurdering, ingen løbetid og ingen afdragsplan: lånet består, så længe health factor er over 1. Den 23. november
+  2026 kostede det 3,73 % om året at låne USDC på Ethereum med variabel rente, og transaktionerne i et første lån
+  kostede omkring $0,78 i gas ved dagens mediangebyrer. Stablecoins giver foreløbig ingen lånekapacitet: USDC og USDT
+  har en belåningsgrad på 0.
+</ShortAnswer>
+
+<ScopeNote />
+
+**Senest tjekket: 23. november 2026.** Grænser, renter og gasomkostninger blev aflæst fra kæden den dato. Trinene følger
+Aaves hjælpesider, og knappernes navne kommer fra Aave-appens offentlige kildekode samme dag. Tokenping, som udgiver
+denne guide, er en health factor-alarmtjeneste til Aave og Morpho, der skriver til dig på Signal, Telegram eller
+e-mail; den udlåner ikke penge og opbevarer dem ikke.
+
+{/* Sources and the facts behind each figure: content/blog/snapshots/how-to-borrow-on-aave.md */}
+
+## Hvad skal du bruge, før du låner på Aave?
+
+Tre ting: en wallet, et aktiv at indsætte som sikkerhed og lidt af netværkets gas-token (ETH på Ethereum, Arbitrum og Base).
+
+Et Aave-lån er oversikret. Du indsætter mere værdi, end du låner, og sikkerheden træder i stedet for den kreditvurdering, en bank ville bede om. Aaves FAQ kalder protokollen permissionless, altså åben for alle. [Lån med krypto som sikkerhed](/da/blog/laan-med-krypto-som-sikkerhed) forklarer, hvorfor folk låner på denne måde i stedet for at sælge.
+
+Kontrakterne har intet minimumsbeløb: en indsættelse eller et lån skal blot være over nul. Små lån har dog en hage. Når sikkerheden eller gælden er under $2.000 værd, kan en likvidation tilbagebetale hele gælden på én gang.
+
+Du vælger også et marked. Hvert netværk har sit eget Aave V3-marked med egne grænser, renter og health factor, og gasomkostningen kan være ti gange højere eller mere (se omkostningerne nedenfor).
+
+## Hvad kan du indsætte og låne på Aave i dag?
+
+Det er de vigtigste aktiver på tre Aave V3-markeder, aflæst den 23. november 2026. Procenten efter en sikkerhed er dens belåningsgrad (LTV), den andel af værdien, du må låne.
+
+| Marked        | Sikkerhed, der giver lånekapacitet            | Stablecoins du kan låne, med den variable rente om året |
+| ------------- | --------------------------------------------- | ------------------------------------------------------- |
+| Ethereum Core | WETH 81 %, wstETH 79 %, WBTC 81 %, cbBTC 81 % | USDC 3,73 %, USDT 3,95 %, GHO 4,50 %                    |
+| Arbitrum      | WETH 81 %, wstETH 75 %, WBTC 78 %             | USDC 5,49 %, USDT0 3,51 %, GHO 6,58 %                   |
+| Base          | WETH 81 %, wstETH 75 %, cbBTC 81 %            | USDC 5,42 %, GHO 7,01 %                                 |
+
+To ting i tabellen er usædvanlige og kan ændre sig.
+
+- **Stablecoins er foreløbig ikke sikkerhed.** Efter angrebet den 29. oktober 2026 satte Aave belåningsgraden for USDC, USDT og USDT0 til 0. Du kan stadig indsætte dem for at tjene rente, og du kan låne dem, men de giver ingen lånekapacitet. Aaves risikoleverandør skrev den 2. november 2026, at en genindsættelse var det næste skridt, den ville overveje, og nævnte ingen dato. Den 23. november 2026 stod de stadig på 0.
+- **Mange mindre aktiver er frosset.** På Ethereum Core var 36 af 68 reserver frosset, hvilket blokerer ny indsættelse og nyt lån af dem. Ingen af aktiverne i tabellen er frosset. [Hvorfor en hævning eller et lån på Aave fejler](/da/blog/hvorfor-haevning-eller-laan-paa-aave-fejler) opregner, hvad en frysning blokerer.
+
+wstETH kan kun lånes i [E-Mode](/da/blog/aave-e-mode-forklaret), og GHO kan lånes, men aldrig bruges som sikkerhed. Hvis du vil låne mod Bitcoin, så læs først [wrapped Bitcoin som sikkerhed på Aave](/da/blog/wrapped-bitcoin-som-sikkerhed-paa-aave).
+
+## Hvordan låner du på Aave, trin for trin?
+
+1. **Forbind.** Åbn app.aave.com, tryk på »Connect Wallet« og vælg din wallet. Vælg netværket under »Select market«.
+2. **Indsæt sikkerhed.** Find aktivet under »Assets to supply«, og tryk på »Supply«. Et token kræver først din godkendelse, givet som en transaktion eller, hvor tokenet understøtter det, som en signeret besked, der koster ingen gas. ETH selv kræver ingen godkendelse. Skriv beløbet, tryk på knappen »Supply«, og bekræft i walletten.
+3. **Tjek sikkerhedskontakten.** Aktivet står nu under »Your supplies«. Første gang du indsætter et aktiv, der kan være sikkerhed, slår Aave det selv til som sikkerhed.
+4. **Åbn lånevinduet.** Find det aktiv, du vil låne, under »Assets to borrow«, og tryk på »Borrow«. Vinduet viser »Available to borrow« og din health factor før og efter.
+5. **Vælg beløbet.** Knappen Max tilbyder 99 % af din grænse, ikke det hele. Hvis lånet ville efterlade health factor under 1,5, viser appen en advarsel, og du skal sætte flueben ved »I acknowledge the risks involved.«, før knappen virker.
+6. **Bekræft.** Tryk på knappen »Borrow«, og bekræft i walletten. Tokenene lander i din wallet, og renten begynder at løbe.
+
+## Hvor meget kan du låne, og hvad koster det?
+
+Grænsen er sikkerhedens værdi gange dens LTV. Likvidationen starter senere, ved likvidationstærsklen, som er 84 % for WETH på Ethereum. Forskellen mellem 81 % og 84 % er alt, der adskiller et lån ved grænsen fra en likvidation.
+
+Her er 1 WETH indsat på Ethereum Core til den kurs, Aaves oracle gav den 23. november 2026, $1.781,15, hvor der lånes USDC til 3,73 % om året.
+
+| Lån                  | Gæld          | Health factor | ETH-kurs, der likviderer    | Rente for ét år til den sats |
+| -------------------- | ------------- | ------------- | --------------------------- | ---------------------------- |
+| Halvdelen af grænsen | 721,40 USDC   | 2,07          | $858,77, et fald på 51,8 %  | 26,92 USDC                   |
+| Grænsen              | 1.442,81 USDC | 1,04          | $1.717,54, et fald på 3,6 % | 53,85 USDC                   |
+
+[Guiden til Aave health factor](/da/blog/aave-health-factor-forklaret) forklarer tallet i tredje kolonne, og [guiden til Aave-likvidationspris](/da/blog/aave-likvidationspris) har en regner til dine egne tal.
+
+Omkostningerne er disse:
+
+- **Rente.** Renten er kun variabel, og den bevæger sig med, hvor stor en del af puljen der er lånt. Appen viser den med rentes rente, så 3,73 % vises som 3,80 %. [Aaves lånerenter kan stige kraftigt](/da/blog/aave-renter) i løbet af timer.
+- **Protokolgebyrer.** Aaves FAQ nævner kun netværkets gas som omkostning ved at bruge protokollen. Aaves andel, reserve factor, tages af den rente, låntagerne betaler, og lægges ikke oven i.
+- **Gas.** Et første lån med et token som sikkerhed er fem transaktioner: godkend, indsæt, lån og senere godkend og tilbagebetal.
+
+| Netværk  | Gas for de fem transaktioner                                                                  |
+| -------- | --------------------------------------------------------------------------------------------- |
+| Ethereum | Omkring $0,78 ved de mediangebyrer, der blev betalt over 24 timer; omkring $4,85 ved 3,7 gwei |
+| Base     | Omkring $0,06                                                                                 |
+| Arbitrum | Omkring $0,03                                                                                 |
+
+## Findes der et Aave-lån uden sikkerhed?
+
+Ikke for en almindelig låntager. Aaves dokumentation siger, at positioner altid er oversikrede. To funktioner beskrives nogle gange som lån uden sikkerhed, og ingen af dem er det i hverdagens forstand.
+
+- **Flash loans** lader en smart contract låne uden sikkerhed, hvis den leverer beløbet og et gebyr på 0,05 % tilbage, før den samme transaktion slutter. Ellers bliver hele transaktionen fortrudt. Aaves FAQ kalder dem en funktion til udviklere.
+- **Credit delegation** lader en, der har indsat sikkerhed, give en anden adresse lov til at låne mod den. Låntageren stiller intet, men lånet er stadig dækket, af den andens sikkerhed.
+
+## Hvordan tilbagebetaler du et Aave-lån og får din sikkerhed tilbage?
+
+Når du vil. Aaves FAQ siger, at der ikke er nogen fast frist for at betale et lån tilbage, og at du kan tilbagebetale en del eller alt til enhver tid.
+
+Tryk på »Repay« under »Your borrows«. Hvor markedet tilbyder det, lader »Repay with« dig betale fra din wallet-saldo eller med din indsatte sikkerhed. Betaler du med sikkerhed, bytter Aave den for dig i én transaktion og lægger et byttegebyr på 0,15 % eller 0,25 % til.
+
+Vælger du Max fra walletten, tilbagebetales hele gælden, også den rente der løb op, mens du klikkede, så intet bliver tilbage. Hvis din wallet rummer mindre end gælden, forbliver en lille position åben. Når gælden er væk, trykker du på »Withdraw« under »Your supplies« for at tage sikkerheden ud.
+
+Tilbagebetaling virker også, når en reserve er frosset.
+
+## Hvad ændrer sig, hvis du låner på Aave V4?
+
+Aave V4 bruges gennem Aave Pro på pro.aave.com. Du indsætter i en Spoke og kan kun låne mod sikkerhed i den samme Spoke, så hver Spoke, hvor du har et lån, har sin egen health factor. Din lånerente indeholder også et risikotillæg, der afhænger af kvaliteten af din sikkerhed. Aaves risikoleverandør skrev den 2. november 2026, at de samme stablecoins har en collateral factor på 0 også på V4. [Aave V4 mod V3](/da/blog/aave-v4-vs-v3-forskelle) gennemgår forskellene.
+
+## Hvordan undgår du, at et første lån bliver likvideret?
+
+Lån mindre, end appen tillader. Aaves hjælpeside siger, at der ikke findes en universelt sikker health factor, og dens FAQ nævner »over 2« som eksempel på en behagelig margin. Selve appen markerer en health factor under 1,1 med rødt og en på 3 eller mere med grønt. [Hvad en sikker Aave health factor er](/da/blog/sikker-aave-health-factor) gennemgår tallene for hver slags sikkerhed.
+
+Tre ting flytter health factor, efter du har lånt: kursen på din sikkerhed, den rente, der lægges til din gæld, og ændringer, som Aaves governance foretager i parametrene. Når den når 1, tilbagebetaler en likvidator en del af gælden eller hele gælden og tager sikkerhed til samme værdi plus en bonus, som er 5 % for WETH. [Sådan fungerer likvidation på Aave](/da/blog/saadan-fungerer-likvidation-paa-aave) har detaljerne.
+
+Aaves lånevejledning slutter med et trin kaldet »Monitor Health Factor«, og dens hjælpesider beskriver ingen besked fra Aave, når tallet falder. Så beslut dig den dag, du låner, for hvordan du vil holde øje med det. [Overvågning af Aave health factor](/da/blog/overvaag-aave-health-factor) sammenligner trackerne. Tokenpings [Aave-dashboard](/da/aave) viser din health factor i hvert marked, når du forbinder walletten, hvilket kræver ingen betaling, og dets alarmer (<AlertPrice />, i USDC på Arbitrum One) skriver til dig på Signal, Telegram eller e-mail, mens health factor er under den tærskel, du har sat. [Sådan opsætter du en health factor-alarm](/da/blog/opsaet-aave-health-factor-alarm) gennemgår trinene. En alarm fortæller dig det; den tilbagebetaler ikke.
+
+## Kilder
+
+- [Aave V3 Pool](https://etherscan.io/address/0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2), [PoolDataProvider](https://etherscan.io/address/0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD) og [Aave Oracle](https://etherscan.io/address/0x54586bE62E3c3580375aE3723C145253060Ca0C2) på Ethereum ved blok 26478577, med Pools på [Arbitrum](https://arbiscan.io/address/0x794a61358D6845594F94dc1DB02A252b5b4814aD) ved blok 526838710 og [Base](https://basescan.org/address/0xA238Dd80C259a72e81d7e4664a9801593F98d1c5) ved blok 61278104: grænser, renter, frosne reserver, priser og den gas, som nylige transaktioner brugte (hentet 23. november 2026)
+- [Aave-hjælp: indsæt tokens](https://aave.com/help/supplying/supply-tokens), [sikkerhedskontakt](https://aave.com/help/supplying/toggle-collateral-status), [lån tokens](https://aave.com/help/borrowing/borrow-tokens), [tilbagebetal tokens](https://aave.com/help/borrowing/repay-tokens), [hæv tokens](https://aave.com/help/supplying/withdraw-tokens) og [likvidationer](https://aave.com/help/borrowing/liquidations) (hentet 23. november 2026)
+- [Aave FAQ](https://aave.com/faq): ingen fast tilbagebetalingsfrist, godkendelser, omkostninger, flash loans og eksemplet med health factor (hentet 23. november 2026)
+- [aave/interface](https://github.com/aave/interface): knap- og etiketnavne, Max-beløbet på 99 %, advarslen under 1,5 og health factor-farverne (hentet 23. november 2026)
+- [ValidationLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/ValidationLogic.sol) og [SupplyLogic.sol](https://github.com/aave-dao/aave-v3-origin/blob/main/src/contracts/protocol/libraries/logic/SupplyLogic.sol), aave-dao/aave-v3-origin: kontrollerne ved en indsættelse og et lån, og sikkerhed slået til ved første indsættelse (hentet 23. november 2026)
+- [Aave-dokumentation: Pool](https://aave.com/docs/aave-v3/smart-contracts/pool), [V3-oversigt](https://aave.com/docs/aave-v3/overview), [Aave 101](https://aave.com/docs/aave-101) og [wrapped token gateway](https://aave.com/docs/aave-v3/smart-contracts/wrapped-token-gateway): kun variabel rente, oversikrede positioner og indsættelse af ETH (hentet 23. november 2026)
+- [Aave governance: svar på angrebet den 29. oktober 2026](https://governance.aave.com/t/25954): frysningen, dens tilbagerulning og stablecoins, der blev på en belåningsgrad på 0 (hentet 23. november 2026)
+- [Aave-dokumentation: flash loans](https://aave.com/docs/aave-v3/guides/flash-loans) og [credit delegation](https://aave.com/docs/aave-v3/guides/credit-delegation) (hentet 23. november 2026)
+- [Aave-dokumentation: swap-funktioner](https://aave.com/docs/aave-v3/smart-contracts/swap-features): tilbagebetaling med sikkerhed og dens byttegebyrer (hentet 23. november 2026)
+- [Aave-dokumentation: V4](https://aave.com/docs/aave-v4), [V4-positioner](https://aave.com/docs/aave-v4/positions) og [Aave Pro](https://aave.com/pro): Spokes, én health factor pr. Spoke og risikotillægget (hentet 23. november 2026)
+
+_Undervisningsindhold, ikke økonomisk rådgivning. Alarmer mindsker risikoen, men forhindrer ikke likvidation._

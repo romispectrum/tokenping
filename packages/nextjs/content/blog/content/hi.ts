@@ -13,6 +13,7 @@ import AaveLiquidationPrice from "~~/content/blog/hi/aave-liquidation-price-kais
 import AvoidAaveLiquidation from "~~/content/blog/hi/aave-liquidation-se-kaise-bachein.mdx";
 import AaveLooping from "~~/content/blog/hi/aave-looping-kya-hai.mdx";
 import AaveMarketWindDown from "~~/content/blog/hi/aave-market-band-hone-par.mdx";
+import HowToBorrowOnAave from "~~/content/blog/hi/aave-par-borrow-kaise-karein.mdx";
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/hi/aave-par-withdraw-ya-borrow-kyon-fail-hota-hai.mdx";
 import ShortFiatWithAave from "~~/content/blog/hi/aave-se-fiat-short-kaise-karein.mdx";
 import SafeAaveHealthFactor from "~~/content/blog/hi/aave-surakshit-health-factor.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-liquidation-alert": MorphoLiquidationAlerts,
   "aave-looping-kya-hai": AaveLooping,
   "aave-health-factor-monitor": AaveHealthFactorMonitor,
+  "aave-par-borrow-kaise-karein": HowToBorrowOnAave,
 };

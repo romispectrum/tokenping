@@ -18,6 +18,7 @@ import AaveMarketWindDown from "~~/content/blog/hu/egy-aave-piac-leepitese.mdx";
 import ShortFiatWithAave from "~~/content/blog/hu/fiat-shortolasa-aave-val.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/hu/hogyan-mukodik-a-likvidalas-a-morphon.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/hu/hogyan-mukodik-a-likvidalas-az-aave-on.mdx";
+import HowToBorrowOnAave from "~~/content/blog/hu/hogyan-vegyel-fel-hitelt-az-aave-on.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/hu/kinek-kell-health-factor-riasztas.mdx";
 import CryptoBackedLoans from "~~/content/blog/hu/kriptofedezetu-hitelek.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/hu/likvidacios-riasztas-telegram.mdx";
@@ -69,4 +70,5 @@ export const POST_CONTENT: PostContent = {
   "morpho-likvidacios-riasztasok": MorphoLiquidationAlerts,
   "aave-looping-magyarazat": AaveLooping,
   "aave-health-factor-figyeles": AaveHealthFactorMonitor,
+  "hogyan-vegyel-fel-hitelt-az-aave-on": HowToBorrowOnAave,
 };
