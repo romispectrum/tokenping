@@ -17,6 +17,7 @@ import HowAaveLiquidationWorks from "~~/content/blog/pl/jak-dziala-likwidacja-na
 import HowMorphoLiquidationWorks from "~~/content/blog/pl/jak-dziala-likwidacja-na-morpho.mdx";
 import HowToBorrowOnAave from "~~/content/blog/pl/jak-pozyczyc-na-aave.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/pl/jak-uniknac-likwidacji-na-aave.mdx";
+import LiquidationCascade from "~~/content/blog/pl/kaskada-likwidacji.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/pl/komu-przydadza-sie-alerty-wspolczynnika-zdrowia.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/pl/likwidacja-na-aave-lub-morpho-co-teraz.mdx";
 import AaveLooping from "~~/content/blog/pl/looping-na-aave.mdx";
@@ -28,6 +29,7 @@ import CryptoBackedLoans from "~~/content/blog/pl/pozyczki-zabezpieczone-kryptow
 import MorphoPreLiquidation from "~~/content/blog/pl/prelikwidacja-morpho.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/pl/prywatne-alerty-o-likwidacji-aave.mdx";
 import ShortFiatWithAave from "~~/content/blog/pl/short-na-walucie-fiat-z-aave.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/pl/sledzenie-likwidacji-na-aave.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/pl/tokenizowane-akcje-jako-zabezpieczenie.mdx";
 import WrappedBitcoinAaveCollateral from "~~/content/blog/pl/wrapped-bitcoin-jako-zabezpieczenie-na-aave.mdx";
 import AaveHealthFactor from "~~/content/blog/pl/wspolczynnik-zdrowia-aave.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "looping-na-aave": AaveLooping,
   "monitor-wspolczynnika-zdrowia-aave": AaveHealthFactorMonitor,
   "jak-pozyczyc-na-aave": HowToBorrowOnAave,
+  "sledzenie-likwidacji-na-aave": AaveLiquidationsTracker,
+  "kaskada-likwidacji": LiquidationCascade,
 };

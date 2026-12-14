@@ -57,6 +57,7 @@ export const RELATED_SLUGS: Record<string, readonly string[]> = {
   "how-aave-liquidation-works": [
     "aave-health-factor",
     "avoid-aave-liquidation",
+    "liquidation-cascade",
     "aave-liquidation-price",
     "aave-health-factor-alert-setup",
     "why-aave-health-factor-dropped",
@@ -273,6 +274,7 @@ export const RELATED_SLUGS: Record<string, readonly string[]> = {
   "aave-health-factor-monitor": [
     "aave-health-factor",
     "aave-liquidation-alert-tools",
+    "aave-liquidations-tracker",
     "aave-health-factor-alert-setup",
     "aave-looping",
   ],
@@ -282,6 +284,20 @@ export const RELATED_SLUGS: Record<string, readonly string[]> = {
     "aave-interest-rates",
     "aave-health-factor-alert-setup",
     "crypto-backed-loans",
+  ],
+  "aave-liquidations-tracker": [
+    "aave-health-factor",
+    "liquidation-cascade",
+    "aave-health-factor-monitor",
+    "how-aave-liquidation-works",
+    "liquidated-on-aave-or-morpho-what-now",
+  ],
+  "liquidation-cascade": [
+    "aave-health-factor",
+    "aave-liquidations-tracker",
+    "avoid-aave-liquidation",
+    "how-aave-liquidation-works",
+    "safe-aave-health-factor",
   ],
 };
 

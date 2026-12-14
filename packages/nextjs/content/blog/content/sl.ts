@@ -14,6 +14,7 @@ import HowAaveLiquidationWorks from "~~/content/blog/sl/kako-deluje-likvidacija-
 import HowMorphoLiquidationWorks from "~~/content/blog/sl/kako-deluje-likvidacija-na-morpho.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/sl/kako-se-izogniti-likvidaciji-na-aave.mdx";
 import HowToBorrowOnAave from "~~/content/blog/sl/kako-si-izposoditi-na-aave.mdx";
+import LiquidationCascade from "~~/content/blog/sl/kaskada-likvidacij.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/sl/komu-koristijo-health-factor-opozorila.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/sl/likvidiran-na-aave-ali-morpho-kaj-zdaj.mdx";
 import MorphoHealthFactor from "~~/content/blog/sl/morpho-health-factor-razlozen.mdx";
@@ -26,6 +27,7 @@ import AaveLiquidationAlertTools from "~~/content/blog/sl/orodja-za-aave-opozori
 import CryptoBackedLoans from "~~/content/blog/sl/posojila-s-kripto-zavarovanjem.mdx";
 import ShortFiatWithAave from "~~/content/blog/sl/short-fiat-valute-z-aave.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/sl/spremljanje-aave-health-factorja.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/sl/spremljanje-likvidacij-na-aave.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/sl/tokenizirane-delnice-kot-zavarovanje.mdx";
 import SafeAaveHealthFactor from "~~/content/blog/sl/varen-aave-health-factor.mdx";
 import WrappedBitcoinAaveCollateral from "~~/content/blog/sl/wrapped-bitcoin-kot-zavarovanje-na-aave.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-razlozen": AaveLooping,
   "spremljanje-aave-health-factorja": AaveHealthFactorMonitor,
   "kako-si-izposoditi-na-aave": HowToBorrowOnAave,
+  "spremljanje-likvidacij-na-aave": AaveLiquidationsTracker,
+  "kaskada-likvidacij": LiquidationCascade,
 };

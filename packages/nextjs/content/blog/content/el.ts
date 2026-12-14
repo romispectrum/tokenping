@@ -16,12 +16,14 @@ import AaveLiquidationAlertTools from "~~/content/blog/el/ergaleia-eidopoiiseon-
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/el/giati-apotygchanei-i-analipsi-i-o-daneismos-sto-aave.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/el/giati-epese-to-health-factor-aave.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/el/idiotikes-eidopoiiseis-reustopoiisis-aave.mdx";
+import LiquidationCascade from "~~/content/blog/el/katarraktis-reustopoiiseon.mdx";
 import AaveMarketWindDown from "~~/content/blog/el/kleisimo-agoras-aave.mdx";
 import MorphoLiquidationAlerts from "~~/content/blog/el/morpho-eidopoiiseis-reustopoiisis.mdx";
 import MorphoHealthFactor from "~~/content/blog/el/morpho-health-factor-exigisi.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/el/morpho-midnight-daneia-stathero-epitokio.mdx";
 import MorphoPreLiquidation from "~~/content/blog/el/morpho-pro-reustopoiisi.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/el/parakolouthisi-aave-health-factor.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/el/parakolouthisi-reustopoiiseon-sto-aave.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/el/poios-chreiazetai-eidopoiiseis-health-factor.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/el/pos-leitourgei-i-reustopoiisi-sto-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/el/pos-leitourgei-i-reustopoiisi-sto-morpho.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-exigisi": AaveLooping,
   "parakolouthisi-aave-health-factor": AaveHealthFactorMonitor,
   "pos-na-daneisteite-sto-aave": HowToBorrowOnAave,
+  "parakolouthisi-reustopoiiseon-sto-aave": AaveLiquidationsTracker,
+  "katarraktis-reustopoiiseon": LiquidationCascade,
 };

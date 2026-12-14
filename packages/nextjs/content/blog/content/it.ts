@@ -10,6 +10,7 @@ import PrivateAaveLiquidationAlerts from "~~/content/blog/it/avvisi-liquidazione
 import LiquidationAlertTelegram from "~~/content/blog/it/avviso-di-liquidazione-telegram.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/it/azioni-tokenizzate-come-collaterale.mdx";
 import WrappedBitcoinAaveCollateral from "~~/content/blog/it/bitcoin-wrapped-come-collaterale-aave.mdx";
+import LiquidationCascade from "~~/content/blog/it/cascata-di-liquidazioni.mdx";
 import AaveMarketWindDown from "~~/content/blog/it/chiusura-mercato-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/it/come-funziona-la-liquidazione-su-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/it/come-funziona-la-liquidazione-su-morpho.mdx";
@@ -33,6 +34,7 @@ import CryptoBackedLoans from "~~/content/blog/it/prestiti-garantiti-da-cripto.m
 import AaveLiquidationPrice from "~~/content/blog/it/prezzo-di-liquidazione-aave.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/it/strumenti-avvisi-liquidazione-aave.mdx";
 import AaveInterestRates from "~~/content/blog/it/tassi-di-interesse-aave.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/it/tracker-liquidazioni-aave.mdx";
 import type { PostContent } from "~~/content/blog/types";
 
 /** The body of every it post, by its slug. Only the it post pages load this. */
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "looping-su-aave": AaveLooping,
   "monitorare-fattore-di-salute-aave": AaveHealthFactorMonitor,
   "come-prendere-in-prestito-su-aave": HowToBorrowOnAave,
+  "tracker-liquidazioni-aave": AaveLiquidationsTracker,
+  "cascata-di-liquidazioni": LiquidationCascade,
 };

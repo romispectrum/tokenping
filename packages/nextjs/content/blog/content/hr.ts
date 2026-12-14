@@ -16,6 +16,7 @@ import HowAaveLiquidationWorks from "~~/content/blog/hr/kako-funkcionira-likvida
 import HowMorphoLiquidationWorks from "~~/content/blog/hr/kako-funkcionira-likvidacija-na-morphu.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/hr/kako-izbjeci-likvidaciju-na-aaveu.mdx";
 import HowToBorrowOnAave from "~~/content/blog/hr/kako-posuditi-na-aaveu.mdx";
+import LiquidationCascade from "~~/content/blog/hr/kaskada-likvidacija.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/hr/kome-trebaju-health-factor-upozorenja.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/hr/likvidiran-na-aaveu-ili-morphu-sto-sada.mdx";
 import MorphoHealthFactor from "~~/content/blog/hr/morpho-health-factor-objasnjen.mdx";
@@ -24,6 +25,7 @@ import MorphoPreLiquidation from "~~/content/blog/hr/morpho-predlikvidacija.mdx"
 import MorphoLiquidationAlerts from "~~/content/blog/hr/morpho-upozorenja-o-likvidaciji.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/hr/postavljanje-aave-health-factor-upozorenja.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/hr/pracenje-aave-health-factora.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/hr/pracenje-likvidacija-na-aaveu.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/hr/privatna-aave-upozorenja-o-likvidaciji.mdx";
 import ShortFiatWithAave from "~~/content/blog/hr/shortanje-fiat-valute-s-aaveom.mdx";
 import SafeAaveHealthFactor from "~~/content/blog/hr/siguran-aave-health-factor.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-objasnjen": AaveLooping,
   "pracenje-aave-health-factora": AaveHealthFactorMonitor,
   "kako-posuditi-na-aaveu": HowToBorrowOnAave,
+  "pracenje-likvidacija-na-aaveu": AaveLiquidationsTracker,
+  "kaskada-likvidacija": LiquidationCascade,
 };

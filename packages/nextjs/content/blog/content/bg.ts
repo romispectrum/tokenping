@@ -15,6 +15,7 @@ import AvoidAaveLiquidation from "~~/content/blog/bg/kak-da-izbegnete-likvidatsi
 import HowToBorrowOnAave from "~~/content/blog/bg/kak-da-vzemete-zaem-v-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/bg/kak-raboti-likvidatsiyata-v-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/bg/kak-raboti-likvidatsiyata-v-morpho.mdx";
+import LiquidationCascade from "~~/content/blog/bg/kaskada-ot-likvidatsii.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/bg/koy-ima-nuzhda-ot-izvestiya-health-factor.mdx";
 import AaveInterestRates from "~~/content/blog/bg/lihveni-protsenti-aave.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/bg/likvidiran-v-aave-ili-morpho-kakvo-sega.mdx";
@@ -25,6 +26,7 @@ import MorphoPreLiquidation from "~~/content/blog/bg/morpho-predvaritelna-likvid
 import AaveHealthFactorMonitor from "~~/content/blog/bg/nablyudenie-aave-health-factor.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/bg/nastroyka-na-izvestiya-health-factor-aave.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/bg/preduprezhdenie-za-likvidatsiya-telegram.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/bg/prosledyavane-na-likvidatsiite-v-aave.mdx";
 import ShortFiatWithAave from "~~/content/blog/bg/short-na-fiatna-valuta-s-aave.mdx";
 import TokenizedStocksCollateral from "~~/content/blog/bg/tokenizirani-aktsii-kato-obezpechenie.mdx";
 import AaveLiquidationPrice from "~~/content/blog/bg/tsena-na-likvidatsiya-aave.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-obyasnenie": AaveLooping,
   "nablyudenie-aave-health-factor": AaveHealthFactorMonitor,
   "kak-da-vzemete-zaem-v-aave": HowToBorrowOnAave,
+  "prosledyavane-na-likvidatsiite-v-aave": AaveLiquidationsTracker,
+  "kaskada-ot-likvidatsii": LiquidationCascade,
 };

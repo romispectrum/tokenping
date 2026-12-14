@@ -11,6 +11,7 @@ import AaveLiquidationAlertTools from "~~/content/blog/hi/aave-liquidation-alert
 import HowAaveLiquidationWorks from "~~/content/blog/hi/aave-liquidation-kaise-hoti-hai.mdx";
 import AaveLiquidationPrice from "~~/content/blog/hi/aave-liquidation-price-kaise-nikalein.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/hi/aave-liquidation-se-kaise-bachein.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/hi/aave-liquidations-kahan-dekhein.mdx";
 import AaveLooping from "~~/content/blog/hi/aave-looping-kya-hai.mdx";
 import AaveMarketWindDown from "~~/content/blog/hi/aave-market-band-hone-par.mdx";
 import HowToBorrowOnAave from "~~/content/blog/hi/aave-par-borrow-kaise-karein.mdx";
@@ -24,6 +25,7 @@ import CryptoBackedLoans from "~~/content/blog/hi/crypto-backed-loan-kya-hai.mdx
 import DefiSaverAlternatives from "~~/content/blog/hi/defi-saver-ke-vikalp.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/hi/health-factor-alert-kiske-liye-hai.mdx";
 import IsDefiLendingSafe from "~~/content/blog/hi/kya-defi-lending-surakshit-hai.mdx";
+import LiquidationCascade from "~~/content/blog/hi/liquidation-cascade-kya-hai.mdx";
 import MorphoHealthFactor from "~~/content/blog/hi/morpho-health-factor-kya-hai.mdx";
 import MorphoLiquidationAlerts from "~~/content/blog/hi/morpho-liquidation-alert.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/hi/morpho-liquidation-kaise-hoti-hai.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-kya-hai": AaveLooping,
   "aave-health-factor-monitor": AaveHealthFactorMonitor,
   "aave-par-borrow-kaise-karein": HowToBorrowOnAave,
+  "aave-liquidations-kahan-dekhein": AaveLiquidationsTracker,
+  "liquidation-cascade-kya-hai": LiquidationCascade,
 };

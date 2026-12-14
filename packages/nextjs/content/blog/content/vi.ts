@@ -28,8 +28,10 @@ import DefiSaverAlternatives from "~~/content/blog/vi/lua-chon-thay-the-defi-sav
 import ShortFiatWithAave from "~~/content/blog/vi/short-tien-phap-dinh-bang-khoan-vay-aave.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/vi/so-sanh-cong-cu-canh-bao-thanh-ly-aave.mdx";
 import StablecoinDepegAave from "~~/content/blog/vi/stablecoin-mat-neo-va-aave.mdx";
+import LiquidationCascade from "~~/content/blog/vi/thanh-ly-day-chuyen.mdx";
 import MorphoPreLiquidation from "~~/content/blog/vi/thanh-ly-truoc-tren-morpho.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/vi/theo-doi-he-so-suc-khoe-aave.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/vi/theo-doi-thanh-ly-tren-aave.mdx";
 import CryptoBackedLoans from "~~/content/blog/vi/vay-the-chap-bang-tien-ma-hoa.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/vi/vi-sao-he-so-suc-khoe-aave-giam.mdx";
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/vi/vi-sao-khong-rut-hoac-vay-duoc-tren-aave.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "looping-tren-aave": AaveLooping,
   "theo-doi-he-so-suc-khoe-aave": AaveHealthFactorMonitor,
   "cach-vay-tren-aave": HowToBorrowOnAave,
+  "theo-doi-thanh-ly-tren-aave": AaveLiquidationsTracker,
+  "thanh-ly-day-chuyen": LiquidationCascade,
 };

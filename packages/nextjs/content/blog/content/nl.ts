@@ -6,6 +6,7 @@ import AaveHealthFactorMonitor from "~~/content/blog/nl/aave-health-factor-monit
 import AaveHealthFactor from "~~/content/blog/nl/aave-health-factor-uitgelegd.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/nl/aave-liquidatie-voorkomen.mdx";
 import AaveLiquidationPrice from "~~/content/blog/nl/aave-liquidatieprijs.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/nl/aave-liquidaties-volgen.mdx";
 import AaveLooping from "~~/content/blog/nl/aave-looping-uitgelegd.mdx";
 import AaveInterestRates from "~~/content/blog/nl/aave-rente.mdx";
 import AaveV4VsV3 from "~~/content/blog/nl/aave-v4-vs-v3-verschillen.mdx";
@@ -21,6 +22,7 @@ import HowMorphoLiquidationWorks from "~~/content/blog/nl/hoe-werkt-liquidatie-o
 import IsDefiLendingSafe from "~~/content/blog/nl/is-defi-lending-veilig.mdx";
 import CryptoBackedLoans from "~~/content/blog/nl/leningen-met-crypto-als-onderpand.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/nl/liquidatie-alert-telegram.mdx";
+import LiquidationCascade from "~~/content/blog/nl/liquidatiecascade.mdx";
 import MorphoHealthFactor from "~~/content/blog/nl/morpho-health-factor-uitgelegd.mdx";
 import MorphoLiquidationAlerts from "~~/content/blog/nl/morpho-liquidatie-alerts.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/nl/morpho-midnight-leningen-met-vaste-rente.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-uitgelegd": AaveLooping,
   "aave-health-factor-monitor": AaveHealthFactorMonitor,
   "hoe-leen-je-op-aave": HowToBorrowOnAave,
+  "aave-liquidaties-volgen": AaveLiquidationsTracker,
+  liquidatiecascade: LiquidationCascade,
 };

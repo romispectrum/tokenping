@@ -9,11 +9,13 @@ import AaveV4VsV3 from "~~/content/blog/da/aave-v4-vs-v3-forskelle.mdx";
 import AaveVsMorpho from "~~/content/blog/da/aave-vs-morpho-sammenligning.mdx";
 import DefiSaverAlternatives from "~~/content/blog/da/alternativer-til-defi-saver.mdx";
 import IsDefiLendingSafe from "~~/content/blog/da/er-defi-udlaan-sikkert.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/da/foelg-likvidationer-paa-aave.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/da/hvem-har-brug-for-health-factor-alarmer.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/da/hvorfor-faldt-din-aave-health-factor.mdx";
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/da/hvorfor-haevning-eller-laan-paa-aave-fejler.mdx";
 import CryptoBackedLoans from "~~/content/blog/da/laan-med-krypto-som-sikkerhed.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/da/likvidationsalarm-telegram.mdx";
+import LiquidationCascade from "~~/content/blog/da/likvidationskaskade.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/da/likvideret-paa-aave-eller-morpho-hvad-nu.mdx";
 import MorphoPreLiquidation from "~~/content/blog/da/morpho-forlikvidation.mdx";
 import MorphoHealthFactor from "~~/content/blog/da/morpho-health-factor-forklaret.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-forklaret": AaveLooping,
   "overvaag-aave-health-factor": AaveHealthFactorMonitor,
   "saadan-laaner-du-paa-aave": HowToBorrowOnAave,
+  "foelg-likvidationer-paa-aave": AaveLiquidationsTracker,
+  likvidationskaskade: LiquidationCascade,
 };

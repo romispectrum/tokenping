@@ -5,6 +5,7 @@ import AaveEMode from "~~/content/blog/tr/aave-e-mode.mdx";
 import AaveInterestRates from "~~/content/blog/tr/aave-faiz-oranlari.mdx";
 import ShortFiatWithAave from "~~/content/blog/tr/aave-ile-itibari-paraya-short.mdx";
 import AaveLiquidationPrice from "~~/content/blog/tr/aave-likidasyon-fiyati.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/tr/aave-likidasyon-takibi.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/tr/aave-likidasyon-uyari-araclari.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/tr/aave-likidasyonu-nasil-isler.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/tr/aave-likidasyonundan-kacinma.mdx";
@@ -23,6 +24,7 @@ import DefiSaverAlternatives from "~~/content/blog/tr/defi-saver-alternatifleri.
 import PrivateAaveLiquidationAlerts from "~~/content/blog/tr/gizli-aave-likidasyon-uyarilari.mdx";
 import SafeAaveHealthFactor from "~~/content/blog/tr/guvenli-aave-saglik-faktoru.mdx";
 import CryptoBackedLoans from "~~/content/blog/tr/kripto-teminatli-krediler.mdx";
+import LiquidationCascade from "~~/content/blog/tr/likidasyon-selalesi.mdx";
 import MorphoLiquidationAlerts from "~~/content/blog/tr/morpho-likidasyon-uyarilari.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/tr/morpho-likidasyonu-nasil-isler.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/tr/morpho-midnight-sabit-faizli-krediler.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping": AaveLooping,
   "aave-saglik-faktoru-takibi": AaveHealthFactorMonitor,
   "aave-de-nasil-borc-alinir": HowToBorrowOnAave,
+  "aave-likidasyon-takibi": AaveLiquidationsTracker,
+  "likidasyon-selalesi": LiquidationCascade,
 };

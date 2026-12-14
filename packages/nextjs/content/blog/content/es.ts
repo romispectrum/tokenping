@@ -8,6 +8,7 @@ import PrivateAaveLiquidationAlerts from "~~/content/blog/es/alertas-aave-y-priv
 import MorphoLiquidationAlerts from "~~/content/blog/es/alertas-de-liquidacion-morpho.mdx";
 import DefiSaverAlternatives from "~~/content/blog/es/alternativas-a-defi-saver.mdx";
 import WrappedBitcoinAaveCollateral from "~~/content/blog/es/bitcoin-envuelto-como-colateral-en-aave.mdx";
+import LiquidationCascade from "~~/content/blog/es/cascada-de-liquidaciones.mdx";
 import AaveMarketWindDown from "~~/content/blog/es/cierre-de-mercados-aave.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/es/como-evitar-la-liquidacion-en-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/es/como-funciona-la-liquidacion-en-aave.mdx";
@@ -31,6 +32,7 @@ import AaveLiquidationPrice from "~~/content/blog/es/precio-de-liquidacion-aave.
 import MorphoPreLiquidation from "~~/content/blog/es/preliquidacion-morpho.mdx";
 import CryptoBackedLoans from "~~/content/blog/es/prestamos-respaldados-por-cripto.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/es/quien-necesita-alertas-del-factor-de-salud.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/es/rastreador-de-liquidaciones-de-aave.mdx";
 import ShortFiatWithAave from "~~/content/blog/es/short-de-moneda-fiat-con-aave.mdx";
 import AaveInterestRates from "~~/content/blog/es/tasas-de-interes-aave.mdx";
 import type { PostContent } from "~~/content/blog/types";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "looping-en-aave": AaveLooping,
   "monitor-factor-de-salud-aave": AaveHealthFactorMonitor,
   "como-pedir-prestado-en-aave": HowToBorrowOnAave,
+  "rastreador-de-liquidaciones-de-aave": AaveLiquidationsTracker,
+  "cascada-de-liquidaciones": LiquidationCascade,
 };

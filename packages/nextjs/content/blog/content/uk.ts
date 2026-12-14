@@ -12,6 +12,7 @@ import WhyAaveHealthFactorDropped from "~~/content/blog/uk/chomu-vpav-health-fac
 import IsDefiLendingSafe from "~~/content/blog/uk/chy-bezpechne-defi-kredytuvannia.mdx";
 import StablecoinDepegAave from "~~/content/blog/uk/depeg-steiblkoina-na-aave.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/uk/instrumenty-spovishchen-pro-likvidatsiiu-aave.mdx";
+import LiquidationCascade from "~~/content/blog/uk/kaskad-likvidatsii.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/uk/komu-potribni-spovishchennia-health-factor.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/uk/likviduvaly-na-aave-chy-morpho-shcho-robyty.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/uk/monitorynh-aave-health-factor.mdx";
@@ -28,6 +29,7 @@ import LiquidationAlertTelegram from "~~/content/blog/uk/spovishchennia-pro-likv
 import TokenizedStocksCollateral from "~~/content/blog/uk/tokenizovani-aktsii-yak-zastava.mdx";
 import AaveLiquidationPrice from "~~/content/blog/uk/tsina-likvidatsii-aave.mdx";
 import AaveInterestRates from "~~/content/blog/uk/vidsotkovi-stavky-aave.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/uk/vidstezhennia-likvidatsii-na-aave.mdx";
 import WrappedBitcoinAaveCollateral from "~~/content/blog/uk/wrapped-bitcoin-yak-zastava-na-aave.mdx";
 import HowAaveLiquidationWorks from "~~/content/blog/uk/yak-pratsiuie-likvidatsiia-na-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/uk/yak-pratsiuie-likvidatsiia-na-morpho.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-poiasnennia": AaveLooping,
   "monitorynh-aave-health-factor": AaveHealthFactorMonitor,
   "yak-vziaty-pozyku-na-aave": HowToBorrowOnAave,
+  "vidstezhennia-likvidatsii-na-aave": AaveLiquidationsTracker,
+  "kaskad-likvidatsii": LiquidationCascade,
 };

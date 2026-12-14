@@ -6,6 +6,7 @@ import AaveHealthFactorAlertSetup from "~~/content/blog/de/aave-health-factor-al
 import AaveHealthFactor from "~~/content/blog/de/aave-health-factor-erklaert.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/de/aave-health-factor-ueberwachen.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/de/aave-liquidation-vermeiden.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/de/aave-liquidationen-verfolgen.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/de/aave-liquidations-alert-tools-im-vergleich.mdx";
 import AaveLiquidationPrice from "~~/content/blog/de/aave-liquidationspreis-berechnen.mdx";
 import AaveLooping from "~~/content/blog/de/aave-looping-erklaert.mdx";
@@ -19,6 +20,7 @@ import DefiSaverAlternatives from "~~/content/blog/de/defi-saver-alternativen.md
 import ShortFiatWithAave from "~~/content/blog/de/fiat-short-mit-aave-kredit.mdx";
 import IsDefiLendingSafe from "~~/content/blog/de/ist-defi-lending-sicher.mdx";
 import CryptoBackedLoans from "~~/content/blog/de/krypto-besicherte-kredite.mdx";
+import LiquidationCascade from "~~/content/blog/de/liquidationskaskade.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/de/liquidationswarnung-telegram.mdx";
 import MorphoHealthFactor from "~~/content/blog/de/morpho-health-factor-erklaert.mdx";
 import MorphoLiquidationAlerts from "~~/content/blog/de/morpho-liquidationswarnungen.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-erklaert": AaveLooping,
   "aave-health-factor-ueberwachen": AaveHealthFactorMonitor,
   "auf-aave-kredit-aufnehmen": HowToBorrowOnAave,
+  "aave-liquidationen-verfolgen": AaveLiquidationsTracker,
+  liquidationskaskade: LiquidationCascade,
 };

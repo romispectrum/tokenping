@@ -437,6 +437,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "aave-liquidations-tracker",
+        title: "Aave liquidations tracker: where to see them",
+        description:
+          "Where to track Aave liquidations: the dashboards that work today, how to read their numbers, and the full count from the December 2026 crash.",
+        h1: "Aave liquidations tracker: where to see them, and how many there were in the December 2026 crash",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Where can I track Aave liquidations?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "liquidation-cascade",
+        title: "Liquidation cascade explained, with the Dec 2026 crash",
+        description:
+          "What a liquidation cascade is, how it reaches a loan on Aave or Morpho, and what health factor was enough to survive the crash of December 2026.",
+        h1: "Liquidation cascade: what it is, and what the December 2026 crash showed",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "What is a liquidation cascade, and can one liquidate my Aave or Morpho loan?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   cs: [
     {
@@ -869,6 +895,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Jak si půjčit na Aave a kolik stojí první půjčka?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "sledovani-likvidaci-na-aave",
+        title: "Sledování likvidací na Aave: kde je uvidíte",
+        description:
+          "Kde sledovat likvidace na Aave: dashboardy, které dnes fungují, jak číst jejich čísla a kompletní počet likvidací z prosincového propadu 2026.",
+        h1: "Sledování likvidací na Aave: kde je uvidíte a kolik jich bylo při propadu v prosinci 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Kde mohu sledovat likvidace na Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "kaskada-likvidaci",
+        title: "Kaskáda likvidací: vysvětlení s propadem v prosinci 2026",
+        description:
+          "Co je kaskáda likvidací, jak se dostane k půjčce na Aave nebo Morpho a jaký health factor stačil k přežití propadu z prosince 2026.",
+        h1: "Kaskáda likvidací: co to je a co ukázal propad v prosinci 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Co je kaskáda likvidací a může zlikvidovat moji půjčku na Aave nebo Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -1309,6 +1361,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "rastreador-de-liquidaciones-de-aave",
+        title: "Rastreador de liquidaciones de Aave: dónde verlas",
+        description:
+          "Dónde seguir las liquidaciones de Aave: los paneles que funcionan hoy, cómo leer sus cifras y el recuento completo del desplome de diciembre de 2026.",
+        h1: "Rastreador de liquidaciones de Aave: dónde verlas y cuántas hubo en el desplome de diciembre de 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "¿Dónde puedo seguir las liquidaciones de Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "cascada-de-liquidaciones",
+        title: "Cascada de liquidaciones: qué es y el desplome de dic 2026",
+        description:
+          "Qué es una cascada de liquidaciones, cómo llega a un préstamo en Aave o Morpho y qué factor de salud bastó en el desplome de diciembre de 2026.",
+        h1: "Cascada de liquidaciones: qué es y qué mostró el desplome de diciembre de 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "¿Qué es una cascada de liquidaciones y puede liquidar mi préstamo de Aave o Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   hi: [
     {
@@ -1741,6 +1819,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Aave पर borrow कैसे करें, और पहले लोन की लागत कितनी है?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-liquidations-kahan-dekhein",
+        title: "Aave liquidations ट्रैकर: कहाँ देखें",
+        description:
+          "Aave liquidations कहाँ ट्रैक करें: आज चलने वाले डैशबोर्ड, उनके आंकड़े कैसे पढ़ें, और दिसंबर 2026 की गिरावट में हुई liquidations की पूरी गिनती।",
+        h1: "Aave liquidations ट्रैकर: कहाँ देखें, और दिसंबर 2026 की गिरावट में कितनी हुईं",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Aave liquidations कहाँ ट्रैक करें?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "liquidation-cascade-kya-hai",
+        title: "Liquidation cascade क्या है: दिसंबर 2026 की गिरावट",
+        description:
+          "Liquidation cascade क्या है, यह Aave या Morpho के लोन तक कैसे पहुँचता है, और दिसंबर 2026 की गिरावट में कितना हेल्थ फ़ैक्टर बचने के लिए काफ़ी था।",
+        h1: "Liquidation cascade क्या है, और दिसंबर 2026 की गिरावट ने क्या दिखाया",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Liquidation cascade क्या है, और क्या वह मेरा Aave या Morpho लोन liquidate कर सकता है?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -2180,6 +2284,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "aave-liquidationen-verfolgen",
+        title: "Aave Liquidationen Tracker: wo du sie siehst",
+        description:
+          "Wo du Aave-Liquidationen verfolgst: die Dashboards, die heute funktionieren, wie du ihre Zahlen liest, und die ganze Zählung vom Crash im Dezember 2026.",
+        h1: "Aave Liquidationen Tracker: wo du sie siehst und wie viele es im Crash vom Dezember 2026 waren",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Wo kann ich Aave-Liquidationen verfolgen?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "liquidationskaskade",
+        title: "Liquidationskaskade erklärt, mit dem Crash 2026",
+        description:
+          "Was eine Liquidationskaskade ist, wie sie einen Kredit auf Aave oder Morpho erreicht, und welcher Health Factor den Crash vom Dezember 2026 überstand.",
+        h1: "Liquidationskaskade: was sie ist und was der Crash vom Dezember 2026 gezeigt hat",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Was ist eine Liquidationskaskade, und kann sie meinen Aave- oder Morpho-Kredit liquidieren?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   vi: [
     {
@@ -2613,6 +2743,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Cách vay trên Aave là gì, và khoản vay đầu tiên tốn bao nhiêu?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "theo-doi-thanh-ly-tren-aave",
+        title: "Theo dõi thanh lý trên Aave: xem ở đâu",
+        description:
+          "Nơi theo dõi thanh lý trên Aave: các bảng điều khiển đang dùng được, cách đọc số liệu và số lượng đầy đủ trong đợt sập tháng 12 năm 2026.",
+        h1: "Theo dõi thanh lý trên Aave: xem ở đâu, và đợt sập tháng 12 năm 2026 có bao nhiêu lệnh",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Có thể theo dõi thanh lý trên Aave ở đâu?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "thanh-ly-day-chuyen",
+        title: "Thanh lý dây chuyền là gì, qua đợt sập tháng 12/2026",
+        description:
+          "Thanh lý dây chuyền là gì, nó chạm tới khoản vay trên Aave hoặc Morpho thế nào, và hệ số sức khỏe nào đủ để sống sót qua đợt sập tháng 12 năm 2026.",
+        h1: "Thanh lý dây chuyền: là gì, và đợt sập tháng 12 năm 2026 cho thấy điều gì",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Thanh lý dây chuyền là gì, và nó có thể thanh lý khoản vay Aave hoặc Morpho của tôi không?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -3052,6 +3208,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Comment emprunter sur Aave, et que coûte un premier prêt ?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "suivi-des-liquidations-aave",
+        title: "Suivi des liquidations Aave : où les voir",
+        description:
+          "Où suivre les liquidations Aave : les tableaux de bord qui fonctionnent, comment lire leurs chiffres et le décompte du krach de décembre 2026.",
+        h1: "Suivi des liquidations Aave : où les voir, et combien il y en a eu lors du krach de décembre 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Où puis-je suivre les liquidations Aave ?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "cascade-de-liquidations",
+        title: "Cascade de liquidations, avec le krach de décembre 2026",
+        description:
+          "Ce qu'est une cascade de liquidations, comment elle atteint un prêt sur Aave ou Morpho, et quel facteur de santé a suffi lors du krach de décembre 2026.",
+        h1: "Cascade de liquidations : ce que c'est, et ce que le krach de décembre 2026 a montré",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Qu'est-ce qu'une cascade de liquidations, et peut-elle liquider mon prêt Aave ou Morpho ?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -3494,6 +3676,33 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "rastreador-de-liquidacoes-do-aave",
+        title: "Rastreador de liquidações do Aave: onde ver",
+        description:
+          "Onde acompanhar as liquidações do Aave: os painéis que funcionam hoje, como ler os números e a contagem completa do crash de dezembro de 2026.",
+        h1: "Rastreador de liquidações do Aave: onde ver e quantas houve no crash de dezembro de 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Onde posso acompanhar as liquidações do Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "cascata-de-liquidacoes",
+        title: "Cascata de liquidações explicada, com o crash de dez 2026",
+        description:
+          "O que é uma cascata de liquidações, como ela atinge um empréstimo no Aave ou no Morpho e que fator de saúde bastou no crash de dezembro de 2026.",
+        h1: "Cascata de liquidações: o que é e o que o crash de dezembro de 2026 mostrou",
+        publishedAt: "2026-12-11",
+        primaryQuestion:
+          "O que é uma cascata de liquidações, e ela pode liquidar o meu empréstimo no Aave ou no Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   it: [
     {
@@ -3929,6 +4138,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Come si prende in prestito su Aave e quanto costa un primo prestito?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "tracker-liquidazioni-aave",
+        title: "Tracker delle liquidazioni su Aave: dove vederle",
+        description:
+          "Dove seguire le liquidazioni su Aave: le dashboard che funzionano oggi, come leggerne i numeri e il conteggio completo del crollo di dicembre 2026.",
+        h1: "Tracker delle liquidazioni su Aave: dove vederle e quante ce ne sono state nel crollo di dicembre 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Dove posso seguire le liquidazioni su Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "cascata-di-liquidazioni",
+        title: "Cascata di liquidazioni spiegata, con il crollo di dic 2026",
+        description:
+          "Cos'è una cascata di liquidazioni, come arriva a un prestito su Aave o Morpho e quale fattore di salute è bastato per superare il crollo di dicembre 2026.",
+        h1: "Cascata di liquidazioni: cos'è e cosa ha mostrato il crollo di dicembre 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Cos'è una cascata di liquidazioni e può liquidare il mio prestito su Aave o Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -4368,6 +4603,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "sledzenie-likwidacji-na-aave",
+        title: "Śledzenie likwidacji na Aave: gdzie je zobaczyć",
+        description:
+          "Gdzie śledzić likwidacje na Aave: działające dziś panele, jak czytać ich liczby i pełny rachunek likwidacji z krachu w grudniu 2026.",
+        h1: "Śledzenie likwidacji na Aave: gdzie je zobaczyć i ile ich było w krachu w grudniu 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Gdzie można śledzić likwidacje na Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "kaskada-likwidacji",
+        title: "Kaskada likwidacji: wyjaśnienie i krach z grudnia 2026",
+        description:
+          "Czym jest kaskada likwidacji, jak dociera do pożyczki na Aave lub Morpho i jaki współczynnik zdrowia wystarczył, by przetrwać krach z grudnia 2026.",
+        h1: "Kaskada likwidacji: czym jest i co pokazał krach z grudnia 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Czym jest kaskada likwidacji i czy może zlikwidować moją pożyczkę na Aave lub Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   tr: [
     {
@@ -4801,6 +5062,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Aave'de nasıl borç alırım ve ilk kredi ne kadar tutar?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "aave-likidasyon-takibi",
+        title: "Aave likidasyon takibi: nereden izlenir",
+        description:
+          "Aave likidasyonları nereden izlenir: bugün çalışan paneller, rakamları nasıl okuyacağınız ve Aralık 2026 çöküşündeki tam likidasyon sayısı.",
+        h1: "Aave likidasyon takibi: nereden izlenir ve Aralık 2026 çöküşünde kaç likidasyon oldu",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Aave likidasyonlarını nereden takip edebilirim?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "likidasyon-selalesi",
+        title: "Likidasyon selalesi nedir? Aralık 2026 çöküşüyle",
+        description:
+          "Likidasyon selalesi nedir, Aave veya Morpho'daki bir krediye nasıl ulaşır ve Aralık 2026 çöküşünde hangi sağlık faktörü ayakta kalmaya yetti.",
+        h1: "Likidasyon selalesi: nedir ve Aralık 2026 çöküşü ne gösterdi",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Likidasyon selalesi nedir ve biri Aave veya Morpho kredimi likide edebilir mi?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -5243,6 +5530,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "pelacak-likuidasi-aave",
+        title: "Pelacak likuidasi Aave: tempat melihatnya",
+        description:
+          "Tempat melacak likuidasi Aave: dasbor yang masih berfungsi, cara membaca angkanya, dan hitungan lengkap dari crash Desember 2026.",
+        h1: "Pelacak likuidasi Aave: tempat melihatnya, dan berapa banyak likuidasi saat crash Desember 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Di mana saya bisa melacak likuidasi Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "likuidasi-beruntun",
+        title: "Likuidasi beruntun, dan crash Desember 2026",
+        description:
+          "Apa itu likuidasi beruntun, bagaimana ia sampai ke pinjaman di Aave atau Morpho, dan faktor kesehatan berapa yang cukup untuk melewati crash Desember 2026.",
+        h1: "Likuidasi beruntun: apa itu, dan apa yang diperlihatkan crash Desember 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Apa itu likuidasi beruntun, dan bisakah ia melikuidasi pinjaman Aave atau Morpho saya?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   nl: [
     {
@@ -5678,6 +5991,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "aave-liquidaties-volgen",
+        title: "Aave liquidaties volgen: tracker en dashboard",
+        description:
+          "Waar je Aave liquidaties volgt: de dashboards die nu werken, hoe je hun cijfers leest en het volledige aantal uit de crash van december 2026.",
+        h1: "Aave liquidaties volgen: waar je ze ziet, en hoeveel het er waren in de crash van december 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Waar kan ik Aave-liquidaties volgen?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "liquidatiecascade",
+        title: "Liquidatiecascade uitgelegd, met de crash van dec 2026",
+        description:
+          "Wat een liquidatiecascade is, hoe hij een lening op Aave of Morpho bereikt en welke health factor genoeg was voor de crash van december 2026.",
+        h1: "Liquidatiecascade: wat het is, en wat de crash van december 2026 liet zien",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Wat is een liquidatiecascade, en kan er een mijn Aave- of Morpho-lening liquideren?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   ro: [
     {
@@ -6111,6 +6450,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Cum mă împrumut pe Aave și cât costă un prim împrumut?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "urmarirea-lichidarilor-pe-aave",
+        title: "Tracker de lichidări Aave: unde vezi lichidările",
+        description:
+          "Unde urmărești lichidările Aave: dashboardurile care funcționează azi, cum citești cifrele lor și numărul total din prăbușirea din decembrie 2026.",
+        h1: "Tracker de lichidări Aave: unde le vezi și câte au fost în prăbușirea din decembrie 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Unde pot urmări lichidările de pe Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "cascada-de-lichidari",
+        title: "Cascada de lichidări explicată, cu prăbușirea din dec. 2026",
+        description:
+          "Ce este o cascadă de lichidări, cum ajunge la un împrumut pe Aave sau Morpho și ce health factor a fost suficient la prăbușirea din decembrie 2026.",
+        h1: "Cascada de lichidări: ce este și ce a arătat prăbușirea din decembrie 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Ce este o cascadă de lichidări și îmi poate lichida una împrumutul Aave sau Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -6551,6 +6916,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "aave-likvidalasok-kovetese",
+        title: "Aave likvidálások követése: hol nézheted meg őket",
+        description:
+          "Hol követheted az Aave likvidálásokat: a ma is működő irányítópultok, a számaik olvasása és a 2026. decemberi zuhanás teljes száma.",
+        h1: "Aave likvidálások követése: hol nézheted meg őket, és hány volt a 2026. decemberi zuhanásban",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Hol követhetem az Aave likvidálásokat?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "likvidacios-kaszkad",
+        title: "Likvidációs kaszkád: mi ez, és a 2026. decemberi zuhanás",
+        description:
+          "Mi a likvidációs kaszkád, hogyan érheti el az Aave vagy a Morpho hitelét, és mekkora health factor volt elég a 2026. decemberi zuhanás átvészeléséhez.",
+        h1: "Likvidációs kaszkád: mi ez, és mit mutatott a 2026. decemberi zuhanás",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Mi a likvidációs kaszkád, és likvidálhatja az Aave- vagy Morpho-hitelemet?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   hr: [
     {
@@ -6986,6 +7377,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "pracenje-likvidacija-na-aaveu",
+        title: "Praćenje likvidacija na Aaveu: gdje ih vidjeti",
+        description:
+          "Gdje pratiti likvidacije na Aaveu: nadzorne ploče koje danas rade, kako čitati njihove brojke i potpuni broj likvidacija iz pada u prosincu 2026.",
+        h1: "Praćenje likvidacija na Aaveu: gdje ih vidjeti i koliko ih je bilo u padu u prosincu 2026.",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Gdje mogu pratiti likvidacije na Aaveu?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "kaskada-likvidacija",
+        title: "Kaskada likvidacija objašnjena, uz pad u prosincu 2026.",
+        description:
+          "Što je kaskada likvidacija, kako stiže do zajma na Aaveu ili Morphu i koji je health factor bio dovoljan da se preživi pad u prosincu 2026.",
+        h1: "Kaskada likvidacija: što je i što je pokazao pad u prosincu 2026.",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Što je kaskada likvidacija i može li likvidirati moj zajam na Aaveu ili Morphu?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   sl: [
     {
@@ -7419,6 +7836,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Kako si izposoditi na Aave in koliko stane prvo posojilo?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "spremljanje-likvidacij-na-aave",
+        title: "Sledilnik likvidacij na Aave: kje jih spremljati",
+        description:
+          "Kje spremljati likvidacije na Aave: nadzorne plošče, ki delujejo danes, kako brati njihove številke in popolno štetje iz zloma decembra 2026.",
+        h1: "Sledilnik likvidacij na Aave: kje jih vidiš in koliko jih je bilo v zlomu decembra 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Kje lahko spremljam likvidacije na Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "kaskada-likvidacij",
+        title: "Kaskada likvidacij: razlaga z zlomom decembra 2026",
+        description:
+          "Kaj je kaskada likvidacij, kako doseže posojilo na Aave ali Morpho in kolikšen health factor je zadostoval za preživetje zloma decembra 2026.",
+        h1: "Kaskada likvidacij: kaj je in kaj je pokazal zlom decembra 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Kaj je kaskada likvidacij in ali ena lahko likvidira moje posojilo na Aave ali Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -7857,6 +8300,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "pracenje-likvidacija-na-aaveu",
+        title: "Praćenje likvidacija na Aaveu: gde ih videti",
+        description:
+          "Gde pratiti likvidacije na Aaveu: kontrolne table koje danas rade, kako da pročitaš njihove brojeve i potpuni broj likvidacija iz pada u decembru 2026.",
+        h1: "Praćenje likvidacija na Aaveu: gde ih videti i koliko ih je bilo u padu u decembru 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Gde mogu da pratim likvidacije na Aaveu?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "kaskada-likvidacija",
+        title: "Kaskada likvidacija: objašnjenje i pad u decembru 2026",
+        description:
+          "Šta je kaskada likvidacija, kako stiže do zajma na Aaveu ili Morphu i koliki je health factor bio dovoljan da se preživi pad iz decembra 2026.",
+        h1: "Kaskada likvidacija: šta je i šta je pokazao pad u decembru 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Šta je kaskada likvidacija i može li da likvidira moj zajam na Aaveu ili Morphu?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   sv: [
     {
@@ -8290,6 +8759,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Hur lånar jag på Aave, och vad kostar ett första lån?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "folj-likvidationer-pa-aave",
+        title: "Följ likvidationer på Aave: var du ser dem",
+        description:
+          "Så följer du likvidationer på Aave: översikterna som fungerar i dag, hur du läser deras siffror och det fulla antalet från kraschen i december 2026.",
+        h1: "Följ likvidationer på Aave: var du ser dem, och hur många det var i kraschen i december 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Var kan jag följa likvidationer på Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "likvidationskaskad",
+        title: "Likvidationskaskad förklarad, med kraschen i dec 2026",
+        description:
+          "Vad en likvidationskaskad är, hur den når ett lån på Aave eller Morpho och vilken health factor som räckte för att klara kraschen i december 2026.",
+        h1: "Likvidationskaskad: vad det är, och vad kraschen i december 2026 visade",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Vad är en likvidationskaskad, och kan en likvidera mitt lån på Aave eller Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -8729,6 +9224,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "foelg-likvidationer-paa-aave",
+        title: "Aave-likvidationstracker: hvor du kan se dem",
+        description:
+          "Hvor du kan følge likvidationer på Aave: de dashboards, der virker i dag, hvordan du læser tallene, og den fulde optælling fra krakket i december 2026.",
+        h1: "Aave-likvidationstracker: hvor du ser dem, og hvor mange der var under krakket i december 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Hvor kan jeg følge likvidationer på Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "likvidationskaskade",
+        title: "Likvidationskaskade forklaret og krakket i december 2026",
+        description:
+          "Hvad en likvidationskaskade er, hvordan den rammer et lån på Aave eller Morpho, og hvilken health factor der var nok til at klare krakket i december 2026.",
+        h1: "Likvidationskaskade: hvad det er, og hvad krakket i december 2026 viste",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Hvad er en likvidationskaskade, og kan en likvidere mit lån på Aave eller Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   nb: [
     {
@@ -9162,6 +9683,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Hvordan låner jeg på Aave, og hva koster et første lån?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "folg-likvidasjoner-pa-aave",
+        title: "Tracker for Aave-likvidasjoner: hvor du ser dem",
+        description:
+          "Hvor du følger Aave-likvidasjoner: dashbordene som virker i dag, hvordan du leser tallene, og hele tellingen fra krakket i desember 2026.",
+        h1: "Tracker for Aave-likvidasjoner: hvor du ser dem, og hvor mange det var i krakket i desember 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Hvor kan jeg følge Aave-likvidasjoner?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "likvidasjonskaskade",
+        title: "Likvidasjonskaskade forklart, med krakket i des. 2026",
+        description:
+          "Hva en likvidasjonskaskade er, hvordan den når et lån på Aave eller Morpho, og hvilken health factor som holdt gjennom krakket i desember 2026.",
+        h1: "Likvidasjonskaskade: hva det er, og hva krakket i desember 2026 viste",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Hva er en likvidasjonskaskade, og kan en likvidere Aave- eller Morpho-lånet mitt?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -9602,6 +10149,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "aave-liquidations-tracker",
+        title: "Aave liquidations tracker: saan ito makikita",
+        description:
+          "Saan susubaybayan ang mga Aave liquidation: mga dashboard na gumagana ngayon, paano basahin ang numero nila, at ang bilang sa crash ng Disyembre 2026.",
+        h1: "Aave liquidations tracker: saan ito makikita, at ilan ang na-liquidate sa crash ng Disyembre 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Saan ko masusubaybayan ang mga Aave liquidation?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "liquidation-cascade-ipinaliwanag",
+        title: "Liquidation cascade, ipinaliwanag: crash ng Dis 2026",
+        description:
+          "Ano ang liquidation cascade, paano ito umaabot sa loan sa Aave o Morpho, at anong health factor ang sapat para makalusot sa crash ng Disyembre 2026.",
+        h1: "Liquidation cascade: ano ito, at ano ang ipinakita ng crash ng Disyembre 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Ano ang liquidation cascade, at puwede ba nitong ma-liquidate ang Aave o Morpho loan ko?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   bg: [
     {
@@ -10036,6 +10609,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Как да взема заем в Aave и колко струва първият заем?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "prosledyavane-na-likvidatsiite-v-aave",
+        title: "Тракер за ликвидациите в Aave: къде да ги видите",
+        description:
+          "Къде да проследите ликвидациите в Aave: таблата, които работят днес, как се четат числата и пълният брой от срива през декември 2026 г.",
+        h1: "Тракер за ликвидациите в Aave: къде да ги видите и колко бяха в срива през декември 2026 г.",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Къде мога да проследя ликвидациите в Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "kaskada-ot-likvidatsii",
+        title: "Каскада от ликвидации: какво е и сривът от дек. 2026 г.",
+        description:
+          "Какво е каскада от ликвидации, как стига до заем в Aave или Morpho и какъв health factor стигаше, за да оцелее заемът в срива от декември 2026 г.",
+        h1: "Каскада от ликвидации: какво е и какво показа сривът през декември 2026 г.",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Какво е каскада от ликвидации и може ли такава да ликвидира моя заем в Aave или Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -10473,6 +11072,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         figuresAsOf: "2026-11-23",
       },
     },
+    {
+      meta: {
+        slug: "otslezhivanie-likvidatsiy-na-aave",
+        title: "Трекер ликвидаций на Aave: где их смотреть",
+        description:
+          "Где отслеживать ликвидации на Aave: рабочие дашборды, как читать их цифры и полный подсчёт ликвидаций при обвале в декабре 2026 г.",
+        h1: "Трекер ликвидаций на Aave: где смотреть и сколько их было при обвале в декабре 2026 г.",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Где можно отслеживать ликвидации на Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "kaskad-likvidatsiy",
+        title: "Каскад ликвидаций и обвал декабря 2026 г.",
+        description:
+          "Что такое каскад ликвидаций, как он добирается до займа на Aave или Morpho и какого health factor хватило, чтобы пережить обвал декабря 2026 г.",
+        h1: "Каскад ликвидаций: что это и что показал обвал декабря 2026 г.",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Что такое каскад ликвидаций и может ли он ликвидировать мой заём на Aave или Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
+      },
+    },
   ],
   uk: [
     {
@@ -10906,6 +11531,32 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Як взяти позику на Aave і скільки коштує перша позика?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "vidstezhennia-likvidatsii-na-aave",
+        title: "Відстеження ліквідацій на Aave: де їх дивитися",
+        description:
+          "Де відстежувати ліквідації на Aave: панелі, що працюють сьогодні, як читати їхні цифри і повний підрахунок обвалу грудня 2026 року.",
+        h1: "Відстеження ліквідацій на Aave: де їх дивитися і скільки їх було під час обвалу грудня 2026 року",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Де можна відстежувати ліквідації на Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "kaskad-likvidatsii",
+        title: "Каскад ліквідацій: що це і урок обвалу грудня 2026",
+        description:
+          "Що таке каскад ліквідацій, як він добирається до позики на Aave чи Morpho і якого health factor вистачило, щоб пережити обвал грудня 2026 року.",
+        h1: "Каскад ліквідацій: що це і що показав обвал грудня 2026 року",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Що таке каскад ліквідацій і чи може він ліквідувати мою позику на Aave або Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],
@@ -11347,6 +11998,33 @@ export const POSTS_BY_LOCALE: Localized<readonly Post[]> = {
         primaryQuestion: "Πώς να δανειστώ στο Aave και πόσο κοστίζει ένα πρώτο δάνειο?",
         readingMinutes: 9,
         figuresAsOf: "2026-11-23",
+      },
+    },
+    {
+      meta: {
+        slug: "parakolouthisi-reustopoiiseon-sto-aave",
+        title: "Παρακολούθηση ρευστοποιήσεων στο Aave: πού να τις δείτε",
+        description:
+          "Πού να δείτε τις ρευστοποιήσεις στο Aave: τα dashboards που λειτουργούν, πώς διαβάζονται οι αριθμοί και η καταμέτρηση της κατάρρευσης του Δεκεμβρίου 2026.",
+        h1: "Παρακολούθηση ρευστοποιήσεων στο Aave: πού να τις δείτε και πόσες ήταν στην κατάρρευση του Δεκεμβρίου 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion: "Πού μπορώ να παρακολουθήσω τις ρευστοποιήσεις στο Aave?",
+        readingMinutes: 7,
+        figuresAsOf: "2026-12-11",
+      },
+    },
+    {
+      meta: {
+        slug: "katarraktis-reustopoiiseon",
+        title: "Καταρράκτης ρευστοποιήσεων και η κατάρρευση του Δεκ. 2026",
+        description:
+          "Τι είναι ο καταρράκτης ρευστοποιήσεων, πώς φτάνει σε ένα δάνειο στο Aave ή στο Morpho και ποιο health factor άντεξε στην κατάρρευση του Δεκεμβρίου 2026.",
+        h1: "Καταρράκτης ρευστοποιήσεων: τι είναι και τι έδειξε η κατάρρευση του Δεκεμβρίου 2026",
+        publishedAt: "2026-12-11",
+        primaryQuestion:
+          "Τι είναι ο καταρράκτης ρευστοποιήσεων και μπορεί να ρευστοποιήσει το δάνειό μου στο Aave ή στο Morpho?",
+        readingMinutes: 8,
+        figuresAsOf: "2026-12-11",
       },
     },
   ],

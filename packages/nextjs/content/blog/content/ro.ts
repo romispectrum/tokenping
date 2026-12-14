@@ -8,6 +8,7 @@ import AaveAlertsDoNotDisturb from "~~/content/blog/ro/alerte-aave-in-modul-nu-d
 import MorphoLiquidationAlerts from "~~/content/blog/ro/alerte-de-lichidare-morpho.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/ro/alerte-private-de-lichidare-aave.mdx";
 import DefiSaverAlternatives from "~~/content/blog/ro/alternative-la-defi-saver.mdx";
+import LiquidationCascade from "~~/content/blog/ro/cascada-de-lichidari.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/ro/cine-are-nevoie-de-alerte-health-factor.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/ro/configurare-alerta-health-factor-aave.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/ro/cum-eviti-lichidarea-pe-aave.mdx";
@@ -32,6 +33,7 @@ import AaveHealthFactorMonitor from "~~/content/blog/ro/monitorizare-health-fact
 import MorphoPreLiquidation from "~~/content/blog/ro/pre-lichidare-morpho.mdx";
 import AaveLiquidationPrice from "~~/content/blog/ro/pretul-de-lichidare-aave.mdx";
 import ShortFiatWithAave from "~~/content/blog/ro/short-pe-fiat-cu-aave.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/ro/urmarirea-lichidarilor-pe-aave.mdx";
 import WrappedBitcoinAaveCollateral from "~~/content/blog/ro/wrapped-bitcoin-ca-garantie-pe-aave.mdx";
 import type { PostContent } from "~~/content/blog/types";
 
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "looping-pe-aave": AaveLooping,
   "monitorizare-health-factor-aave": AaveHealthFactorMonitor,
   "cum-te-imprumuti-pe-aave": HowToBorrowOnAave,
+  "urmarirea-lichidarilor-pe-aave": AaveLiquidationsTracker,
+  "cascada-de-lichidari": LiquidationCascade,
 };

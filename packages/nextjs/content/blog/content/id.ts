@@ -15,10 +15,12 @@ import SafeAaveHealthFactor from "~~/content/blog/id/faktor-kesehatan-aave-yang-
 import AaveHealthFactor from "~~/content/blog/id/faktor-kesehatan-aave.mdx";
 import MorphoHealthFactor from "~~/content/blog/id/faktor-kesehatan-morpho.mdx";
 import AaveLiquidationPrice from "~~/content/blog/id/harga-likuidasi-aave.mdx";
+import LiquidationCascade from "~~/content/blog/id/likuidasi-beruntun.mdx";
 import AaveLooping from "~~/content/blog/id/looping-di-aave.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/id/mengapa-faktor-kesehatan-aave-turun.mdx";
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/id/mengapa-penarikan-atau-pinjaman-aave-gagal.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/id/pantau-faktor-kesehatan-aave.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/id/pelacak-likuidasi-aave.mdx";
 import AaveMarketWindDown from "~~/content/blog/id/penutupan-pasar-aave.mdx";
 import AaveAlertsDoNotDisturb from "~~/content/blog/id/peringatan-aave-saat-jangan-ganggu.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/id/peringatan-likuidasi-aave-yang-privat.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "looping-di-aave": AaveLooping,
   "pantau-faktor-kesehatan-aave": AaveHealthFactorMonitor,
   "cara-meminjam-di-aave": HowToBorrowOnAave,
+  "pelacak-likuidasi-aave": AaveLiquidationsTracker,
+  "likuidasi-beruntun": LiquidationCascade,
 };

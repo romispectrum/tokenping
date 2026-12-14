@@ -13,6 +13,7 @@ import AvoidAaveLiquidation from "~~/content/blog/ru/kak-izbezhat-likvidatsii-na
 import HowAaveLiquidationWorks from "~~/content/blog/ru/kak-rabotaet-likvidatsiya-na-aave.mdx";
 import HowMorphoLiquidationWorks from "~~/content/blog/ru/kak-rabotaet-likvidatsiya-na-morpho.mdx";
 import HowToBorrowOnAave from "~~/content/blog/ru/kak-vzyat-zaym-na-aave.mdx";
+import LiquidationCascade from "~~/content/blog/ru/kaskad-likvidatsiy.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/ru/komu-nuzhny-opoveshcheniya-health-factor.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/ru/likvidirovali-na-aave-ili-morpho-chto-delat.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/ru/monitoring-aave-health-factor.mdx";
@@ -22,6 +23,7 @@ import MorphoPreLiquidation from "~~/content/blog/ru/morpho-predlikvidatsiya.mdx
 import MorphoLiquidationAlerts from "~~/content/blog/ru/morpho-uvedomleniya-o-likvidatsii.mdx";
 import AaveHealthFactorAlertSetup from "~~/content/blog/ru/nastroyka-opoveshcheniy-health-factor-aave.mdx";
 import AaveAlertsDoNotDisturb from "~~/content/blog/ru/opoveshcheniya-aave-v-rezhime-ne-bespokoit.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/ru/otslezhivanie-likvidatsiy-na-aave.mdx";
 import WhyAaveWithdrawOrBorrowFails from "~~/content/blog/ru/pochemu-ne-udaetsya-vyvesti-ili-zanyat-na-aave.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/ru/pochemu-upal-health-factor-aave.mdx";
 import PrivateAaveLiquidationAlerts from "~~/content/blog/ru/privatnye-opoveshcheniya-o-likvidatsii-aave.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-obyasnenie": AaveLooping,
   "monitoring-aave-health-factor": AaveHealthFactorMonitor,
   "kak-vzyat-zaym-na-aave": HowToBorrowOnAave,
+  "otslezhivanie-likvidatsiy-na-aave": AaveLiquidationsTracker,
+  "kaskad-likvidatsiy": LiquidationCascade,
 };

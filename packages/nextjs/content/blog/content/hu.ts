@@ -7,6 +7,7 @@ import AaveInterestRates from "~~/content/blog/hu/aave-kamatok.mdx";
 import AvoidAaveLiquidation from "~~/content/blog/hu/aave-likvidalas-elkerulese.mdx";
 import AaveLiquidationPrice from "~~/content/blog/hu/aave-likvidalasi-ar.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/hu/aave-likvidalasi-riasztas-eszkozok.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/hu/aave-likvidalasok-kovetese.mdx";
 import AaveLooping from "~~/content/blog/hu/aave-looping-magyarazat.mdx";
 import AaveAlertsDoNotDisturb from "~~/content/blog/hu/aave-riasztasok-ne-zavarjanak-modban.mdx";
 import AaveV4VsV3 from "~~/content/blog/hu/aave-v4-vs-v3-kulonbsegek.mdx";
@@ -21,6 +22,7 @@ import HowAaveLiquidationWorks from "~~/content/blog/hu/hogyan-mukodik-a-likvida
 import HowToBorrowOnAave from "~~/content/blog/hu/hogyan-vegyel-fel-hitelt-az-aave-on.mdx";
 import WhoNeedsHealthFactorAlerts from "~~/content/blog/hu/kinek-kell-health-factor-riasztas.mdx";
 import CryptoBackedLoans from "~~/content/blog/hu/kriptofedezetu-hitelek.mdx";
+import LiquidationCascade from "~~/content/blog/hu/likvidacios-kaszkad.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/hu/likvidacios-riasztas-telegram.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/hu/likvidaltak-az-aave-on-vagy-morphon-mi-most.mdx";
 import WhyAaveHealthFactorDropped from "~~/content/blog/hu/miert-csokkent-az-aave-health-factor.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-magyarazat": AaveLooping,
   "aave-health-factor-figyeles": AaveHealthFactorMonitor,
   "hogyan-vegyel-fel-hitelt-az-aave-on": HowToBorrowOnAave,
+  "aave-likvidalasok-kovetese": AaveLiquidationsTracker,
+  "likvidacios-kaszkad": LiquidationCascade,
 };

@@ -7,6 +7,7 @@ import AaveHealthFactor from "~~/content/blog/aave-health-factor.mdx";
 import AaveInterestRates from "~~/content/blog/aave-interest-rates.mdx";
 import AaveLiquidationAlertTools from "~~/content/blog/aave-liquidation-alert-tools.mdx";
 import AaveLiquidationPrice from "~~/content/blog/aave-liquidation-price.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/aave-liquidations-tracker.mdx";
 import AaveLooping from "~~/content/blog/aave-looping.mdx";
 import AaveMarketWindDown from "~~/content/blog/aave-market-wind-down.mdx";
 import AaveV4VsV3 from "~~/content/blog/aave-v4-vs-v3.mdx";
@@ -20,6 +21,7 @@ import HowToBorrowOnAave from "~~/content/blog/how-to-borrow-on-aave.mdx";
 import IsDefiLendingSafe from "~~/content/blog/is-defi-lending-safe.mdx";
 import LiquidatedOnAaveOrMorphoWhatNow from "~~/content/blog/liquidated-on-aave-or-morpho-what-now.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/liquidation-alert-telegram.mdx";
+import LiquidationCascade from "~~/content/blog/liquidation-cascade.mdx";
 import MorphoHealthFactor from "~~/content/blog/morpho-health-factor.mdx";
 import MorphoLiquidationAlerts from "~~/content/blog/morpho-liquidation-alerts.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/morpho-midnight-fixed-rate-loans.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping": AaveLooping,
   "aave-health-factor-monitor": AaveHealthFactorMonitor,
   "how-to-borrow-on-aave": HowToBorrowOnAave,
+  "aave-liquidations-tracker": AaveLiquidationsTracker,
+  "liquidation-cascade": LiquidationCascade,
 };

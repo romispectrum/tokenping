@@ -48,6 +48,8 @@ const GENERAL_SLUGS = [
   "aave-looping",
   "aave-health-factor-monitor",
   "how-to-borrow-on-aave",
+  "aave-liquidations-tracker",
+  "liquidation-cascade",
 ];
 const EXPECTED_SLUGS = [...AAVE_SLUGS, ...MORPHO_SLUGS, ...COMPARISON_SLUGS, ...GENERAL_SLUGS];
 

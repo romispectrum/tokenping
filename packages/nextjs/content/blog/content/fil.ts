@@ -3,6 +3,7 @@ import AaveAlertsDoNotDisturb from "~~/content/blog/fil/aave-alert-kahit-naka-do
 import AaveEMode from "~~/content/blog/fil/aave-e-mode-ipinaliwanag.mdx";
 import AaveHealthFactor from "~~/content/blog/fil/aave-health-factor-ipinaliwanag.mdx";
 import AaveHealthFactorMonitor from "~~/content/blog/fil/aave-health-factor-monitor.mdx";
+import AaveLiquidationsTracker from "~~/content/blog/fil/aave-liquidations-tracker.mdx";
 import AaveLooping from "~~/content/blog/fil/aave-looping-ipinaliwanag.mdx";
 import AaveV4VsV3 from "~~/content/blog/fil/aave-v4-vs-v3-pagkakaiba.mdx";
 import AaveVsMorpho from "~~/content/blog/fil/aave-vs-morpho-paghahambing.mdx";
@@ -12,6 +13,7 @@ import AaveMarketWindDown from "~~/content/blog/fil/kapag-isinara-ng-aave-ang-is
 import IsDefiLendingSafe from "~~/content/blog/fil/ligtas-ba-ang-defi-lending.mdx";
 import SafeAaveHealthFactor from "~~/content/blog/fil/ligtas-na-aave-health-factor.mdx";
 import LiquidationAlertTelegram from "~~/content/blog/fil/liquidation-alert-sa-telegram.mdx";
+import LiquidationCascade from "~~/content/blog/fil/liquidation-cascade-ipinaliwanag.mdx";
 import DefiSaverAlternatives from "~~/content/blog/fil/mga-alternatibo-sa-defi-saver.mdx";
 import MorphoMidnightFixedRateLoans from "~~/content/blog/fil/mga-fixed-rate-loan-sa-morpho-midnight.mdx";
 import AaveInterestRates from "~~/content/blog/fil/mga-interest-rate-sa-aave.mdx";
@@ -71,4 +73,6 @@ export const POST_CONTENT: PostContent = {
   "aave-looping-ipinaliwanag": AaveLooping,
   "aave-health-factor-monitor": AaveHealthFactorMonitor,
   "paano-mag-borrow-sa-aave": HowToBorrowOnAave,
+  "aave-liquidations-tracker": AaveLiquidationsTracker,
+  "liquidation-cascade-ipinaliwanag": LiquidationCascade,
 };
